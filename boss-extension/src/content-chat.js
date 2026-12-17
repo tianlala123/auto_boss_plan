@@ -81,21 +81,26 @@
     return '';
   }
 
+  function readPageIdentity(node) {
+    if (!node || typeof node.dispatchEvent !== 'function') return {};
+    // Read synchronously each time, including before sending; never cache a reused list node.
+    if (typeof node.removeAttribute === 'function') node.removeAttribute('data-boss-ext-chat-identity');
+    try {
+      node.dispatchEvent(new Event('boss-ext-read-chat-identity', { bubbles: true }));
+      return JSON.parse(node.getAttribute('data-boss-ext-chat-identity') || '{}');
+    } catch (_) {
+      return {};
+    } finally {
+      if (typeof node.removeAttribute === 'function') node.removeAttribute('data-boss-ext-chat-identity');
+    }
+  }
+
   function currentConversationMeta() {
     const pageUrl = new URL(location.href);
     const params = pageUrl.searchParams;
     const selectedContact = document.querySelector('.user-list-content .friend-content.selected');
     const activeUser = selectedContact || document.querySelector('.user-list-content li.active, .user-item.active, [class*="user-list"] li.active');
-    let pageIdentity = {};
-    if (selectedContact) {
-      // Read synchronously each time, including before sending; never cache a reused list node.
-      selectedContact.removeAttribute('data-boss-ext-chat-identity');
-      try {
-        selectedContact.dispatchEvent(new Event('boss-ext-read-chat-identity', { bubbles: true }));
-        pageIdentity = JSON.parse(selectedContact.getAttribute('data-boss-ext-chat-identity') || '{}');
-      } catch (_) { /* Missing page data remains an unidentified conversation. */ }
-      finally { selectedContact.removeAttribute('data-boss-ext-chat-identity'); }
-    }
+    const pageIdentity = selectedContact ? readPageIdentity(selectedContact) : {};
     const activeLink = activeUser && activeUser.querySelector ? activeUser.querySelector('a[href]') : null;
     let activeParams = new URLSearchParams();
     try { if (activeLink && activeLink.href) activeParams = new URL(activeLink.href, location.href).searchParams; } catch (_) {}
@@ -193,7 +198,13 @@
         ? actualEncryptBossId
         : (actual.recruiterId && isNumericId(expectedRecruiterId) === isNumericId(actual.recruiterId) ? actual.recruiterId : ''))
       : '';
+    const recruiterMatch = Boolean(expectedRecruiterId && comparableRecruiterId === expectedRecruiterId);
     if (expected.jobId && actual.jobId && expected.jobId !== actual.jobId) {
+      // BOSS 会话按招聘者聚合：同一 HR 同时挂多个岗位时，会话 source 的 encryptJobId 可能仍是另一个岗位。
+      // 招聘者身份一致已足以确认是同一位 HR 的会话，不能因此把刚建立的会话误判为冲突。
+      if (recruiterMatch) {
+        return { verified: true, conflict: false, method: 'recruiter-id', jobIdMismatch: true, expected, actual };
+      }
       return { verified: false, conflict: true, method: 'job-id-conflict', expected, actual };
     }
     if (expectedRecruiterId && comparableRecruiterId && expectedRecruiterId !== comparableRecruiterId) {
@@ -202,7 +213,7 @@
     if (expected.jobId && actual.jobId === expected.jobId) {
       return { verified: true, conflict: false, method: 'job-id', expected, actual };
     }
-    if (expectedRecruiterId && comparableRecruiterId === expectedRecruiterId) {
+    if (recruiterMatch) {
       return { verified: true, conflict: false, method: 'recruiter-id', expected, actual };
     }
     const haystack = normalizeIdentityText([actual.activeText, actual.hrName, actual.companyName, actual.jobName].join(' '));
@@ -222,13 +233,17 @@
 
   function conversationItemScore(item, expectedValue) {
     const expected = normalizeExpectedTarget(expectedValue);
-    const itemJobId = readStableNodeId(item, ['data-job-id', 'data-jid']);
-    const itemRecruiterId = readStableNodeId(item, ['data-boss-id', 'data-uid', 'data-id']);
-    if (expected.jobId && itemJobId && expected.jobId !== itemJobId) return -1;
-    if (expected.recruiterId && itemRecruiterId && expected.recruiterId !== itemRecruiterId) return -1;
+    const clickNode = item.querySelector?.('.friend-content') || item;
+    const identity = readPageIdentity(clickNode);
+    const itemJobId = identity.jobId || readStableNodeId(item, ['data-job-id', 'data-jid']);
+    const pageRecruiterId = String(identity.encryptBossId || '').trim();
+    const itemRecruiterId = pageRecruiterId || readStableNodeId(item, ['data-boss-id', 'data-uid', 'data-id']);
+    const itemRecruiterIdMatch = Boolean(expected.recruiterId && itemRecruiterId && expected.recruiterId === itemRecruiterId);
+    if (expected.recruiterId && pageRecruiterId && expected.recruiterId !== pageRecruiterId) return -1;
+    if (expected.jobId && itemJobId && expected.jobId !== itemJobId && !itemRecruiterIdMatch) return -1;
     let score = 0;
     if (expected.jobId && itemJobId === expected.jobId) score += 100;
-    if (expected.recruiterId && itemRecruiterId === expected.recruiterId) score += 80;
+    if (itemRecruiterIdMatch) score += 80;
     const text = normalizeIdentityText(item.textContent || '');
     for (const value of [expected.hrName, expected.companyName, expected.jobName]) {
       const token = normalizeIdentityText(value);

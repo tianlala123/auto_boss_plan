@@ -30,7 +30,9 @@ function harness() {
   });
   const code = read('content-chat.js');
   vm.runInContext(code.slice(code.indexOf('  function readStableNodeId'), code.indexOf('  function currentJobContext')), context);
-  return { context, parent, attrs, node, disable: () => { listener = null; }, select: value => { selected = value; } };
+  return { context, parent, attrs, node,
+    dispatch: event => { if (listener) listener(event); },
+    disable: () => { listener = null; }, select: value => { selected = value; } };
 }
 
 test('page identity: A/B/A on reused DOM reads fresh source, ignores stale URL and removes transient attributes', () => {
@@ -155,4 +157,57 @@ test('evaluateTargetMatch avoids cross-space uid vs encryptBossId false conflict
   );
   assert.equal(fallbackText.verified, true);
   assert.equal(fallbackText.method, 'identity-text-pair');
+});
+
+test('same recruiter with a different conversation jobId verifies instead of false job-id-conflict', () => {
+  const code = read('content-chat.js');
+  const context = vm.createContext({ location: { href: 'https://www.zhipin.com/web/geek/chat' } });
+  vm.runInContext(code.slice(code.indexOf('  function normalizeIdentityText'), code.indexOf('  function conversationItemScore')), context);
+  context.conversationIdentitySnapshot = () => ({});
+
+  const sameRecruiterOtherJob = context.evaluateTargetMatch(
+    { jobId: 'job-new', recruiterId: 'enc-boss-1~~', companyName: '盛势启创', jobName: '实验室 测试工程师', hrName: '王先生' },
+    { jobId: 'job-old', recruiterId: '987654321', encryptBossId: 'enc-boss-1~~', companyName: '盛势启创', jobName: '测试工程师', activeText: '', hrName: '' },
+  );
+  assert.equal(sameRecruiterOtherJob.verified, true);
+  assert.equal(sameRecruiterOtherJob.method, 'recruiter-id');
+  assert.equal(sameRecruiterOtherJob.jobIdMismatch, true);
+
+  const otherRecruiter = context.evaluateTargetMatch(
+    { jobId: 'job-new', recruiterId: 'enc-boss-1~~', companyName: '盛势启创', jobName: '实验室 测试工程师' },
+    { jobId: 'job-old', recruiterId: '987654321', encryptBossId: 'enc-boss-OTHER~~', companyName: '盛势启创', jobName: '测试工程师', activeText: '' },
+  );
+  assert.equal(otherRecruiter.verified, false);
+  assert.equal(otherRecruiter.conflict, true);
+  assert.equal(otherRecruiter.method, 'job-id-conflict');
+
+  const noRecruiterProof = context.evaluateTargetMatch(
+    { jobId: 'job-new', recruiterId: '', companyName: '盛势启创', jobName: '实验室 测试工程师' },
+    { jobId: 'job-old', recruiterId: '', encryptBossId: '', companyName: '盛势启创', jobName: '测试工程师', activeText: '' },
+  );
+  assert.equal(noRecruiterProof.verified, false);
+  assert.equal(noRecruiterProof.conflict, true);
+  assert.equal(noRecruiterProof.method, 'job-id-conflict');
+});
+
+test('conversation list candidate selection can identify the recruiter from page Vue even when conversation jobId differs', () => {
+  const h = harness();
+  const code = read('content-chat.js');
+  const context = h.context;
+  context.Event = Event;
+  vm.runInContext(code.slice(code.indexOf('  function readStableNodeId'), code.indexOf('  let deliveryTargetCancelVersion')), context);
+  const attrs = new Map();
+  const content = {
+    parentElement: { __vue__: { source: { uid: 'A', encryptBossId: 'enc-boss-1~~', encryptJobId: 'job-old', brandName: '盛势启创', jobName: '测试工程师', name: '王先生' } } },
+    textContent: '盛势启创 王先生',
+    setAttribute: (key, value) => attrs.set(key, value),
+    removeAttribute: key => attrs.delete(key),
+    getAttribute: key => attrs.get(key) || null,
+    dispatchEvent: event => { if (event.type === 'boss-ext-read-chat-identity') h.dispatch({ target: content, type: event.type }); },
+    querySelector: () => null,
+  };
+  const item = { querySelector: selector => selector === '.friend-content' ? content : null, textContent: '盛势启创 王先生', getAttribute: () => null, dataset: {} };
+  const score = context.conversationItemScore(item, { jobId: 'job-new', recruiterId: 'enc-boss-1~~', companyName: '盛势启创', jobName: '实验室 测试工程师', hrName: '王先生' });
+  assert.ok(score >= 80, `expected recruiter identity to outrank jobId mismatch, got ${score}`);
+  assert.equal(attrs.size, 0, 'transient identity attribute must be removed after reading');
 });
