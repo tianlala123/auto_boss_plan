@@ -1,0 +1,20 @@
+# Python virtual environment & caches
+.venv/
+__pycache__/
+*.py[cod]
+*.exe
+
+# Local runtime data & secrets
+boss-desktop-app/data/
+.local_token
+*.db
+*.sqlite
+*.sqlite3
+.env
+.env.*
+
+# Build artifacts & local archives
+dist/
+build/
+downloads/
+node_modules/

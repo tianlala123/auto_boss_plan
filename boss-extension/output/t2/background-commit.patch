@@ -1,0 +1,62 @@
+diff --git a/origin-verson/boss-extension/src/background.js b/origin-verson/boss-extension/src/background.js
+index 61952a7..526c41b 100644
+--- a/origin-verson/boss-extension/src/background.js
++++ b/origin-verson/boss-extension/src/background.js
+@@ -200,7 +200,6 @@ async function getCfg() {
+     'recruiterActivityStatus', 'excludeHeadhunters',
+     'useResumeMatch', 'resumeText', 'resumeAnalysis',
+     'aiApiKey', 'aiApiUrl', 'aiModel', 'aiRole',
+-    'enableCompanyCheck', 'enableCompanyResearch',
+     'hrInactiveDays', 'conversationStrategy', 'autoReplyMode', 'autoReply', 'highIntentHandoff',
+     'blacklist', 'salaryRange', 'smartSchedule', 'smartGreetingPrompt',
+     'dealBreakers', 'jdDealBreakers',
+@@ -523,17 +522,6 @@ async function generateGreeting(cfg, job, jd, assessFit = false) {
+   }
+ }
+ 
+-// ── 公司背景评估 ──
+-async function evaluateCompany(cfg, job, jd) {
+-  if (!cfg.enableCompanyCheck) return { score: 5, comment: '未启用公司评估' };
+-  const jdText = (jd || '').slice(0, 1500) || (job.tags || []).join('、');
+-  const sys = '你是资深招聘顾问。评估这个岗位JD的质量和靠谱度，1-10分。考虑：JD描述详细程度、薪资透明度、公司信息完整性、是否有明显red flag。只输出JSON: {"score":数字,"comment":"一句话理由"}';
+-  const raw = await callAISmart(cfg, [{ role: 'system', content: sys }, { role: 'user', content: '岗位：' + (job.name || '') + '\n公司：' + (job.company || '') + '\nJD：\n' + jdText }], 150);
+-  const p = JSON.parse(raw.match(/\{[\s\S]*\}/)?.[0] || raw);
+-  if (p && typeof p.score === 'number') return { score: p.score, comment: p.comment || '' };
+-  throw new Error('公司评估返回格式无效');
+-}
+-
+ // ── AI 调用（扩展直连）──
+ // 长度截断只扩容一次；预算是调优起点，不保证所有模型都足够，仍受25秒超时限制。
+ const AI_LENGTH_RETRY_MAX_TOKENS = 2400;
+@@ -2143,31 +2131,6 @@ async function runDeliverInternal(scheduledRun = false) {
+         }
+       }
+ 
+-      // 2. 公司背景评估
+-      if (cfg.enableCompanyCheck) {
+-        let evalR;
+-        try {
+-          evalR = await evaluateCompany(cfg, job, jd);
+-        } catch (error) {
+-          await updateRunJobState(job, { status: 'deferred', reason: 'AI通道调用失败', reasonCode: 'ai_unavailable', greetingSource: job.greetingSource });
+-          await enterPausedState('所选AI通道调用失败：' + error.message);
+-          log('  AI通道失败，投递已暂停且未切换通道', 'error');
+-          break;
+-        }
+-        log('  公司评估：' + evalR.score + '/10 - ' + evalR.comment);
+-        if (evalR.score <= CONFIG.COMPANY_CHECK.REJECT_THRESHOLD) {
+-          log('  ✗ 公司评分过低（' + evalR.score + '/10），跳过', 'warn');
+-          skippedCount++;
+-          skippedReasons['公司评分低'] = (skippedReasons['公司评分低'] || 0) + 1;
+-          await updateRunJobState(job, { status: 'skipped', reason: '公司评分低', reasonCode: 'company_score_low', greetingSource: job.greetingSource });
+-          await recordScheduledJobResult(job, 'skipped');
+-          state.queueIndex = i + 1;
+-          await persistExecutionQueue({ sw_queue_index: i + 1 });
+-          progress(i + 1, total, '投递');
+-          continue;
+-        }
+-      }
+-
+       // 3. 复用已有正文，仅在没有可发送正文时现场生成。
+       if (greeting) {
+         const normalized = GreetingPolicy.clean(greeting);

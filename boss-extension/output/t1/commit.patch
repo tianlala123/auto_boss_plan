@@ -1,0 +1,314 @@
+diff --git a/origin-verson/boss-extension/src/sidepanel.html b/origin-verson/boss-extension/src/sidepanel.html
+index 3dbc194..cbe12dd 100644
+--- a/origin-verson/boss-extension/src/sidepanel.html
++++ b/origin-verson/boss-extension/src/sidepanel.html
+@@ -7 +7 @@
+-    <div class="card-h"><span>本轮运行</span><span class="card-head-actions"><span id="runtimeTargetSummary" class="section-summary">尚未开始</span><a href="#runDetailsCard" id="openDeliveryInfo" class="run-details-link">查看过程与结果</a></span></div>
++    <div class="card-h"><span>本轮运行</span><span class="card-head-actions"><span id="runtimeTargetSummary" class="section-summary" hidden></span><a href="#runDetailsCard" id="openDeliveryInfo" class="run-details-link">查看过程与结果</a></span></div>
+@@ -16 +16 @@
+-      <div id="runReadiness" class="run-readiness state-checking unified-run-status" role="status" aria-live="polite"><div class="unified-run-copy"><strong id="runEligibilityTitle">正在检查配置…</strong><span id="runEligibilityDetail">请稍候</span><span id="executorCurrentJob" class="unified-current-job">等待开始收集</span><span class="unified-run-meta"><span id="phaseText">就绪</span><span id="progText"></span></span></div><button type="button" class="btn-sm" id="runEligibilityAction" hidden>去处理</button></div>
++      <div id="runReadiness" class="run-readiness state-checking unified-run-status" role="status" aria-live="polite"><div class="unified-run-copy"><strong id="runEligibilityTitle">正在检查配置…</strong><span id="runEligibilityDetail">请稍候</span><span id="executorCurrentJob" class="unified-current-job" hidden></span><span class="unified-run-meta"><span id="phaseText" hidden>就绪</span><span id="progText"></span></span></div><button type="button" class="btn-sm" id="runEligibilityAction" hidden>去处理</button></div>
+@@ -21,0 +22 @@
++      <p id="runActionFeedback" class="run-action-feedback" role="status" aria-live="polite" hidden></p>
+@@ -38 +38,0 @@
+-  <section class="configuration-state-strip" aria-label="配置保存状态"><span><b>基础配置</b><em id="basicConfigSaveState" class="state-saved">已自动保存</em></span><span><b>招呼语设置</b><em id="greetingConfigSaveState" class="state-saved">已自动保存</em></span><span><b>定时计划</b><em id="scheduleConfigSaveState" class="state-saved">未修改</em></span><span><b>当前运行</b><em id="runConfigSnapshotState" class="state-idle">尚未启动</em></span></section>
+@@ -56 +56,5 @@
+-    <div class="task-section"><div class="config-group"><label for="aiRole">补充能力与求职偏好</label><textarea id="aiRole" rows="3" placeholder="如：会使用 Visio；能接受出差；期望薪资 20–25K"></textarea><p class="field-help">可补充简历未列出的能力和求职偏好，与简历一起用于招呼语和自动回复。</p></div><details class="advanced-settings"><summary>招呼语与附件设置</summary><p class="field-help">以“您好，”开头，介绍与岗位相关的具体经历和能力，避免泛泛的身份介绍。</p><label for="smartGreetingPrompt">自定义要求</label><textarea id="smartGreetingPrompt" rows="2" placeholder="如：强调项目交付经验，语气自然但自信"></textarea><div class="toggle-row compact"><span>自动发送附件简历</span><label class="switch"><input type="checkbox" id="useAutoSendResume"><span class="slider"></span></label></div></details></div>
++    <div class="task-section">
++      <details class="advanced-settings" id="personalExtraDetails"><summary>补充信息（选填）<span id="personalExtraStatus" class="section-summary">未填写</span></summary><label for="aiRole">补充能力与求职偏好</label><textarea id="aiRole" rows="3" placeholder="如：会使用 Visio；能接受出差；期望薪资 20–25K"></textarea><p class="field-help">用于招呼语和自动回复，可随时修改或清空。</p></details>
++      <details class="advanced-settings" id="greetingOptions"><summary>调整招呼语（可选）<span id="greetingOptionsStatus" class="section-summary">使用默认要求</span></summary><label for="smartGreetingPrompt">自定义要求</label><textarea id="smartGreetingPrompt" rows="2" placeholder="如：强调项目交付经验，语气自然但自信"></textarea><p class="field-help">只调整写作方式，不改变岗位筛选规则。清空后使用默认要求。</p></details>
++      <div class="toggle-row compact"><span>自动发送附件简历</span><label class="switch"><input type="checkbox" id="useAutoSendResume"><span class="slider"></span></label></div>
++    </div>
+@@ -73 +77 @@
+-    <div class="card-h delivery-schedule-heading"><span>定时投递</span><span id="deliveryScheduleBadge" class="resume-section-status state-empty">未配置</span></div>
++    <div class="card-h delivery-schedule-heading"><span>定时投递</span><span id="scheduleConfigSaveState" class="section-summary state-saved" role="status">未配置</span><span id="deliveryScheduleBadge" class="resume-section-status state-empty">未配置</span></div>
+@@ -138 +142 @@
+-  <section class="card" id="runtimeLogCard"><button type="button" class="card-h open" data-toggle="runtimeLogBody" aria-expanded="true" aria-controls="runtimeLogBody"><span>诊断与日志</span><span class="card-head-actions"><span class="section-summary">遇到问题时查看</span><span class="chev">▾</span></span></button><div class="card-b runtime-log-shell" id="runtimeLogBody"><div class="log-toolbar"><button class="mini-btn" id="copyLog">复制全部</button><button class="mini-btn" id="clearLog">清空</button></div><div class="log-tabs" role="tablist" aria-label="运行日志分类"><button type="button" class="active" role="tab" aria-selected="true" data-log-tab="summary">摘要 <span id="logSummaryCount">0</span></button><button type="button" role="tab" aria-selected="false" data-log-tab="warning">警告 <span id="logWarningCount">0</span></button><button type="button" role="tab" aria-selected="false" data-log-tab="diagnostic">诊断 <span id="logDiagnosticCount">0</span></button></div><div class="log" id="logSummary" role="tabpanel" aria-live="polite"></div><div class="log" id="logWarning" role="tabpanel" aria-live="polite" hidden></div><div class="log" id="logDiagnostic" role="tabpanel" aria-live="polite" hidden></div></div></section>
++  <section class="card" id="runtimeLogCard"><button type="button" class="card-h open" data-toggle="runtimeLogBody" aria-expanded="true" aria-controls="runtimeLogBody"><span>运行记录</span><span class="card-head-actions"><span class="section-summary">遇到问题时查看</span><span class="chev">▾</span></span></button><div class="card-b runtime-log-shell" id="runtimeLogBody"><div class="log-toolbar"><label class="log-detail-toggle"><input type="checkbox" id="showTechnicalLogs"> 显示技术详情</label><button class="mini-btn" id="copyLog">复制全部</button><button class="mini-btn" id="clearLog">清空</button></div><p id="runtimeLogEmpty" class="field-help" role="status">暂无运行记录。</p><div class="log" id="runtimeLogList" role="log" aria-label="运行记录" aria-live="polite" hidden></div></div></section>
+diff --git a/origin-verson/boss-extension/src/sidepanel.css b/origin-verson/boss-extension/src/sidepanel.css
+index d568079..7360602 100644
+--- a/origin-verson/boss-extension/src/sidepanel.css
++++ b/origin-verson/boss-extension/src/sidepanel.css
+@@ -389,6 +389 @@ button:disabled { opacity: 0.55; cursor: default; }
+-.log-tabs { display: flex; gap: 3px; margin-bottom: 7px; padding: 3px; background: #e9eef6; border-radius: 8px; }
+-.log-tabs button { flex: 1; min-width: 0; padding: 6px 4px; background: transparent; color: #4b5563; font-size: 10px; line-height: 1.25; }
+-.log-tabs button.active { background: #fff; color: #174ea6; font-weight: 600; box-shadow: 0 1px 3px rgba(60,64,67,0.18); }
+-.log-tabs span { display: inline-flex; min-width: 16px; justify-content: center; margin-left: 2px; padding: 1px 4px; border-radius: 8px; background: #e8eaed; color: #4b5563; font-size: 9px; }
+-.log-tabs button[data-log-tab="warning"] span { background: #fef7e0; color: #7a4100; }
+-.log { height: 180px; overflow-y: auto; background: #1e1e1e; color: #d4d4d4; border-radius: 6px; padding: 8px; font-size: 11px; font-family: 'Consolas', monospace; line-height: 1.5; }
++.log { max-height: min(48vh, 420px); overflow-y: auto; background: var(--surface-panel); color: var(--text-strong); border-radius: 6px; padding: 8px; font-size: 12px; line-height: 1.6; overflow-wrap: anywhere; }
+@@ -397,4 +392,4 @@ button:disabled { opacity: 0.55; cursor: default; }
+-.log .info { color: #9cdcfe; }
+-.log .success { color: #6a9955; }
+-.log .error { color: #f44747; }
+-.log .warn { color: #ce9178; }
++.log .info { color: #3c4043; }
++.log .success { color: #137333; }
++.log .error { color: #b3261e; }
++.log .warn { color: #7a4100; }
+@@ -661,18 +656,9 @@ button:disabled { opacity: 0.55; cursor: default; }
+-.configuration-state-strip {
+-  display: flex;
+-  flex-wrap: wrap;
+-  gap: 8px 18px;
+-  padding: 10px 14px;
+-  border: 1px solid var(--border-subtle);
+-  border-radius: 10px;
+-  background: var(--surface-panel);
+-}
+-.configuration-state-strip > span { display: inline-flex; align-items: center; gap: 7px; min-width: 170px; }
+-.configuration-state-strip b { color: #3c4043; font-size: 11px; }
+-.configuration-state-strip em { font-size: 10px; font-style: normal; }
+-.configuration-state-strip .state-saved { color: #137333; }
+-.configuration-state-strip .state-busy,
+-.configuration-state-strip .state-dirty { color: #7a4100; }
+-.configuration-state-strip .state-error { color: #b3261e; }
+-.configuration-state-strip .state-running { color: #174ea6; }
+-.configuration-state-strip .state-idle { color: #5f6368; }
++.advanced-settings > summary .section-summary { margin-left: 8px; font-weight: normal; }
++#scheduleConfigSaveState.state-dirty, #scheduleConfigSaveState.state-busy { color: #7a4100; }
++#scheduleConfigSaveState.state-error { color: #b3261e; }
++#scheduleConfigSaveState.state-saved { color: #137333; }
++.run-action-feedback { margin: 12px 0 0; color: #b3261e; font-size: 12px; line-height: 1.6; overflow-wrap: anywhere; }
++.log-toolbar { flex-wrap: wrap; align-items: center; gap: 8px; }
++.log-detail-toggle { display: inline-flex; align-items: center; gap: 4px; margin-right: auto; font-size: 12px; }
++.log-detail-toggle input { width: auto; }
++.log > div { padding: 5px 0; border-bottom: 1px solid var(--border-subtle); white-space: pre-wrap; }
+@@ -768 +753,0 @@ button:disabled { opacity: 0.55; cursor: default; }
+-.log { height: min(48vh, 420px); }
+diff --git a/origin-verson/boss-extension/src/sidepanel.js b/origin-verson/boss-extension/src/sidepanel.js
+index f03901d..20ff1dd 100644
+--- a/origin-verson/boss-extension/src/sidepanel.js
++++ b/origin-verson/boss-extension/src/sidepanel.js
+@@ -205 +205 @@ let latestRunOutcomes = [];
+-const sectionSaveStates = { basic: 'saved', greeting: 'saved', schedule: 'saved' };
++let lastRunEndReason = '';
+@@ -532 +532 @@ function renderRunEligibility(eligibility = runtimeEligibilityOverride || buildC
+-  if (typeof lastExecutorSnapshotPhase !== 'undefined' && lastExecutorSnapshotPhase === 'done' && eligibility.state === 'ready') {
++  if (typeof lastExecutorSnapshotPhase !== 'undefined' && (lastExecutorSnapshotPhase === 'done' || (lastExecutorSnapshotPhase === 'idle' && lastRunEndReason)) && eligibility.state === 'ready') {
+@@ -534 +534 @@ function renderRunEligibility(eligibility = runtimeEligibilityOverride || buildC
+-    $('runEligibilityDetail').textContent = '本轮结果见下方；再次执行将开始新一轮。';
++    $('runEligibilityDetail').textContent = lastRunEndReason || '本轮结果见投递信息；再次执行将开始新一轮。';
+@@ -544,0 +545,2 @@ function renderConfigurationUi() {
++  $('personalExtraStatus').textContent = $('aiRole').value.trim() ? '已填写' : '未填写';
++  $('greetingOptionsStatus').textContent = $('smartGreetingPrompt').value.trim() ? '已设置' : '使用默认要求';
+@@ -599,11 +601,4 @@ function setSaveStatus(state, text) {
+-function setSectionSaveState(group, state, text) {
+-  const ids = {
+-    basic: 'basicConfigSaveState',
+-    greeting: 'greetingConfigSaveState',
+-    schedule: 'scheduleConfigSaveState',
+-  };
+-  const node = $(ids[group]);
+-  if (!node) return;
+-  sectionSaveStates[group] = state;
+-  node.className = `state-${state}`;
+-  node.textContent = text || ({ saved: '已自动保存', busy: '保存中…', dirty: '有未保存修改', error: '保存失败' })[state] || state;
++function setScheduleSaveState(state, text) {
++  const node = $('scheduleConfigSaveState');
++  node.className = `section-summary state-${state}`;
++  node.textContent = text || ({ saved: '已保存', busy: '保存中…', dirty: '有未保存修改', error: '保存失败' })[state] || state;
+@@ -612,15 +607,4 @@ function setSectionSaveState(group, state, text) {
+-function saveGroupForControl(control) {
+-  return control?.closest?.('#autoReplyCard') || ['smartGreetingPrompt', 'useAutoSendResume'].includes(control?.id)
+-    ? 'greeting'
+-    : 'basic';
+-}
+-
+-function renderRunConfigSnapshotState(phase) {
+-  const node = $('runConfigSnapshotState');
+-  if (!node) return;
+-  const active = ['collecting', 'screening', 'preparing', 'review', 'delivering', 'paused'].includes(String(phase || ''));
+-  node.className = active ? 'state-running' : 'state-idle';
+-  node.textContent = ['collecting', 'screening', 'preparing'].includes(phase)
+-    ? '按本次收集设置执行'
+-    : (phase === 'review' ? '投递时读取最新设置' : (active ? '按本次投递设置执行' : (phase === 'done' ? '本轮已结束' : '尚未启动')));
+-  node.title = '筛选设置在下次收集时生效；招呼语、模型及附件设置在开始或恢复投递时读取。当前发送步骤不会实时重载全部设置。';
++function setRunActionFeedback(message = '') {
++  const node = $('runActionFeedback');
++  node.textContent = message;
++  node.hidden = !message;
+@@ -647 +631 @@ function recheckDeliveryScheduleAfterConfigChange() {
+-function scheduleConfigSave(delay = 500, group = 'basic') {
++function scheduleConfigSave(delay = 500) {
+@@ -651 +635 @@ function scheduleConfigSave(delay = 500, group = 'basic') {
+-  setSectionSaveState(group, 'busy');
++
+@@ -658,2 +642,2 @@ function scheduleConfigSave(delay = 500, group = 'basic') {
+-        setSectionSaveState('basic', 'saved');
+-        setSectionSaveState('greeting', 'saved');
++
++
+@@ -664 +648 @@ function scheduleConfigSave(delay = 500, group = 'basic') {
+-        setSectionSaveState(group, 'error');
++
+@@ -677 +661 @@ document.querySelectorAll('.config-card input, .config-card textarea, .config-ca
+-    scheduleConfigSave(eventName === 'change' ? 0 : 500, saveGroupForControl(control));
++    scheduleConfigSave(eventName === 'change' ? 0 : 500);
+@@ -725,2 +709,2 @@ function loadCfg() {
+-    setSectionSaveState('basic', 'saved');
+-    setSectionSaveState('greeting', 'saved');
++
++
+@@ -772,3 +755,0 @@ async function saveCfg() {
+-const LOG_PANEL_IDS = { summary: 'logSummary', warning: 'logWarning', diagnostic: 'logDiagnostic' };
+-const LOG_COUNT_IDS = { summary: 'logSummaryCount', warning: 'logWarningCount', diagnostic: 'logDiagnosticCount' };
+-let activeLogCategory = 'summary';
+@@ -778 +759 @@ function inferLogCategory(text, level, category) {
+-  if (LOG_PANEL_IDS[category]) return category;
++  if (['summary', 'warning', 'diagnostic'].includes(category)) return category;
+@@ -784,3 +765,11 @@ function inferLogCategory(text, level, category) {
+-function updateLogCounts() {
+-  for (const category of Object.keys(LOG_PANEL_IDS)) {
+-    $(LOG_COUNT_IDS[category]).textContent = String(runtimeLogEntries.filter(entry => entry.category === category).length);
++function renderRuntimeLogs() {
++  const list = $('runtimeLogList');
++  const showDetails = $('showTechnicalLogs').checked;
++  const entries = runtimeLogEntries.filter(entry => showDetails || entry.category !== 'diagnostic' || ['warn', 'error'].includes(entry.level));
++  list.replaceChildren();
++  for (const entry of entries) {
++    const row = document.createElement('div');
++    row.className = entry.level;
++    const label = entry.level === 'error' ? '失败 · ' : entry.level === 'warn' ? '提醒 · ' : entry.category === 'diagnostic' ? '技术 · ' : '';
++    row.textContent = '[' + new Date(entry.at).toLocaleTimeString() + '] ' + label + entry.text;
++    list.appendChild(row);
+@@ -787,0 +777,4 @@ function updateLogCounts() {
++  list.hidden = entries.length === 0;
++  $('runtimeLogEmpty').hidden = entries.length > 0;
++  $('runtimeLogEmpty').textContent = runtimeLogEntries.length ? '暂无过程记录，可勾选“显示技术详情”查看。' : '暂无运行记录。';
++  list.scrollTop = list.scrollHeight;
+@@ -791,4 +784 @@ function addLog(text, level, category, at) {
+-  const resolvedCategory = inferLogCategory(text, level, category);
+-  const log = $(LOG_PANEL_IDS[resolvedCategory]);
+-  const timestamp = at ? new Date(at) : new Date();
+-  const atIso = timestamp.toISOString();
++  const atIso = (at ? new Date(at) : new Date()).toISOString();
+@@ -796,6 +786,2 @@ function addLog(text, level, category, at) {
+-  const div = document.createElement('div');
+-  div.className = level || 'info';
+-  div.textContent = '[' + timestamp.toLocaleTimeString() + '] ' + text;
+-  log.appendChild(div);
+-  log.scrollTop = log.scrollHeight;
+-  runtimeLogEntries.push({ text: String(text || ''), level: level || 'info', category: resolvedCategory, at: atIso });
++  runtimeLogEntries.push({ text: String(text || ''), level: level || 'info', category: inferLogCategory(text, level, category), at: atIso });
++  runtimeLogEntries.sort((a, b) => new Date(a.at) - new Date(b.at));
+@@ -803 +789 @@ function addLog(text, level, category, at) {
+-  updateLogCounts();
++  renderRuntimeLogs();
+@@ -806,12 +792 @@ function addLog(text, level, category, at) {
+-document.querySelectorAll('[data-log-tab]').forEach(button => {
+-  button.addEventListener('click', () => {
+-    activeLogCategory = button.dataset.logTab;
+-    document.querySelectorAll('[data-log-tab]').forEach(item => {
+-      const active = item === button;
+-      item.classList.toggle('active', active);
+-      item.setAttribute('aria-selected', String(active));
+-    });
+-    for (const [category, id] of Object.entries(LOG_PANEL_IDS)) $(id).hidden = category !== activeLogCategory;
+-  });
+-});
+-
++$('showTechnicalLogs').addEventListener('change', renderRuntimeLogs);
+@@ -820,2 +795 @@ $('clearLog').addEventListener('click', () => {
+-  Object.values(LOG_PANEL_IDS).forEach(id => { $(id).textContent = ''; });
+-  updateLogCounts();
++  renderRuntimeLogs();
+@@ -1044,9 +1018,4 @@ function renderExecutorCurrentJob(job, phase) {
+-  node.hidden = phase === 'done';
+-  $('phaseText').hidden = phase === 'done';
+-  const phaseLabel = ({
+-    collecting: '正在收集岗位', screening: '正在筛选岗位', review: '等待挑选岗位',
+-    preparing: '正在预生成招呼语', delivering: '正在执行投递', paused: '流程已暂停', done: '本轮已完成', idle: '等待开始收集',
+-  })[phase] || '等待开始收集';
+-  node.textContent = job?.name
+-    ? `${phaseLabel}：${job.name}${job.company ? ` · ${job.company}` : ''}`
+-    : phaseLabel;
++  node.hidden = !job?.name || ['idle', 'done', 'stopped'].includes(phase);
++  node.textContent = job?.name ? [job.name, job.company].filter(Boolean).join(' · ') : '';
++  $('progText').hidden = ['idle', 'done', 'stopped'].includes(phase);
++
+@@ -1055,0 +1025,2 @@ function renderRunFunnel(stats, queueLength, outcomes) {
++  lastRunEndReason = stats?.endReason || '';
++  if (typeof lastExecutorSnapshotPhase !== 'undefined' && (lastExecutorSnapshotPhase === 'done' || (lastExecutorSnapshotPhase === 'idle' && lastRunEndReason))) renderRunEligibility();
+@@ -1059 +1030,2 @@ function renderRunFunnel(stats, queueLength, outcomes) {
+-    $('runtimeTargetSummary').textContent = '尚未开始';
++    $('runtimeTargetSummary').textContent = '';
++    $('runtimeTargetSummary').hidden = true;
+@@ -1068,0 +1041 @@ function renderRunFunnel(stats, queueLength, outcomes) {
++  $('runtimeTargetSummary').hidden = false;
+@@ -1221 +1194 @@ $('retryFailedDeliveries').addEventListener('click', async () => {
+-    renderRunConfigSnapshotState('delivering');
++
+@@ -1272 +1245 @@ function refreshExecutorSnapshot() {
+-    renderRunConfigSnapshotState(response.phase);
++
+@@ -1296,0 +1270 @@ function renderRuntimeEligibility(phase, blocker) {
++  if ($('runActionFeedback').textContent === '正在恢复…') setRunActionFeedback();
+@@ -1305 +1279,3 @@ function renderRuntimeEligibility(phase, blocker) {
+-    runtimeEligibilityOverride = { state: 'waiting', title: '本轮任务正在执行', detail: '关闭侧边栏不会中断当前批次。' };
++    runtimeEligibilityOverride = { state: 'waiting', title: EXECUTOR_PHASE_LABELS[phase], detail: '关闭侧边栏不会中断当前批次。' };
++  } else if (phase === 'stopped') {
++    runtimeEligibilityOverride = { state: 'ready', title: '本轮已停止', detail: lastRunEndReason || '已停止本轮任务；已保存的定时计划不受影响。' };
+@@ -1403,0 +1380 @@ async function startImmediateRun(autoDeliver, options = {}) {
++  setRunActionFeedback();
+@@ -1408,2 +1385,2 @@ async function startImmediateRun(autoDeliver, options = {}) {
+-    setSectionSaveState('basic', 'saved');
+-    setSectionSaveState('greeting', 'saved');
++
++
+@@ -1413,0 +1391 @@ async function startImmediateRun(autoDeliver, options = {}) {
++    setRunActionFeedback('无法开始投递：' + message);
+@@ -1428 +1406 @@ async function startImmediateRun(autoDeliver, options = {}) {
+-  renderRunConfigSnapshotState('collecting');
++
+@@ -1429,0 +1408 @@ async function startImmediateRun(autoDeliver, options = {}) {
++  renderRuntimeEligibility('collecting', '');
+@@ -1438,0 +1418 @@ async function startImmediateRun(autoDeliver, options = {}) {
++    renderRuntimeEligibility('idle', '');
+@@ -1440,0 +1421 @@ async function startImmediateRun(autoDeliver, options = {}) {
++    setRunActionFeedback('无法开始收集：' + error);
+@@ -1454,0 +1436 @@ $('btnPause').addEventListener('click', async () => {
++  setRunActionFeedback();
+@@ -1460 +1442 @@ $('btnPause').addEventListener('click', async () => {
+-    if (isPausing) $('phaseText').textContent = '已暂停';
++    if (isPausing) { $('phaseText').textContent = '已暂停'; renderRuntimeEligibility('paused', '用户暂停'); }
+@@ -1462,0 +1445 @@ $('btnPause').addEventListener('click', async () => {
++      setRunActionFeedback('正在恢复…');
+@@ -1466 +1449,3 @@ $('btnPause').addEventListener('click', async () => {
+-    addLog((isPausing ? '暂停失败：' : '继续失败：') + userFacingExtensionError(error), 'error');
++    const message = (isPausing ? '暂停失败：' : '继续失败：') + userFacingExtensionError(error);
++    setRunActionFeedback(message);
++    addLog(message, 'error');
+@@ -1473,0 +1459 @@ $('btnStop').addEventListener('click', async () => {
++  setRunActionFeedback();
+@@ -1480,0 +1467 @@ $('btnStop').addEventListener('click', async () => {
++    renderRuntimeEligibility('stopped', '');
+@@ -1482,0 +1470 @@ $('btnStop').addEventListener('click', async () => {
++    setRunActionFeedback('停止失败：' + userFacingExtensionError(error));
+@@ -1761,0 +1750 @@ async function startSelectedDelivery(selected) {
++  setRunActionFeedback();
+@@ -1776,0 +1766 @@ async function startSelectedDelivery(selected) {
++      setRunActionFeedback('启动投递失败：' + (response?.error || chrome.runtime.lastError?.message || '未知错误'));
+@@ -1814 +1804 @@ chrome.runtime?.onMessage?.addListener(msg => {
+-    renderRunConfigSnapshotState(msg.phase);
++
+@@ -1860,2 +1850,2 @@ chrome.runtime?.onMessage?.addListener(msg => {
+-    renderRuntimeEligibility(msg.stopped ? 'idle' : 'done', '');
+-    renderRunConfigSnapshotState('done');
++    renderRuntimeEligibility(msg.stopped ? 'stopped' : 'done', '');
++
+@@ -2300 +2290 @@ function renderDeliveryScheduleStatus(data, options = {}) {
+-    setSectionSaveState('schedule', 'saved', schedule.enabled ? '已保存并生效' : (configured ? '已保存，未启用' : '未配置'));
++    setScheduleSaveState('saved', schedule.enabled ? '已保存并生效' : (configured ? '已保存，未启用' : '未配置'));
+@@ -2325 +2315 @@ function renderDeliveryScheduleDraftState() {
+-  setSectionSaveState('schedule', 'dirty');
++  setScheduleSaveState('dirty');
+@@ -2386 +2376 @@ $('saveDeliverySchedule').addEventListener('click', async () => {
+-    setSectionSaveState('schedule', 'error', '配置有误');
++    setScheduleSaveState('error', '配置有误');
+@@ -2396 +2386 @@ $('saveDeliverySchedule').addEventListener('click', async () => {
+-    setSectionSaveState('schedule', 'saved', rawSchedule.enabled ? '已保存并生效' : '已保存，未启用');
++    setScheduleSaveState('saved', rawSchedule.enabled ? '已保存并生效' : '已保存，未启用');
+@@ -2399 +2389 @@ $('saveDeliverySchedule').addEventListener('click', async () => {
+-    setSectionSaveState('schedule', 'error');
++    setScheduleSaveState('error');

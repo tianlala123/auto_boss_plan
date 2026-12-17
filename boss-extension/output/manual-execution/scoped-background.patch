@@ -1,0 +1,116 @@
+--- a/origin-verson/boss-extension/src/background.js
++++ b/origin-verson/boss-extension/src/background.js
+@@ -981,6 +981,8 @@
+ let collectionPhaseBeforePause = 'collecting';
+ function runCollect(controlContext) {
+   if (collectionRunPromise) return collectionRunPromise;
++  // 本次触发来源仅在运行内保留；队列的计划标识继续用于分组配额和记账。
++  state.scheduledExecution = Boolean(controlContext?.scheduleSlotKey);
+   collectionRunPromise = runCollectInternal(controlContext).finally(() => { collectionRunPromise = null; });
+   return collectionRunPromise;
+ }
+@@ -1130,7 +1132,7 @@
+       await persistExecutionQueue({ sw_queue: [], sw_queue_index: 0 });
+       state.searchRun.pendingJobs = [];
+       await persistRunViewSnapshot();
+-      if (!controlContext?.deferDelivery && await continueSuccessRun()) runDeliver(Boolean(state.searchRun.control.scheduleSlotKey)).catch(error => enterPausedState(error.message));
++      if (!controlContext?.deferDelivery && await continueSuccessRun()) runDeliver(state.scheduledExecution).catch(error => enterPausedState(error.message));
+       return;
+     }
+     if (controlContext?.scheduleSlotKey) await completeScheduledRun({ attempted: 0, succeeded: 0, failed: 0, skipped: 0, reason: collectionFailures ? 'collection-failed' : 'no-jobs' });
+@@ -1409,7 +1411,7 @@
+   if (!await waitForCollectionResume()) return;
+   if (controlContext?.deferDelivery) return;
+   if (state.searchRun && !state.queue.length) {
+-    if (await continueSuccessRun()) runDeliver(Boolean(state.searchRun.control.scheduleSlotKey)).catch(error => enterPausedState(error.message));
++    if (await continueSuccessRun()) runDeliver(state.scheduledExecution).catch(error => enterPausedState(error.message));
+     return;
+   }
+   // “由我确认”只需要岗位筛选结果。招呼语在用户确认投递后读取完整 JD 生成，
+@@ -1515,7 +1517,7 @@
+ 
+   if (!await waitForCollectionResume()) return;
+   if (controlContext?.autoDeliver && state.queue.length) {
+-    const scheduledAutoDelivery = Boolean(controlContext?.scheduleSlotKey);
++    const scheduledAutoDelivery = state.scheduledExecution;
+     await Promise.all(state.queue.map(job => updateRunJobState(job, {
+       status: 'approved-for-delivery',
+       reason: scheduledAutoDelivery ? '定时计划自动投递' : '用户选择立即投递',
+@@ -1524,7 +1526,7 @@
+     })));
+     log((scheduledAutoDelivery ? '⏱ 定时计划' : '▶ 即时执行') + '自动投递已选择 ' + state.queue.length + ' 个岗位，进入投递', 'success');
+     if (scheduledAutoDelivery) await writeDeliveryScheduleRuntime({ status: 'delivering', pendingQueue: true });
+-    runDeliver(scheduledAutoDelivery).catch(error => {
++    runDeliver(state.scheduledExecution).catch(error => {
+       enterPausedState(error.message || '投递启动失败').catch(() => {});
+       log((scheduledAutoDelivery ? '定时投递' : '立即投递') + '启动失败：' + error.message, 'error');
+     });
+@@ -1916,6 +1918,13 @@
+       reason = '当前搜索范围已用尽，未达到成功投递目标';
+       break;
+     }
++    if (state.scheduledExecution) {
++      const gate = await gateSendBlocked(cfg);
++      if (gate.blocked) {
++        await enterPausedState(gate.reason + (gate.nextWindow ? '，下一窗口 ' + gate.nextWindow : ''));
++        return false;
++      }
++    }
+     log('本轮成功 ' + summary.ok + '/' + run.target + '，继续补充未处理岗位');
+     await runCollectInternal({ ...run.control, supplement: true, deferDelivery: true });
+     if (state.paused || state.aborted) return false;
+@@ -1954,8 +1963,8 @@
+ }
+ 
+ async function runDeliverInternal(scheduledRun = false) {
++  state.scheduledExecution = scheduledRun;
+   const activeSuccessRun = state.searchRun && !state.searchRun.endReason;
+-  scheduledRun = Boolean(state.searchRun?.control.scheduleSlotKey) || scheduledRun;
+   if (activeSuccessRun && state.queueIndex >= state.queue.length) {
+     if (!await continueSuccessRun()) return;
+     if (!state.searchRun.control.autoDeliver) return;
+@@ -1986,7 +1995,7 @@
+   state.phase = 'delivering'; pushPhase();
+ 
+   // 发送时间检查：仅定时执行受计划日期和窗口约束
+-  const gate1 = await gateSendBlocked(cfg, { ignoreScheduleTiming: !scheduledRun });
++  const gate1 = await gateSendBlocked(cfg, { ignoreScheduleTiming: !state.scheduledExecution });
+   if (gate1.blocked) {
+     await enterPausedState(gate1.reason + (gate1.nextWindow ? '，下一窗口 ' + gate1.nextWindow : ''));
+     return;
+@@ -2011,7 +2020,7 @@
+     if (activeSuccessRun && currentRunSummary().ok >= state.searchRun.target) break;
+ 
+     // 发送时间检查——每个岗位开始前
+-    const gate2 = await gateSendBlocked(cfg, { ignoreScheduleTiming: !scheduledRun });
++    const gate2 = await gateSendBlocked(cfg, { ignoreScheduleTiming: !state.scheduledExecution });
+     if (gate2.blocked) {
+       await enterPausedState(gate2.reason + (gate2.nextWindow ? '，下一窗口 ' + gate2.nextWindow : ''));
+       break;
+@@ -2199,7 +2208,7 @@
+         }
+       }
+ 
+-      const gate3 = await gateSendBlocked(cfg, { ignoreScheduleTiming: !scheduledRun });
++      const gate3 = await gateSendBlocked(cfg, { ignoreScheduleTiming: !state.scheduledExecution });
+       if (gate3.blocked) {
+         log('⏸ ' + gate3.reason + (gate3.nextWindow ? '，下一窗口 ' + gate3.nextWindow : '') + '，不发送（保留队列位置）', 'warn');
+         progress(i, total, '投递');
+@@ -2376,7 +2385,7 @@
+   }
+ 
+   if (activeSuccessRun) {
+-    if (await continueSuccessRun()) return runDeliverInternal(scheduledRun);
++    if (await continueSuccessRun()) return runDeliverInternal(state.scheduledExecution);
+     return;
+   }
+   state.phase = 'done'; pushPhase();
+@@ -3168,6 +3177,8 @@
+     return { accepted: true, phase: 'paused' };
+   }
+   if (normalized === 'resume') {
++    // 用户继续也作用于尚未退出的收集/发送循环，不重建队列或继承旧定时来源。
++    state.scheduledExecution = false;
+     state.paused = false;
+     state.blocker = '';
+     if (state.searchRun) for (const target of state.searchRun.targets) target.error = '';

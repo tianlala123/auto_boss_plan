@@ -1,0 +1,20 @@
+✔ T2 stale company switches never call scoring or block suitable jobs (4.877ms)
+✔ T2 full JD mismatch still skips and unavailable greeting AI still pauses (3.362ms)
+✔ T2 removes scoring configuration and execution but keeps historical reason labels (403.1758ms)
+✔ 完整JD命中任一否决词即跳过，支持换行、空白及英文大小写 (1.5421ms)
+✔ 未命中继续，空规则不改变原有JD缺失处理 (1.8613ms)
+✔ 启用规则后空JD、失败回执和非文本JD均不进入后续发送流程 (3.1958ms)
+✔ 按字面匹配否定句，不添加语义判断或正则规则 (1.9657ms)
+✔ 标题与JD配置分别读取，旧配置默认不启用JD规则 (2.0665ms)
+✔ 完整JD规则在读取后、招呼语生成前，标题初筛不使用JD配置 (0.3672ms)
+✔ 适配与招呼语一次生成，只有正文发送；同资料缓存零调用 (2.9629ms)
+✔ 明确不适合不重试、不缓存；判断格式错误最多两次；没有JD不调用模型 (3.9846ms)
+✔ 零关键词分仍进入候选，不调用低分拒绝分支 (1.2036ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 919.8753

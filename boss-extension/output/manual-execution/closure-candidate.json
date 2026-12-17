@@ -1,0 +1,40 @@
+{
+  "base": "3d11bf902a407afb3745ad7f2a8948c6bb910861",
+  "tree": "34b8beeade844504fbe894f1af1d83b33ccc1b71",
+  "srcTree": "4c9e4e643a82d78e8f98b8037ccb5ef71d00c205",
+  "testsTree": "27fb3cb5cb95a47f3114594e16020b59e047e632",
+  "path": "USER_HOME\\AppData\\Local\\Temp\\boss-extension-candidate-blobs-lffrko9x\\origin-verson\\boss-extension",
+  "allowed": [
+    "origin-verson/boss-extension/src/background.js",
+    "origin-verson/boss-extension/src/content-search.js",
+    "origin-verson/boss-extension/tests/article-improvements.test.js",
+    "origin-verson/boss-extension/tests/extension-schedule-integration.test.js",
+    "origin-verson/boss-extension/tests/greeting-body-optimization.test.js",
+    "origin-verson/boss-extension/tests/p0-greeting-flow.test.js",
+    "origin-verson/boss-extension/tests/manual-execution-source.test.js",
+    "origin-verson/boss-extension/tests/success-target.test.js",
+    "origin-verson/boss-extension/tests/p0-delivery-recovery.test.js"
+  ],
+  "archivePath": "USER_HOME\\AppData\\Local\\Temp\\boss-extension-candidate-31n9rap9\\origin-verson\\boss-extension",
+  "exportMethod": "git ls-tree + cat-file raw blobs, includes shared resume-send fixture",
+  "commitParent": "740f58d7caa73c26dfda569a67b542872a469296",
+  "finalTree": "a63cf68ea6f404c5edcfa18e90ddcf6d259e86a0",
+  "finalAllowed": [
+    "origin-verson/boss-extension/src/background.js",
+    "origin-verson/boss-extension/src/content-search.js",
+    "origin-verson/boss-extension/tests/article-improvements.test.js",
+    "origin-verson/boss-extension/tests/extension-schedule-integration.test.js",
+    "origin-verson/boss-extension/tests/greeting-body-optimization.test.js",
+    "origin-verson/boss-extension/tests/p0-greeting-flow.test.js",
+    "origin-verson/boss-extension/tests/manual-execution-source.test.js",
+    "origin-verson/boss-extension/tests/success-target.test.js",
+    "origin-verson/boss-extension/tests/p0-delivery-recovery.test.js",
+    "origin-verson/boss-extension/docs/product-decisions.md",
+    "origin-verson/boss-extension/output/manual-execution/verification.md",
+    "origin-verson/boss-extension/output/manual-execution/closure-before-tests.txt",
+    "origin-verson/boss-extension/output/manual-execution/closure-targeted-tests.txt",
+    "origin-verson/boss-extension/output/manual-execution/candidate-checks.txt",
+    "origin-verson/boss-extension/output/manual-execution/candidate-all-tests.txt"
+  ],
+  "pmDocPrefixHash": "492f8ebd6bc6a06af7648642d03b50ad04974347ab5f086a88d8cf06d3cd7835"
+}

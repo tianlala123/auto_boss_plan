@@ -1,0 +1,160 @@
+TAP version 13
+# Subtest: 定时队列窗口外：手动投递通过，自动投递仍暂停
+not ok 1 - 定时队列窗口外：手动投递通过，自动投递仍暂停
+  ---
+  duration_ms: 6.6461
+  type: 'test'
+  location: 'REPO_ROOT\\origin-verson\\boss-extension\\tests\\manual-execution-source.test.js:33:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + undefined
+    - 'passed-time-gate'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'passed-time-gate'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (REPO_ROOT\origin-verson\boss-extension\tests\manual-execution-source.test.js:37:12)
+    async Test.run (node:internal/test_runner/test:1332:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3)
+  ...
+# Subtest: 手动投递不受计划星期影响；自动仍遵守计划星期
+ok 2 - 手动投递不受计划星期影响；自动仍遵守计划星期
+  ---
+  duration_ms: 1.2857
+  type: 'test'
+  ...
+# Subtest: 投递选中岗位真实入口以手动方式进入定时队列
+not ok 3 - 投递选中岗位真实入口以手动方式进入定时队列
+  ---
+  duration_ms: 1.7719
+  type: 'test'
+  location: 'REPO_ROOT\\origin-verson\\boss-extension\\tests\\manual-execution-source.test.js:49:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + undefined
+    - 'passed-time-gate'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'passed-time-gate'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (REPO_ROOT\origin-verson\boss-extension\tests\manual-execution-source.test.js:55:10)
+    async Test.run (node:internal/test_runner/test:1332:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+# Subtest: 手动继续覆盖未退出的投递或收集循环，保留计数游标和身份
+not ok 4 - 手动继续覆盖未退出的投递或收集循环，保留计数游标和身份
+  ---
+  duration_ms: 1.433
+  type: 'test'
+  location: 'REPO_ROOT\\origin-verson\\boss-extension\\tests\\manual-execution-source.test.js:57:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    true !== false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (REPO_ROOT\origin-verson\boss-extension\tests\manual-execution-source.test.js:66:12)
+    async Test.run (node:internal/test_runner/test:1332:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+# Subtest: 新的手动收集清除旧执行来源，自动定时收集明确设置来源
+not ok 5 - 新的手动收集清除旧执行来源，自动定时收集明确设置来源
+  ---
+  duration_ms: 1.2743
+  type: 'test'
+  location: 'REPO_ROOT\\origin-verson\\boss-extension\\tests\\manual-execution-source.test.js:73:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    true !== false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (REPO_ROOT\origin-verson\boss-extension\tests\manual-execution-source.test.js:77:53)
+    async Test.run (node:internal/test_runner/test:1332:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+# Subtest: 窗口外成功目标补充：自动暂停，手动继续沿用下一页及累计成功
+not ok 6 - 窗口外成功目标补充：自动暂停，手动继续沿用下一页及累计成功
+  ---
+  duration_ms: 1.6432
+  type: 'test'
+  location: 'REPO_ROOT\\origin-verson\\boss-extension\\tests\\manual-execution-source.test.js:80:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    true !== false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (REPO_ROOT\origin-verson\boss-extension\tests\manual-execution-source.test.js:93:12)
+    async Test.run (node:internal/test_runner/test:1332:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+# Subtest: 暂停后继续已确认发送检查点，不重复发送招呼语
+ok 7 - 暂停后继续已确认发送检查点，不重复发送招呼语
+  ---
+  duration_ms: 3.1056
+  type: 'test'
+  ...
+# Subtest: 自动恢复仍显式定时；三个发送检查点及补充链路读取当前来源
+not ok 8 - 自动恢复仍显式定时；三个发送检查点及补充链路读取当前来源
+  ---
+  duration_ms: 0.4382
+  type: 'test'
+  location: 'REPO_ROOT\\origin-verson\\boss-extension\\tests\\manual-execution-source.test.js:114:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    0 !== 3
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 3
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (REPO_ROOT\origin-verson\boss-extension\tests\manual-execution-source.test.js:117:10)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1325:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+    Test.postRun (node:internal/test_runner/test:1465:19)
+    Test.run (node:internal/test_runner/test:1390:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 2
+# fail 6
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 152.9897

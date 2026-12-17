@@ -1,0 +1,246 @@
+TAP version 13
+# Subtest: 首批跳过后继续下一页，成功达到目标后不再搜索，结果跨批累计
+ok 1 - 首批跳过后继续下一页，成功达到目标后不再搜索，结果跨批累计
+  ---
+  duration_ms: 13.802
+  type: 'test'
+  ...
+# Subtest: 空的后续页结束，不重新执行上一批；错误保留为暂停而不是耗尽
+ok 2 - 空的后续页结束，不重新执行上一批；错误保留为暂停而不是耗尽
+  ---
+  duration_ms: 7.5818
+  type: 'test'
+  ...
+# Subtest: 补充候选交还手动挑选，既不发送也不丢已成功记录
+ok 3 - 补充候选交还手动挑选，既不发送也不丢已成功记录
+  ---
+  duration_ms: 3.8416
+  type: 'test'
+  ...
+# Subtest: 暂停不补充，成功组不再搜索，其他组保留自己的目标
+ok 4 - 暂停不补充，成功组不再搜索，其他组保留自己的目标
+  ---
+  duration_ms: 2.8237
+  type: 'test'
+  ...
+# Subtest: 发送校验期间暂停不启动招呼语，招呼语返回期间暂停不启动附件
+ok 5 - 发送校验期间暂停不启动招呼语，招呼语返回期间暂停不启动附件
+  ---
+  duration_ms: 2.6092
+  type: 'test'
+  ...
+# Subtest: 试运行即使同时携带自动模式也只展示三份预览，不创建补充搜索任务
+ok 6 - 试运行即使同时携带自动模式也只展示三份预览，不创建补充搜索任务
+  ---
+  duration_ms: 3.4321
+  type: 'test'
+  ...
+# Subtest: 已有运行快照恢复后沿用下一页和本轮成功数
+ok 7 - 已有运行快照恢复后沿用下一页和本轮成功数
+  ---
+  duration_ms: 5.7422
+  type: 'test'
+  ...
+# Subtest: 生产分页处理器支持第六页，保留整页岗位，并只用有效空列表确认耗尽
+ok 8 - 生产分页处理器支持第六页，保留整页岗位，并只用有效空列表确认耗尽
+  ---
+  duration_ms: 3.4911
+  type: 'test'
+  ...
+# Subtest: 实际投递循环在成功目标已满时不启动下一岗位，剩余额度不足也不会补充
+ok 9 - 实际投递循环在成功目标已满时不启动下一岗位，剩余额度不足也不会补充
+  ---
+  duration_ms: 7.7636
+  type: 'test'
+  ...
+# Subtest: 投递信息将筛选排除与跳过分离，发送步骤只出现在对应岗位详情
+ok 10 - 投递信息将筛选排除与跳过分离，发送步骤只出现在对应岗位详情
+  ---
+  duration_ms: 5.1579
+  type: 'test'
+  ...
+# Subtest: 跨关键词和跨批去重为零仍沿用前进页码，后续新岗位可进入队列
+not ok 11 - 跨关键词和跨批去重为零仍沿用前进页码，后续新岗位可进入队列
+  ---
+  duration_ms: 3.895
+  type: 'test'
+  location: 'REPO_ROOT\\origin-verson\\boss-extension\\tests\\success-target.test.js:193:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+
+    + '搜索接口重复返回已处理岗位，无法继续分页'
+    - ''
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: ''
+  actual: '搜索接口重复返回已处理岗位，无法继续分页'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (REPO_ROOT\origin-verson\boss-extension\tests\success-target.test.js:202:10)
+    async Test.run (node:internal/test_runner/test:1332:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+# Subtest: 接口未推进页码时保留分页错误，不冒充耗尽或无限重试
+not ok 12 - 接口未推进页码时保留分页错误，不冒充耗尽或无限重试
+  ---
+  duration_ms: 3.8416
+  type: 'test'
+  location: 'REPO_ROOT\\origin-verson\\boss-extension\\tests\\success-target.test.js:210:1'
+  failureType: 'testCodeFailure'
+  error: 'The "string" argument must be of type string. Received type undefined (undefined)'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (REPO_ROOT\origin-verson\boss-extension\tests\success-target.test.js:215:10)
+    async Test.run (node:internal/test_runner/test:1332:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+# Subtest: 生产采集允许不同页面全部由已见岗位组成，但拒绝相同整页重复响应
+not ok 13 - 生产采集允许不同页面全部由已见岗位组成，但拒绝相同整页重复响应
+  ---
+  duration_ms: 2.4394
+  type: 'test'
+  location: 'REPO_ROOT\\origin-verson\\boss-extension\\tests\\success-target.test.js:220:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+
+    false !== true
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (REPO_ROOT\origin-verson\boss-extension\tests\success-target.test.js:236:12)
+    async Test.run (node:internal/test_runner/test:1332:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+# Subtest: 生产恢复函数恢复搜索和筛选，不把后台重载变成人工暂停
+not ok 14 - 生产恢复函数恢复搜索和筛选，不把后台重载变成人工暂停
+  ---
+  duration_ms: 3.9179
+  type: 'test'
+  location: 'REPO_ROOT\\origin-verson\\boss-extension\\tests\\success-target.test.js:260:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+
+    true !== false
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (REPO_ROOT\origin-verson\boss-extension\tests\success-target.test.js:264:12)
+    async Test.run (node:internal/test_runner/test:1332:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+# Subtest: 生产恢复保留用户主动暂停，空搜索队列也不能自动继续
+not ok 15 - 生产恢复保留用户主动暂停，空搜索队列也不能自动继续
+  ---
+  duration_ms: 1.8341
+  type: 'test'
+  location: 'REPO_ROOT\\origin-verson\\boss-extension\\tests\\success-target.test.js:276:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+
+    + '后台已恢复本轮搜索与投递进度，点击继续可恢复'
+    - '用户暂停'
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '用户暂停'
+  actual: '后台已恢复本轮搜索与投递进度，点击继续可恢复'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (REPO_ROOT\origin-verson\boss-extension\tests\success-target.test.js:281:12)
+    async Test.run (node:internal/test_runner/test:1332:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+# Subtest: 生产恢复保留原发送中断保护，不自动重放发送队列和检查点
+not ok 16 - 生产恢复保留原发送中断保护，不自动重放发送队列和检查点
+  ---
+  duration_ms: 2.1461
+  type: 'test'
+  location: 'REPO_ROOT\\origin-verson\\boss-extension\\tests\\success-target.test.js:287:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /招呼语发送/. Input:
+
+    '后台已恢复本轮搜索与投递进度，点击继续可恢复'
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: '后台已恢复本轮搜索与投递进度，点击继续可恢复'
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (REPO_ROOT\origin-verson\boss-extension\tests\success-target.test.js:292:12)
+    async Test.run (node:internal/test_runner/test:1332:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+# Subtest: 后台恢复未发送的手动挑选队列仍等待选择，不调用投递
+not ok 17 - 后台恢复未发送的手动挑选队列仍等待选择，不调用投递
+  ---
+  duration_ms: 2.0175
+  type: 'test'
+  location: 'REPO_ROOT\\origin-verson\\boss-extension\\tests\\success-target.test.js:299:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+
+    true !== false
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (REPO_ROOT\origin-verson\boss-extension\tests\success-target.test.js:301:10)
+    async Test.run (node:internal/test_runner/test:1332:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+# Subtest: 真实恢复加补充链路重筛未完成批次，沿用累计结果且不重抓已保存页面
+not ok 18 - 真实恢复加补充链路重筛未完成批次，沿用累计结果且不重抓已保存页面
+  ---
+  duration_ms: 1.9906
+  type: 'test'
+  location: 'REPO_ROOT\\origin-verson\\boss-extension\\tests\\success-target.test.js:307:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+
+    + undefined
+    - true
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (REPO_ROOT\origin-verson\boss-extension\tests\success-target.test.js:312:10)
+    async Test.run (node:internal/test_runner/test:1332:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 10
+# fail 8
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 244.5783

@@ -1,0 +1,27 @@
+{
+  "commit": "bf8269325b480c6a5f4274f9eed8ae342c0f6e3b",
+  "parent": "740f58d7caa73c26dfda569a67b542872a469296",
+  "tree": "a63cf68ea6f404c5edcfa18e90ddcf6d259e86a0",
+  "srcTree": "4c9e4e643a82d78e8f98b8037ccb5ef71d00c205",
+  "testsTree": "27fb3cb5cb95a47f3114594e16020b59e047e632",
+  "files": [
+    "origin-verson/boss-extension/src/background.js",
+    "origin-verson/boss-extension/src/content-search.js",
+    "origin-verson/boss-extension/tests/article-improvements.test.js",
+    "origin-verson/boss-extension/tests/extension-schedule-integration.test.js",
+    "origin-verson/boss-extension/tests/greeting-body-optimization.test.js",
+    "origin-verson/boss-extension/tests/p0-greeting-flow.test.js",
+    "origin-verson/boss-extension/tests/manual-execution-source.test.js",
+    "origin-verson/boss-extension/tests/success-target.test.js",
+    "origin-verson/boss-extension/tests/p0-delivery-recovery.test.js",
+    "origin-verson/boss-extension/docs/product-decisions.md",
+    "origin-verson/boss-extension/output/manual-execution/verification.md",
+    "origin-verson/boss-extension/output/manual-execution/closure-before-tests.txt",
+    "origin-verson/boss-extension/output/manual-execution/closure-targeted-tests.txt",
+    "origin-verson/boss-extension/output/manual-execution/candidate-checks.txt",
+    "origin-verson/boss-extension/output/manual-execution/candidate-all-tests.txt"
+  ],
+  "stagingEmpty": true,
+  "productionAndTestsMatchCandidate": true,
+  "pmCollaborationPreserved": true
+}

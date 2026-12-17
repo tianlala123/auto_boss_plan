@@ -1,0 +1,4 @@
+Candidate tree: 34b8beeade844504fbe894f1af1d83b33ccc1b71
+Exact exported blob matches: 115
+node --check src/background.js: exit=0
+node --check src/content-search.js: exit=0

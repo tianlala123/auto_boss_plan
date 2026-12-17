@@ -1,0 +1,51 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>聊天辅助隔离验收</title><style>body{font:14px/1.5 system-ui;margin:16px;background:#f5f7fa;color:#202124}main{max-width:680px;margin:auto;background:white;padding:12px}button,textarea{font:inherit}nav{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}textarea{box-sizing:border-box;width:100%;min-height:80px}#transcript{min-height:80px;padding:16px;border-bottom:1px solid #ddd}</style>
+<main><h1 style="font-size:18px">模拟聊天 · 不连接 BOSS / 桌面数据库 / AI</h1><nav><button id="chat-a">Agent 岗位</button><button id="chat-b">销售岗位</button><button id="new-message">收到新消息</button></nav><section id="assistant"></section><div id="transcript"></div><label>模拟 BOSS 输入框<textarea id="composer"></textarea></label><p id="placed"></p></main>
+<script src="../../src/chat-assistant.js"></script><script src="../../src/chat-assistant-service.js"></script><script src="../../src/chat-assistant-panel.js"></script>
+<script>
+  let active = 'A', messageNo = 1;
+  const controls = JSON.parse(localStorage.getItem('fixture-controls') || '{}');
+  const contexts = {
+    A: { conversationId: 'fixture-A|job-agent', conversationStable: true, companyName: '示例技术公司', positionName: 'Agent 开发', jobDescription: '主要负责 Agent 工具调用。双休。工资由固定工资和绩效组成。', hrMessage: '做过哪些 Agent 项目？', messageKey: 'm1' },
+    B: { conversationId: 'fixture-B|job-sales', conversationStable: true, companyName: '示例销售公司', positionName: '销售', jobDescription: '负责客户开发。底薪加提成。', hrMessage: '请简单介绍一下销售经历。', messageKey: 'm1' },
+  };
+  const service = ChatAssistantService.create({
+    storage: { async get(key) { return { [key]: JSON.parse(localStorage.getItem(key) || 'null') }; }, async set(value) { for (const [k, v] of Object.entries(value)) localStorage.setItem(k, JSON.stringify(v)); } },
+    config: async () => ({ resumeText: '个人做过简历 Agent 原型。负责工具调用，目前未上线。' }),
+    control: async (id, action) => {
+      if (action !== 'status') { await service.invalidate(id); controls[id] = { paused: action === 'pause', pauseReason: action === 'pause' ? '当前会话已人工接管' : '' }; localStorage.setItem('fixture-controls', JSON.stringify(controls)); }
+      return controls[id] || { paused: false };
+    },
+    uuid: () => crypto.randomUUID(),
+    desktop: async (path, options) => {
+      if (options) throw new Error('模拟保存失败，不调用真实接口');
+      if (path.startsWith('/api/resume-evidence')) return [];
+      return [{ id: 1, title: 'Agent 开发简历', content: '个人 Agent 工具调用项目', updatedAt: 'v1' }, { id: 2, title: '销售方向简历', content: '客户开发与维护', updatedAt: 'v1' }];
+    },
+    recommend: async () => ({ id: '1', reason: '包含 Agent 工具调用项目，仅作选择参考' }),
+    generate: async state => {
+      await new Promise(r => setTimeout(r, 1500));
+      const sources = ChatAssistant.sources(state, state.latestMessage);
+      return sources.length ? { action: 'draft', reply: sources[0].quote, sourceRefs: [{ id: sources[0].id, quote: sources[0].quote }] } : { action: 'handoff', reply: '', missingInformation: '请补充做过什么项目、负责哪部分、目前做到哪一步' };
+    },
+  });
+  const adapter = {
+    context: () => contexts[active],
+    request: async msg => { try { return await service.handle(msg); } catch (e) { return { ok: false, error: e.message }; } },
+    control: async (action, id) => {
+      await service.invalidate(id); controls[id] = { paused: action === 'pause', pauseReason: action === 'pause' ? '已人工接管' : '' }; localStorage.setItem('fixture-controls', JSON.stringify(controls)); return { ok: true };
+    },
+    place: async (reply, id, revision) => {
+      if (id !== contexts[active].conversationId) throw new Error('会话已切换');
+      if (revision !== undefined && (await service.read(id)).revision !== revision) throw new Error('素材或消息已变化');
+      const input = document.getElementById('composer'); if (input.value) throw new Error('输入框已有内容，未覆盖用户草稿');
+      input.value = reply; document.getElementById('placed').textContent = '只填入，没有发送';
+    },
+  };
+  const panel = ChatAssistantPanel.mount(document.getElementById('assistant'), adapter);
+  function switchChat(next) { active = next; document.getElementById('transcript').textContent = contexts[next].hrMessage; panel.refresh(); }
+  document.getElementById('chat-a').onclick = () => switchChat('A');
+  document.getElementById('chat-b').onclick = () => switchChat('B');
+  document.getElementById('new-message').onclick = () => { contexts[active].messageKey = `m${++messageNo}`; contexts[active].hrMessage = '想再了解一下你负责的具体部分'; panel.refresh(); };
+  switchChat('A');
+</script></html>

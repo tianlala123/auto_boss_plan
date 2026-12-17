@@ -1,0 +1,76 @@
+✔ 适配与招呼语一次生成，只有正文发送；同资料缓存零调用 (4.9732ms)
+✔ 明确不适合不重试、不缓存；判断格式错误最多两次；没有JD不调用模型 (3.9731ms)
+✔ 零关键词分仍进入候选，不调用低分拒绝分支 (1.0897ms)
+✖ 完整引用含句末标点仍一次核实 (1.645ms)
+✖ 跨句限定不能丢失：以下为优先条件。工作地点深圳。必须长期驻场。 / 我不接受长期驻场。 (1.9647ms)
+✖ 跨句限定不能丢失：必须长期驻场。 / 以前的求职偏好。工作地点深圳。我不接受长期驻场。 (0.9649ms)
+✖ 跨句限定不能丢失：必须长期驻场。工作地点深圳。上述为优先条件。 / 我不接受长期驻场。 (1.0023ms)
+✔ 错误skip：缺失、捏造、不同对象、未知、优先项和历史偏好均不能直接拒绝 (11.4405ms)
+✔ 无效skip空正文仅共享一次修复；重复错误按生成失败而非岗位跳过 (2.0543ms)
+✔ 同条件明确否定才跳过，理由采用双方原句且不缓存 (2.0693ms)
+✔ 旧fit缓存不复用，新fit正文缓存复用，不清理旧缓存 (1.0294ms)
+✔ 新增冲突元数据不能混入发送正文，复用原有修复预算 (1.7837ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 8
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 166.3698
+
+✖ failing tests:
+
+test at origin-verson\boss-extension\tests\job-fit.test.js:45:1
+✖ 完整引用含句末标点仍一次核实 (1.645ms)
+  AssertionError [ERR_ASSERTION]: The validation function is expected to return "true". Received false
+
+  Caught error:
+
+  SyntaxError: Unexpected end of JSON input
+      at async TestContext.<anonymous> (REPO_ROOT\origin-verson\boss-extension\tests\job-fit.test.js:48:3)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: SyntaxError: Unexpected end of JSON input
+        at JSON.parse (<anonymous>)
+        at generateGreeting (evalmachine.<anonymous>:121:29)
+        at async waitForActual (node:assert:646:5)
+        at async strict.rejects (node:assert:769:25)
+        at async TestContext.<anonymous> (REPO_ROOT\origin-verson\boss-extension\tests\job-fit.test.js:48:3)
+        at async Test.run (node:internal/test_runner/test:1332:7)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:911:7),
+    operator: 'rejects',
+    diff: 'simple'
+  }
+
+test at origin-verson\boss-extension\tests\job-fit.test.js:55:6
+✖ 跨句限定不能丢失：以下为优先条件。工作地点深圳。必须长期驻场。 / 我不接受长期驻场。 (1.9647ms)
+  Error: JD：必须长期驻场；个人资料：我不接受长期驻场
+      at generateGreeting (evalmachine.<anonymous>:126:45)
+      at async TestContext.<anonymous> (REPO_ROOT\origin-verson\boss-extension\tests\job-fit.test.js:57:18)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    code: 'JOB_NOT_SUITABLE'
+  }
+
+test at origin-verson\boss-extension\tests\job-fit.test.js:55:6
+✖ 跨句限定不能丢失：必须长期驻场。 / 以前的求职偏好。工作地点深圳。我不接受长期驻场。 (0.9649ms)
+  Error: JD：必须长期驻场；个人资料：我不接受长期驻场
+      at generateGreeting (evalmachine.<anonymous>:126:45)
+      at async TestContext.<anonymous> (REPO_ROOT\origin-verson\boss-extension\tests\job-fit.test.js:57:18)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    code: 'JOB_NOT_SUITABLE'
+  }
+
+test at origin-verson\boss-extension\tests\job-fit.test.js:55:6
+✖ 跨句限定不能丢失：必须长期驻场。工作地点深圳。上述为优先条件。 / 我不接受长期驻场。 (1.0023ms)
+  Error: JD：必须长期驻场；个人资料：我不接受长期驻场
+      at generateGreeting (evalmachine.<anonymous>:126:45)
+      at async TestContext.<anonymous> (REPO_ROOT\origin-verson\boss-extension\tests\job-fit.test.js:57:18)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    code: 'JOB_NOT_SUITABLE'
+  }

@@ -1,0 +1,1455 @@
+✔ connection timeout retains 45 seconds and explains timer-caused AbortError (2.1891ms)
+✔ connection success and HTTP rejection remain distinguishable (1.6172ms)
+✔ 读取 OpenAI 兼容字符串 content (2.0103ms)
+✔ 读取分段 content 且不把 reasoning_content 当最终回复 (0.281ms)
+✔ 空回复返回可诊断错误并由 requireText 阻断 (0.7611ms)
+✔ 非空但finish_reason=length仍判定为截断并阻断 (0.3053ms)
+✔ 非空但content_filter中止时不得作为成功内容 (0.2422ms)
+✔ 连接测试使用足够输出预算，生产调用遇到截断时采用受控扩容和25秒超时 (3.432ms)
+✔ 匹配合并技能与标签，重复关键词及重复来源不额外加分 (1.4576ms)
+✔ 待处理与草稿按创建时间优先，已回复更新时间不会挤走待办 (0.5334ms)
+✔ 后台返回保留的完整操作记录，超过十条时待办仍可供界面排序 (14.9835ms)
+✔ 界面显示全部待处理及草稿，不因十条限制丢失；移除无准确定位能力的打开会话入口 (22.0998ms)
+✔ 关闭自评时只生成一次，保留原始简历约束，不额外审核 (4.6465ms)
+✔ 有效缓存直接复用；旧自评配置不再增加调用 (3.0126ms)
+✔ 移除事实审核专用阻断，保留发送前基础内容检查 (0.818ms)
+✔ 手动确认、恢复、失败重试不承接定时时间限制；自动入口明确传入定时来源 (4.6203ms)
+✔ 新计划默认自动投递，已保存的挑选模式保留 (5.3886ms)
+✔ 停止今日后，安排的下一窗口不属于今天 (2.4197ms)
+✔ 旧随机休息阻塞清除，允许原窗口重新执行 (3.1087ms)
+✔ 暂停收集后继续恢复收集，不启动空投递 (1.7962ms)
+✔ 停止本轮结束定时批次，并安排下一窗口 (1.4101ms)
+✔ 收集暂停会等待，继续释放；等待期间停止返回false (1.9044ms)
+✔ 收集到自动投递转换在暂停期间不会启动发送 (1.3682ms)
+✔ JD下载提示超时失败，职责正文优先于提示容器 (3.6462ms)
+✔ JD失败只重试一次，仍失败跳过且不进入AI步骤 (2.7819ms)
+✔ 计划保存返回不覆盖用户当前的现在执行选择 (2.577ms)
+✔ 空节点补齐正文后入队一次，切换会话时的历史不补发 (1.3401ms)
+✔ 会话识别失败回执展示待处理原因，不尝试发送 (1.6875ms)
+✔ 真实合并入口：重复消息不入队，连续消息只生成一次并使用最新上下文 (4.4694ms)
+✔ 真实发送入口：两轮有效消息不因15秒冷却变草稿，过时队列不发送 (2.2812ms)
+✔ 真实发送入口：生成期间收到新消息，旧回复不发送也不落草稿 (1.7482ms)
+✔ 真实发送入口：即将发送时人工接管，发送回调再次核对并停止 (1.8631ms)
+✔ 不同会话标识生成不同且稳定的键 (2.8655ms)
+✔ 会话历史只保留最近 20 条并限制消息长度 (1.0265ms)
+✔ 会话集合按最近更新时间裁剪 (1.0189ms)
+✔ 解析结构化 reply 并通过安全校验 (1.8899ms)
+✔ 旧模型纯文本只降级为草稿，不再自动发送 (0.4072ms)
+✔ 保留动作和正文检查，不用模型自评分和风险标签重复阻断 (0.5942ms)
+✔ 提示词包含历史上下文和结构化动作契约 (0.8059ms)
+✔ 三态回复方式兼容旧开关但新用户默认关闭 (0.26ms)
+✔ 稳定会话字段与消息键不会依赖会变化的整块文本 (0.5119ms)
+✔ 结构化回复不要求模型再填写来源标签 (0.4709ms)
+✔ 已配置的自定义端点和模型沿用用户选择，不受白名单限制 (0.5236ms)
+✔ 会话状态保留固定的模型能力档案 (0.2947ms)
+✔ 异步旧快照不能覆盖人工接管，只有显式恢复可以解除暂停 (0.4581ms)
+✔ 高意向规则识别面试、薪资、联系方式、材料、Offer 和入职事项 (3.6001ms)
+✔ 普通岗位咨询不会误判为高意向 (0.7315ms)
+✔ answerBasis 只接受已定义的事实来源 (0.3125ms)
+✔ 高意向待办摘要会脱敏联系方式、证件号和链接 (0.5037ms)
+✔ 生产链路传递 conversationId、处理人工接管并二次检查暂停状态 (3.2797ms)
+✔ 默认自动模式，显式挑选保持挑选，不新增存储字段 (4.0427ms)
+✔ 自动收集零候选直接完成，不进入空审核；挑选模式不被改写 (3.3564ms)
+✔ 已处理数量不再表示成功数，未执行项与跳过分开统计 (2.4048ms)
+✔ 历史队列不会成为可选岗位数量，试运行标记保留 (1.482ms)
+✔ BossData 缓存使用招聘者与安全标识组合键 (1.0993ms)
+✔ 相同 key 的并发请求复用一个 Promise，失败不缓存 (1.4615ms)
+✔ 缓存按 TTL 过期并限制最大条目 (0.3868ms)
+✔ 真实填入函数等待输入框时切换会话，不覆盖新会话 (2.3098ms)
+✔ 真实填入函数等待事实版本检查时变更素材，不触碰输入框 (2.0418ms)
+✔ 真实发送守卫在异步检查返回后重新读取当前会话 (1.1691ms)
+✔ 生产入口：邀请面试进入模型，不预先暂停会话 (18.9867ms)
+✔ 生产入口：薪资说明允许短回应，携带发送前版本、全局简历与补充偏好 (4.8687ms)
+✔ 生产入口：模型明确需要决定时留下待办，不锁住会话 (5.1852ms)
+✔ 生产入口：生成期间人工接管使旧响应作废，即使模型返回可自动发送 (3.1353ms)
+✔ 生产入口：旧队列不能反向覆盖新消息的状态 (1.6797ms)
+✔ 用户主动生成草稿遇到事实缺失，也暂停本会话并留下补充入口 (4.2163ms)
+✔ 生产存储：并发接管提醒不丢失、不重复，显式恢复只解决当前会话 (14.227ms)
+✔ 生产入口：保存补充说明使生成中的旧回复失效 (3.434ms)
+✔ 生产入口：自定义模型可以自动追问，不需要来源编号或置信分 (2.433ms)
+✔ 生产入口：新消息到达使生成中的旧回复失效 (2.1969ms)
+✔ 生产入口：需要新决定只影响本条，下一条普通问题仍自动回复 (3.1318ms)
+✔ 过时结果回报只移除自己的待发送记录，不记录成发送失败 (2.5048ms)
+✔ 岗位卡保留HR与JD原话，不把多条说明当成已验证事实 (3.0657ms)
+✔ 说明或否定不触发人工接管：社保正常缴纳 (2.2037ms)
+✔ 说明或否定不触发人工接管：薪资结构是固定工资加绩效 (0.2648ms)
+✔ 说明或否定不触发人工接管：面试流程是先线上再线下 (0.4404ms)
+✔ 说明或否定不触发人工接管：我们暂时不安排面试 (0.2232ms)
+✔ 说明或否定不触发人工接管：不用发简历 (0.1572ms)
+✔ 说明或否定不触发人工接管：你了解面试流程吗 (0.156ms)
+✔ 说明或否定不触发人工接管：你做过面试 Agent 项目吗 (0.1411ms)
+✔ 说明或否定不触发人工接管：你好方便聊聊吗 (1.0721ms)
+✔ 请求话题分类不等于自动接管：邀请你参加面试 (0.2829ms)
+✔ 请求话题分类不等于自动接管：明天下午方便聊一下吗 (0.2012ms)
+✔ 请求话题分类不等于自动接管：面试改期了 (0.1131ms)
+✔ 请求话题分类不等于自动接管：取消明天的面试 (0.125ms)
+✔ 请求话题分类不等于自动接管：暂时不用发简历，但明天方便参加面试吗 (0.0707ms)
+✔ 请求话题分类不等于自动接管：工资8k能接受吗 (0.0651ms)
+✔ 请求话题分类不等于自动接管：请发一份简历 (0.1375ms)
+✔ 请求话题分类不等于自动接管：需要先交1000元押金 (0.0946ms)
+✔ 同一HR的不同岗位不能被相同会话字段强行匹配 (0.2952ms)
+✔ 暂停记录不因活跃会话裁剪而消失 (0.4031ms)
+✔ 同一对话重复采集不更改revision或重复添加证据 (0.7653ms)
+✔ 并发修改不同会话及同一会话不丢失确认事实，服务重建仍恢复 (2.4544ms)
+✔ 用户确认的素材快照不随全局简历变化，其他会话不继承 (0.6496ms)
+✔ 桌面简历版本变动后绑定失败，旧快照保持 (1.2558ms)
+✔ AI建议必须引用真实候选，不能自动绑定简历 (0.5954ms)
+✔ 生成途中用户补充事实使旧稿失效，不能污染另一个会话 (1.1679ms)
+✔ 人工接管的revision使正在生成的草稿失效 (0.5174ms)
+✔ 非稳定会话不能持久化关联素材 (0.2862ms)
+✔ 取消来源编号审计，模型明确缺资料时才留下待办 (0.1607ms)
+✔ 同一标识切换岗位会阻断关联 (0.3758ms)
+✔ 提示词加载自然表达规则与实际来源，不再让薪资说明一律转人工 (0.5033ms)
+✔ 桌面记住失败保留本地事实，重复点击不会盲目重试POST (1.0727ms)
+✔ 记住事实的桌面请求符合既有契约，撤回不擅自删除桌面记录 (0.7335ms)
+✔ page identity: A/B/A on reused DOM reads fresh source, ignores stale URL and removes transient attributes (7.7027ms)
+✔ missing source or page listener never reuses an old selected identity (3.6197ms)
+✔ page script is registered in MAIN world for the chat route (1.6761ms)
+✔ context comes from selected source, not first contact or generic positionName (4.8816ms)
+✔ verified selected context repairs old label conflicts without removing conversation materials (1.9994ms)
+✔ settings reuses conversation operations and rejects stale material binding after switching (5.0083ms)
+✔ settings does not forward operations when the active conversation cannot be identified (1.9392ms)
+✔ content context request only reads context and does not trigger a reply (2.6879ms)
+✔ sidebar uses actual free space, returns inline when narrow, and hides with missing geometry (2.6795ms)
+✖ 侧边栏采用运行条、横向模块导航和单一任务工作区 (4.8388ms)
+✔ 立即投递和运行控制只有后台确认后才更新界面 (0.3598ms)
+✖ 运行资格只展示首要缺项并提供一步修复目标 (1.2615ms)
+✔ 简历入口只保留纯文本粘贴和 MD/TXT 导入 (0.7477ms)
+✔ 审核流程紧跟运行区，高意向待办保留且退出模块已物理删除 (0.4267ms)
+✔ 运行控制台展示最终目标漏斗与逐岗未投原因 (0.3597ms)
+✔ 搜索配置明确福利 OR 语义，并集中招聘者筛选 (0.2461ms)
+✔ 配置值支持常用分隔符 (1.0535ms)
+✔ 准备度会阻止缺少关键词、AI 凭据和非法发送配置 (0.3783ms)
+✖ 配置区通过横向标签渐进展示且活动模块默认展开 (1.4728ms)
+✔ 直连 AI 必须同时具备 Key、URL 和模型，任意非法窗口都会阻塞 (0.2711ms)
+✔ 扩展 AI 服务只保留直连通道，桌面桥接仅用于可选简历同步 (0.782ms)
+✔ 桌面端只轮询简历同步，不再成为运行指令消费者 (0.5715ms)
+✔ 桌面配对只负责简历同步，旧桌面权威壳已删除 (0.4688ms)
+✔ 窄侧边栏和浏览器缩放下核心控件不产生固定宽度溢出 (0.8899ms)
+✔ AI 自动回复配置契约与简历匹配变量使用生产字段 (0.3128ms)
+✔ 简历匹配直接读取用户导入文本，旧发布文本只作兼容回退 (0.4842ms)
+✔ 未完成安全闭环的自动跟进入口已删除 (0.3971ms)
+✔ 投递检查点保存目标身份和每个可产生副作用的步骤 (2.0899ms)
+✔ 只有所有请求步骤确认后才完成，确认步骤不会退回待发送 (0.6271ms)
+✔ 已确认步骤不会被迟到错误或恢复事件降级 (0.2559ms)
+✔ started 或 uncertain 步骤会成为恢复入口且不能当作成功 (0.3295ms)
+✔ 只有投递中断且队列尚未完成时才要求 Worker 恢复暂停 (1.2048ms)
+✔ 公司名归一化会合并公司后缀与括号别名 (1.337ms)
+✔ 相同岗位在7天内排除，满7天后允许 (0.614ms)
+✔ 同公司不同岗位在7天内排除 (0.2156ms)
+✔ 旧版公司历史迁移为有时间的7天保护记录且去重 (0.4266ms)
+✔ 成功投递写入岗位与公司记录 (0.3418ms)
+✔ 页面已完成时立即返回，仍等待未完成页面的complete事件 (3.3945ms)
+✔ ensureTab加载完成后不叠加2秒休眠 (2.3755ms)
+✔ 直接岗位页JD就绪即返回，延迟渲染按需等待，超时不冒充成功 (4.4135ms)
+✔ 进入聊天即结束等待；同按钮切换为继续沟通时只补点一次；未跳转不重复点击 (5.9552ms)
+✔ 平台标识缺失或直连未验证时自动使用现有页面流程 (1.3454ms)
+✔ 只有技术性不可用才回退 DOM，业务阻塞与不确定结果不重放 (0.345ms)
+✔ 网络结果不确定时不自动点击页面造成重复联系 (0.3171ms)
+✔ 搜索页回执因导航丢失时，以已进入聊天页作为建立联系证据 (0.4674ms)
+✔ 生产默认继续使用兼容页面流程且不新增敏感扩展权限 (3.451ms)
+✔ 手动补注入必须复用 manifest 完整依赖链，避免岗位页缺少投递模块 (2.3605ms)
+✔ 逐岗位回执优先展示不确定和失败步骤 (1.5914ms)
+✔ 回执汇总只把有证据的岗位计入已确认 (1.0973ms)
+✔ 本轮结果区分明确失败和结果不确定，只允许重试明确发送失败 (0.543ms)
+✔ 计划中心同时给出下次运行、今日额度和上次结果 (0.4459ms)
+✔ 配置缺项完整列出，沿用第一个缺项定位，填完即可执行 (2.2924ms)
+✔ 预览和完整JD均提示自然开头，更新缓存键且一次生成原样返回 (4.7176ms)
+✔ 统一结果入口保留仅详情场景，清空后隐藏，运行中不强制展开 (1.1382ms)
+✔ extractProxyText unwraps Flask and OpenAI envelopes (1.2613ms)
+✔ assertApiSuccess rejects a failed API envelope (0.5756ms)
+✔ escapeHtml neutralizes job text markup (0.2975ms)
+✔ download filename parser supports UTF-8 and quoted disposition (0.3309ms)
+✔ 定时投递由扩展 alarms 持久调度且可加入仍有效的当前窗口 (2.0759ms)
+✔ 扩展计划具备保存、今日停止、状态刷新和明确运行方式 (0.4048ms)
+✔ 定时模式直接复用扩展现有收集投递链路 (1.9663ms)
+✔ 审核确认在扩展主控模式仍是可见流程 (0.2492ms)
+✔ 保存前校验原始时间文本且岗位组可独立停用 (0.7526ms)
+✔ 定时计划只检查必要运行条件，不把旧发布包当作启动门禁 (0.3266ms)
+✔ 升级后自动清除旧版已发布简历阻塞状态 (0.3755ms)
+✔ 配置型暂停在补齐 AI 或简历文本后自动重新检查，安全暂停不自动绕过 (0.8087ms)
+✔ 多岗位组配额合计不得超过每日总上限 (2.6039ms)
+✔ 配置必须有岗位组、合法窗口和执行日 (0.3724ms)
+✔ 稳定随机偏移在同一 slot 跨 SW 重载保持一致 (1.3841ms)
+✔ 到点启动并生成稳定 slotKey (1.6612ms)
+✔ 同一 slotKey 已使用时不会重复启动 (0.765ms)
+✔ 窗口结束暂停的保留队列在下个窗口恢复 (0.3554ms)
+✔ 平台当日名额用完后保留队列并在下一执行日恢复 (0.2952ms)
+✔ 浏览器在时间段内启动时加入当前窗口 (0.3682ms)
+✔ alarm 晚到超过两分钟但窗口仍有效时不会跳过 (0.4329ms)
+✔ 计划在窗口开始后保存时会安排当前有效窗口 (0.4974ms)
+✔ 用户停止今日计划后当天不再启动 (0.4226ms)
+✔ 非窗口阻塞不会被计划自动恢复 (0.2451ms)
+✔ 岗位组成功数达到配额后不再尝试该组 (0.279ms)
+✔ 识别明确的面试邀约 (1.9366ms)
+✔ 摘要截断且不保存完整文本 (0.3924ms)
+✔ 同一事件生成相同去重键 (0.3462ms)
+✔ 刷新反馈只返回消息事件，不执行发送动作 (1.9457ms)
+✔ 刷新反馈会携带有限的岗位关联线索 (0.4043ms)
+✔ 刷新反馈忽略 BOSS 的竞争者 PK 系统卡片 (2.7184ms)
+✔ 同一可见消息在不同刷新时间仍使用同一个去重键 (0.3144ms)
+✔ 天数保存保留0，空值使用原默认值，重新载入保留0 (6.5405ms)
+✔ 试运行显示生成正文与未生成状态，正文转义且普通挑选不混入预览 (1.6932ms)
+✔ 预览输入变化使旧结果失效，等待中的旧请求不能重新显示 (5.8814ms)
+✖ 模拟按钮成功失败后均恢复运行模拟，恢复收集不冒充投递阶段 (2.5498ms)
+✔ 测试字段不触发配置保存，真实配置字段仍保存 (1.4377ms)
+✔ 活跃选项为原生按钮，点击与载入均同步视觉和可访问选中状态 (1.964ms)
+✔ 完整JD预览复用正式生成参数，目标名称和公司独立，不调用投递能力 (3.405ms)
+✔ 完整JD缺失不生成；不适配展示原因；API失败返回错误 (4.7752ms)
+✔ 预览按钮清除旧结果、等待时禁用，结果按文本显示，失败后可重试 (3.0545ms)
+✔ 用户截图的助手说明被准确分离，正文逐字保留，清洗幂等 (2.6562ms)
+✔ 没有可靠分隔或混入附言时修正，而不是把说明拼入正文；正常求职表达保留 (0.4604ms)
+✔ 新生成只需一次调用；旧缓存零调用清洗并更新；无法分离时仅复用一次质量修正 (8.6924ms)
+✔ 发送步骤收到清洗后的原文，同时保留目标核对与回执 (3.6159ms)
+✔ 恢复队列只清洗尚未发送的消息，已开始或结果不确定的原文保留 (3.7688ms)
+✔ 短间隔有明确上限且最后一岗不再额外等待，已加载脚本不重复探测 (7.603ms)
+✔ 零共同关键词可生成，完整资料及补充Visio不被证据卡截掉 (2.6698ms)
+✔ 长度扩容和格式修复共享一次重试，失败正文不会缓存 (8.1903ms)
+✔ 结构错误与空正文分开诊断，不泄露推理、正文或未知usage字段 (2.5305ms)
+✔ 通道配置、鉴权和限流立即暂停；5xx保留为临时错误 (1.7656ms)
+✔ 1200截断只扩容一次至2400，成功后返回正文 (4.6562ms)
+✔ 二次截断不发送；非长度空响应、结构错误、鉴权错误不扩容 (5.6015ms)
+✔ 请求超时保留专用错误码，不进行长度扩容 (1.5655ms)
+✔ 连续生成失败仍跳过并继续，不联系失败岗位 (5.3417ms)
+✔ 明确通道故障立即暂停，临时服务失败和超时允许继续 (3.3742ms)
+✔ 生成失败复用现有重试入口，成功和不确定结果不混入重试 (2.3039ms)
+✔ 完成后有明确失败则保留现有队列供重载后重试；全成功时照常清理 (1.6821ms)
+✔ 适配跳过不建立联系、不暂停，继续后续岗位 (1.9508ms)
+✔ 正文不因关键词、长度或结尾标点被机械阻断 (2.7205ms)
+✔ 空正文和无法分离的助手说明仍不能发送 (0.5258ms)
+✔ FDE参考正文逐字保留，不改写表达 (0.3134ms)
+✔ 缓存随JD、候选人补充信息和模型变化；旧策略缓存不复用 (0.4295ms)
+✔ 不同职业和两条生成路径共享通用写作策略，资料与自定义偏好完整传入 (12.8693ms)
+✔ 平台 goldHunter 标记是猎头识别的首要依据 (2.5345ms)
+✔ 明确身份和匿名代招可以降级识别，宽泛顾问或招聘词不会误伤 (0.4346ms)
+✔ 猎头开关关闭时放行，字段缺失时不阻塞 (0.3253ms)
+✔ 采集、后台筛选和用户可见结果保留猎头信息 (5.079ms)
+✔ 从未设置猎头开关时默认开启，同时保留显式关闭 (2.607ms)
+✔ 猎头筛选发生在福利、匹配和招呼语生成之前 (2.8036ms)
+✔ 生产自动回复不按话题预先阻断模型 (2.6207ms)
+✔ 聊天页传递会话 URL 且命中后刷新人工接管状态 (0.4295ms)
+✔ 需本人决定的事项沿用最近 AI 操作统一展示 (0.4949ms)
+✔ 模拟调试台与生产一样不按话题提前返回 (0.3301ms)
+✔ 完整JD命中任一否决词即跳过，支持换行、空白及英文大小写 (3.2042ms)
+✔ 未命中继续，空规则不改变原有JD缺失处理 (2.1923ms)
+✔ 启用规则后空JD、失败回执和非文本JD均不进入后续发送流程 (5.4676ms)
+✔ 按字面匹配否定句，不添加语义判断或正则规则 (1.9537ms)
+✔ 标题与JD配置分别读取，旧配置默认不启用JD规则 (2.1334ms)
+✔ 完整JD规则在读取后、公司评估前，标题初筛不使用JD配置 (0.3323ms)
+✔ 适配与招呼语一次生成，只有正文发送；同资料缓存零调用 (3.9745ms)
+✔ 明确不适合不重试、不缓存；判断格式错误最多两次；没有JD不调用模型 (4.6207ms)
+✔ 零关键词分仍进入候选，不调用低分拒绝分支 (1.3314ms)
+✔ 新版 OpenAI 使用 Chat Completions 低推理及总输出预算，不发送 temperature (2.3586ms)
+✔ DeepSeek 与硅基流动使用各自的非思考参数，普通自定义模型不被改写 (0.498ms)
+✔ 实际后台共享适配，一次成功只调用一次，不改原文与模型 (3.7952ms)
+✔ historical manual takeover displays paused; actual failure and draft remain unchanged (3.8962ms)
+✔ reply-result route preserves pending, while send failures remain failed (3.1483ms)
+✔ 扩展主入口改为全站网页浮层 (2.3476ms)
+✔ 浮层提供展开、折叠和关闭三态 (1.3485ms)
+✔ 浮层隔离样式并复用现有侧栏页面 (0.4207ms)
+✔ 折叠态固定在浏览器右下角并缩窄为启动条 (0.3768ms)
+✔ 工具栏按钮切换浮层，不再调用原生 sidePanel (0.523ms)
+✔ 扩展重载后会淘汰旧浮层并验证新浮层已响应 (0.2947ms)
+✔ 后台在每个副作用前落检查点并按步骤发送，不再调用整包 SEND_ALL (2.9313ms)
+✔ 聊天页必须先核对目标身份，并用新出现的本人消息作为招呼语证据 (0.4683ms)
+✔ Worker 重载只恢复成暂停状态，继续时先对账而不是直接重放 (0.8456ms)
+✔ 结果不确定支持人工确认、确认未完成重试和跳过当前岗位 (0.5151ms)
+✔ 发送前未进入或无法确认聊天页时跳过当前岗位并继续批次 (0.8563ms)
+✔ GET_STATE 返回逐岗位检查点回执和当前待核对回执 (0.3597ms)
+✔ 成功后的计数、历史与幂等账本在同一次 storage 写入中提交 (0.4474ms)
+✔ 聊天内容脚本仍由 manifest 的完整依赖链加载 (0.2887ms)
+✔ 由我确认时先持久化岗位并立即进入审核，仅试运行三并发生成预览 (2.2239ms)
+✔ 投递阶段优先使用预生成，未命中时才按完整JD现场生成 (0.4097ms)
+✔ 招呼语直接介绍岗位相关经历，只清洗包装，共享一次重试预算 (0.3225ms)
+✔ 定时计划和即时投递均可在收集后自动选择全部候选并进入投递 (0.2909ms)
+✔ 即时执行显式传递自动投递意图且不等待定时计划窗口 (0.6189ms)
+✔ 所选AI通道失败不会静默切换 (0.3566ms)
+✔ 侧边栏保留岗位筛选漏斗，点击选中岗位后直接启动投递 (0.4748ms)
+✔ 待确认岗位展示已有的公司、要求、招聘者状态和技能信息 (0.3973ms)
+✔ 发送前确认完整文本已写入输入框，平台截断时停止发送 (0.8592ms)
+✔ 发送日志同时展示招呼语开头和结尾，截断问题可见 (0.4472ms)
+✔ AI/JD报告使用textContent渲染而不是拼接模型内容 (0.2257ms)
+✔ AI 回复调试台复用生产策略但不调用页面发送链路 (1.2755ms)
+✔ 隐藏运行审计和旧安全配置包已经删除 (2.128ms)
+✔ 主动作明确区分审核、自动投递和三岗位无发送试运行 (2.4409ms)
+✔ 试运行固定最多三个岗位并在建立联系前停在预览页 (0.3803ms)
+✔ 自动投递按用户已选模式直接进入发送，不再追加招呼语审批 (1.0793ms)
+✔ 本轮结果提供用户摘要，且只允许重试明确发送或生成失败项 (0.4714ms)
+✖ 定时计划中心展示运行条件、额度、结果与独立保存状态 (1.9762ms)
+✔ 岗位审核空状态可随时查看，窄栏只在有真实队列时固定显示 (0.3419ms)
+✔ 生产筛选链路保留用户可见筛选结果和岗位初始状态 (1.5322ms)
+✔ 每个岗位记录人工选岗、预生成或完整JD生成来源及最终投递状态 (0.5819ms)
+✖ 日志界面按摘要、警告与阻塞、技术诊断分栏并支持持久恢复 (2.668ms)
+✔ 只保留可见日志，不再维护隐藏运行审计 (0.7294ms)
+✔ 平台明确状态使用不同运行语义 (2.2285ms)
+✔ 达到每日上限停止今日计划而不是重试或算成功 (0.4021ms)
+✔ 不确定或协议变化不会自动回退造成重复投递 (0.5421ms)
+✔ 行为序列: 三段时长之和不超过总时长上限 (3.1297ms)
+✔ 行为序列: 初始停留占 20-35%，滚动占 45-65% (0.6405ms)
+✔ 行为序列: 滚动步数在 2-5 之间 (0.3579ms)
+✔ 行为序列: 每步等待基数正且分摊滚动预算 (0.2471ms)
+✔ 行为序列: 时长下限/上限保护 (0.2552ms)
+✔ 门禁: 浏览后跨窗口结束 → 不建立沟通（逻辑在 background gate3） (1.7632ms)
+✔ 暂停/停止: 浏览后、建立沟通前必须检查 state.paused/aborted (1.7651ms)
+✔ 双倍等待已消除: background 不再对浏览二次 safeSleep (2.7736ms)
+✔ 暂停/停止: 不清除持久化队列（可跨 SW 恢复） (2.0588ms)
+✔ 暂停: 使用独立 paused phase 且不发 DONE (2.3559ms)
+✔ 自动暂停: gate1/gate2/连续失败三条路径都走 enterPausedState (1.6234ms)
+✔ 侧边栏: paused phase 保持按钮可用 + 初始化恢复继续 (1.1967ms)
+✔ resume request classification alone activates the approved attachment workflow (1.6564ms)
+✔ extension never fetches the desktop local token and exposes pairing UI (0.3ms)
+✔ PDF path validates conversation, preview and sent attachment card (0.2537ms)
+✔ download, page and persistence faults all attempt a blocked terminal event (1.8121ms)
+✔ a Service Worker reload rereads the durable paired token and never downgrades auth (1.7695ms)
+✔ missing upload input, preview, send control or attachment card fails closed (0.413ms)
+✔ shared Python/JavaScript authorization fixture is compatible and time-zone aware (0.583ms)
+✔ 实时消息必须同时包含正文和稳定标识并限制长度 (2.0449ms)
+✔ Socket 与 DOM 消息可用同一消息键去重并匹配当前会话 (0.5264ms)
+✔ 主世界桥只读取 JSON 消息，不重写远程脚本也不发送消息 (1.4287ms)
+✔ 旧主动跟进入口和生成路径移除，首次投递与新消息回复保留 (2.1201ms)
+✔ 只清理跟进专用数据，保留历史、计数、队列、身份与AI设置 (3.4002ms)
+✖ 配置提示区分收集与投递阶段，不再承诺全程冻结快照 (2.6284ms)
+✔ validates authorized PDF metadata and magic bytes (1.6533ms)
+✔ rejects MIME, size, hash, file header and reused-state mismatches (0.46ms)
+✔ only attachment-card evidence is send success (0.3157ms)
+✔ protocol mismatch and expired ISO authorization fail closed (0.257ms)
+✔ service worker syncs and validates desktop publication before caching (1.2885ms)
+✔ directly imported resume text is primary and published text is compatibility fallback (0.235ms)
+✔ desktop offline does not block a cached resume request (0.2558ms)
+✔ side panel replaces PDF package import with direct MD/TXT resume text (0.5753ms)
+✔ accepts a valid frozen resume publication package (10.9699ms)
+✔ rejects changed resume content even when PDF is intact (1.8445ms)
+✔ rejects corrupted PDF bytes and unsupported schema versions (1.342ms)
+✔ normalizes unsafe filenames without mutating frozen content fields (0.5366ms)
+✔ 用户填写的是最终候选目标，内部搜索会增加补量但不超过上限 (1.53ms)
+✔ 手动任务按最终目标封顶并保留超出岗位的解释入口 (0.4199ms)
+✔ 定时任务按岗位组配额分别封顶 (1.0554ms)
+✔ 未投原因按稳定原因码转成用户语言并分组 (0.3807ms)
+✔ 排除计数覆盖筛选、去重与达到目标后的溢出 (0.2306ms)
+✔ 自定义上下限、单边范围、不限和旧档位读取 (3.1704ms)
+✔ 重叠与完全包含规则不同，边界相等允许通过 (0.4385ms)
+✔ 薪资解析识别月薪单位与多薪，上下开放区间不会误当固定金额 (0.8564ms)
+✔ 拒绝倒置、负数、非数字及未知匹配方式 (0.6071ms)
+✔ 实际保存函数保存薪资对象，非法输入不覆盖已保存设置并提示错误 (3.1998ms)
+✔ 搜索不带平台固定薪资档位，本地筛选不把未知薪资当已匹配 (0.8621ms)
+✔ 运行区持续展示定时计划状态而不是要求用户查看日志 (1.2324ms)
+✔ 已启用与已开始使用不同的用户状态 (0.7419ms)
+✔ 等待审核、阻塞、今日停止和完成均提供明确下一步 (0.5433ms)
+✔ 发送结果无法确认属于安全暂停而不是配置缺失 (0.4317ms)
+✔ 真正触发时发送页面提醒，停止文案明确限定为本轮任务 (0.3849ms)
+✔ 有效接口空列表确认无岗位且不再触发DOM降级 (5.0515ms)
+✔ 接口成功采集保留原岗位字段 (1.4875ms)
+✔ 接口结构缺失、类型错误和无有效岗位标识均不能当成空结果 (5.9747ms)
+✔ 接口失败后DOM成功可见来源，混合异常卡片不会进入岗位队列 (2.3634ms)
+✔ DOM只有不完整卡片时报告可能的结构变化，不返回伪造的未知岗位 (1.6675ms)
+✔ 401与普通失败保留不同证据，DOM异常通过消息返回失败 (4.1783ms)
+✔ 后台将失败与空结果分开报告且不输出收集成功提示 (4.3297ms)
+✔ parseWindows: 解析合法窗口 (3.9907ms)
+✔ parseWindows: 忽略非法行，保留合法行 (0.3681ms)
+✔ parseWindows: 跨午夜窗口被拒绝（start >= end） (0.2244ms)
+✔ parseWindows: 重叠区间合并 (0.2356ms)
+✔ parseWindows: 空输入返回空数组 (0.2689ms)
+✔ evaluateWindow: 窗口前/开始/中间/结束/窗口后 (1.3362ms)
+✔ evaluateWindow: 无窗口返回 false (0.2341ms)
+✔ getNextWindow: 返回下一个未结束的窗口 (0.3456ms)
+✔ getNextWindow: 全部窗口已过返回 null (0.277ms)
+✔ parseWindows: 拒绝小时越界 25:00 (0.3533ms)
+✔ parseWindows: 拒绝分钟越界 09:99 (0.2052ms)
+✔ parseWindows: 拒绝 24:00 作为结束 (0.2636ms)
+✔ parseWindows: 合法边界 23:59 接受 (0.2048ms)
+✔ parseWindowsDetailed: 空配置 empty=true (0.1733ms)
+✔ parseWindowsDetailed: 非空但全部非法 → valid 空 + invalid 非空 + empty=false (0.202ms)
+✔ parseWindowsDetailed: 部分合法部分非法 → 保留合法 + 记录非法 (0.2263ms)
+✔ parseWindowsDetailed: 空数组视为 empty (0.1065ms)
+✔ combineDelay: 取较大值 (0.1694ms)
+✔ combineDelay: 无效值按 0 处理 (0.1289ms)
+✔ 侧栏提供持久化收起与展开控制 (2.4269ms)
+✔ 收起与展开真实更新 DOM、文案和持久状态 (3.5111ms)
+✔ 收起状态隐藏次要设置但保留运行区和岗位审核主动作 (0.7785ms)
+✔ 待审核阶段自动定位关键动作，配置修复会先展开侧栏 (1.4565ms)
+✔ 折叠动画遵循减少动态效果偏好 (0.3744ms)
+✔ 连续两轮收集后，新QUEUE_READY必须重新启用投递按钮 (3.256ms)
+✔ 空审核队列显示结果但禁止投递 (1.4002ms)
+✔ 审核页始终可进入，有队列时启用投递，离开审核后显示空状态 (2.8785ms)
+✔ 生产事件路径统一调用审核操作状态函数 (1.0275ms)
+✔ Service Worker 重载后从持久队列恢复审核阶段 (0.6837ms)
+✔ 面板会周期校正后台阶段，避免停留在失效的筛选中 (0.4893ms)
+✔ 点击投递选中岗位即为最终授权并直接启动后台发送 (0.7665ms)
+✔ 审核列表使用原队列索引，避免公司聚合后投错岗位 (0.2962ms)
+✔ 面板展示逐岗位回执和结果不确定处置入口 (0.2763ms)
+✔ 首批跳过后继续下一页，成功达到目标后不再搜索，结果跨批累计 (12.6166ms)
+✔ 空的后续页结束，不重新执行上一批；错误保留为暂停而不是耗尽 (6.1386ms)
+✔ 补充候选交还手动挑选，既不发送也不丢已成功记录 (4.1899ms)
+✔ 暂停不补充，成功组不再搜索，其他组保留自己的目标 (3.5202ms)
+✔ 发送校验期间暂停不启动招呼语，招呼语返回期间暂停不启动附件 (2.6437ms)
+✔ 试运行即使同时携带自动模式也只展示三份预览，不创建补充搜索任务 (2.9253ms)
+✔ 已有运行快照恢复后沿用下一页和本轮成功数 (5.1093ms)
+✔ 生产分页处理器支持第六页，保留整页岗位，并只用有效空列表确认耗尽 (3.2026ms)
+✔ 实际投递循环在成功目标已满时不启动下一岗位，剩余额度不足也不会补充 (6.4836ms)
+✔ 投递信息将筛选排除与跳过分离，发送步骤只出现在对应岗位详情 (5.0243ms)
+✔ 横向导航映射七个独立工作区且默认只显示岗位任务 (2.0847ms)
+✔ 切换标签只激活目标工作区并持久化选择 (1.5625ms)
+✔ 没有审核队列时不能进入空白审核工作区 (0.9469ms)
+✔ 宽浮层、运行条状态与操作分组和响应式单列使用明确结构 (0.3132ms)
+ℹ tests 393
+ℹ suites 0
+ℹ pass 386
+ℹ fail 7
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3024.5844
+
+✖ failing tests:
+
+test at tests\config-sections-ui.test.js:28:1
+✖ 侧边栏采用运行条、横向模块导航和单一任务工作区 (4.8388ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /等待开始收集/. Input:
+  
+  '// ===== Boss海投助手 侧边栏 UI 逻辑 =====\n' +
+    'const $ = id => document.getElementById(id);\n' +
+    'let latestDeliveryReceipts = [];\n' +
+    'let resumeContentSaveTimer = null;\n' +
+    "let lastSavedResumeText = '';\n" +
+    'let runtimeEligibilityOverride = null;\n' +
+    "const PANEL_COMPACT_KEY = 'sidePanelCompact';\n" +
+    "const WORKSPACE_VIEW_KEY = 'sidePanelWorkspaceView';\n" +
+    "const WORKSPACE_PANES = ['taskPane', 'reviewPane', 'runDetailsCard', 'assistantPane', 'filtersPane', 'aiPane', 'logsPane'];\n" +
+    "const IS_OVERLAY_EMBEDDED = document.documentElement?.classList?.contains('is-overlay-embedded') === true;\n" +
+    '\n' +
+    '\n' +
+    'function prefersReducedMotion() {\n' +
+    "  return typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;\n" +
+    '}\n' +
+    '\n' +
+    'function setPanelCompact(compact, options = {}) {\n' +
+    '  const next = IS_OVERLAY_EMBEDDED ? false : compact === true;\n' +
+    "  document.body.classList.toggle('panel-compact', next);\n" +
+    "  const toggle = $('panelCompactToggle');\n" +
+    "  toggle.setAttribute('aria-expanded', String(!next));\n" +
+    '  toggle.title = next\n' +
+    "    ? '展开全部设置'\n" +
+    "    : '收起次要设置，保留运行和岗位挑选';\n" +
+    "  $('panelCompactLabel').textContent = next ? '展开' : '收起';\n" +
+    '  if (!IS_OVERLAY_EMBEDDED && options.persist !== false) chrome.storage.local.set({ [PANEL_COMPACT_KEY]: next });\n' +
+    '  if (next && options.scroll !== false) {\n' +
+    "    window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });\n" +
+    '  }\n' +
+    '}\n' +
+    '\n' +
+    'async function loadPanelCompactState() {\n' +
+    '  const stored = await chrome.storage.local.get(PANEL_COMPACT_KEY);\n' +
+    '  setPanelCompact(stored[PANEL_COMPACT_KEY] === true, { persist: false, scroll: false });\n' +
+    '}\n' +
+    '\n' +
+    '// workspace-tabs:start\n' +
+    'function resolveWorkspaceView(value) {\n' +
+    "  return WORKSPACE_PANES.includes(value) ? value : 'taskPane';\n" +
+    '}\n' +
+    '\n' +
+    'function setWorkspaceView(value, options = {}) {\n' +
+    '  let next = resolveWorkspaceView(value);\n' +
+    '  let nextTab = document.querySelector(`[data-workspace-tab="${next}"]`);\n' +
+    "  if (!nextTab || nextTab.getAttribute('aria-disabled') === 'true') {\n" +
+    "    next = 'taskPane';\n" +
+    `    nextTab = document.querySelector('[data-workspace-tab="taskPane"]');\n` +
+    '  }\n' +
+    '\n' +
+    "  document.querySelectorAll('[data-workspace-tab]').forEach(tab => {\n" +
+    '    const active = tab === nextTab;\n' +
+    "    tab.classList.toggle('is-active', active);\n" +
+    "    tab.setAttribute('aria-selected', String(active));\n" +
+    '    tab.tabIndex = active ? 0 : -1;\n' +
+    '  });\n' +
+    '  WORKSPACE_PANES.forEach(id => {\n' +
+    '    const pane = $(id);\n' +
+    '    if (!pane) return;\n' +
+    '    const active = id === next;\n' +
+    '    pane.hidden = !active;\n' +
+    "    pane.classList.toggle('is-active', active);\n" +
+    '  });\n' +
+    '  document.body.dataset.workspaceView = next;\n' +
+    '  if (options.persist !== false) chrome.storage.local.set({ [WORKSPACE_VIEW_KEY]: next });\n' +
+    '  if (options.focusTab === true) nextTab?.focus();\n' +
+    '  return next;\n' +
+    '}\n' +
+    '\n' +
+    'async function loadWorkspaceView() {\n' +
+    '  const stored = await chrome.storage.local.get(WORKSPACE_VIEW_KEY);\n' +
+    '  setWorkspaceView(stored[WORKSPACE_VIEW_KEY], { persist: false });\n' +
+    '}\n' +
+    '\n' +
+    'function revealWorkspaceForTarget(target) {\n' +
+    "  const pane = target?.closest?.('.workspace-pane');\n" +
+    '  if (pane?.id) setWorkspaceView(pane.id);\n' +
+    '}\n' +
+    '// workspace-tabs:end\n' +
+    '\n' +
+    'function focusReviewCard() {\n' +
+    "  const reviewCard = $('reviewCard');\n" +
+    '  if (!reviewCard || reviewCard.hidden) return;\n' +
+    "  setWorkspaceView('reviewPane');\n" +
+    '  requestAnimationFrame(() => reviewCard.scrollIntoView({\n' +
+    "    behavior: prefersReducedMotion() ? 'auto' : 'smooth',\n" +
+    "    block: 'start',\n" +
+    '  }));\n' +
+    '}\n' +
+    '\n' +
+    'async function renderDesktopPairingState() {\n' +
+    "  const stored = await chrome.storage.local.get('desktopExtensionToken');\n" +
+    '  const paired = Boolean(stored.desktopExtensionToken);\n' +
+    "  $('desktopPairingState').textContent = paired ? '已配对' : '未配对';\n" +
+    "  $('desktopPairingCode').disabled = paired;\n" +
+    "  $('desktopPairingButton').textContent = paired ? '重新配对' : '配对';\n" +
+    '  return paired;\n' +
+    '}\n' +
+    '\n' +
+    'async function pairDesktopExtension() {\n' +
+    '  const paired = await renderDesktopPairingState();\n' +
+    '  if (paired) {\n' +
+    '    await DesktopBridge.clearPairing();\n' +
+    "    $('desktopPairingCode').disabled = false;\n" +
+    "    $('desktopPairingCode').value = '';\n" +
+    "    $('desktopPairingState').textContent = '未配对';\n" +
+    "    $('desktopPairingButton').textContent = '配对';\n" +
+    "    $('desktopPairingFeedback').textContent = '旧凭证已从扩展移除，请生成新的配对码。';\n" +
+    '    return;\n' +
+    '  }\n' +
+    "  const code = $('desktopPairingCode').value.replace(/\\D/g, '');\n" +
+    '  if (code.length !== 6) {\n' +
+    "    $('desktopPairingFeedback').textContent = '请输入桌面端生成的 6 位配对码。';\n" +
+    '    return;\n' +
+    '  }\n' +
+    "  $('desktopPairingButton').disabled = true;\n" +
+    '  try {\n' +
+    '    await DesktopBridge.claimPairing(code);\n' +
+    "    $('desktopPairingFeedback').textContent = '配对成功，已可同步桌面端发布的简历。';\n" +
+    '    await renderDesktopPairingState();\n' +
+    '    await refreshFeedbackSyncStatus(true);\n' +
+    '  } catch (error) {\n' +
+    "    $('desktopPairingFeedback').textContent = '配对失败：' + error.message;\n" +
+    '  } finally {\n' +
+    "    $('desktopPairingButton').disabled = false;\n" +
+    '  }\n' +
+    '}\n' +
+    '\n' +
+    '// config-ui-helpers:start\n' +
+    'function splitConfigValues(value) {\n' +
+    "  return String(value || '').split(/[,，、\\s\\n]+/).map(item => item.trim()).filter(Boolean);\n" +
+    '}\n' +
+    '\n' +
+    'function resolveConfigReadiness(config) {\n' +
+    '  const result = {\n' +
+    "    search: { level: 'success', messages: [] },\n" +
+    "    ai: { level: 'success', messages: [] },\n" +
+    "    delivery: { level: 'success', messages: [] },\n" +
+    "    resume: { level: 'success', messages: [] },\n" +
+    '  };\n' +
+    "  if (!String(config.keyword || '').trim()) {\n" +
+    "    result.search.level = 'error';\n" +
+    "    result.search.messages.push('请填写岗位关键词');\n" +
+    '  }\n' +
+    "  if (!String(config.aiApiKey || '').trim()) {\n" +
+    "    result.ai.level = 'error';\n" +
+    "    result.ai.messages.push('AI 服务需要 API Key');\n" +
+    '  }\n' +
+    "  if (!String(config.aiApiUrl || '').trim()) {\n" +
+    "    result.ai.level = 'error';\n" +
+    "    result.ai.messages.push('AI 服务需要 API URL');\n" +
+    '  }\n' +
+    "  if (!String(config.aiModel || '').trim()) {\n" +
+    "    result.ai.level = 'error';\n" +
+    "    result.ai.messages.push('AI 服务需要选择模型');\n" +
+    '  }\n' +
+    '  if (config.smartSchedule && config.windowsInvalid) {\n' +
+    "    result.delivery.level = 'error';\n" +
+    "    result.delivery.messages.push('发送时间窗口格式不正确');\n" +
+    '  }\n' +
+    '  if (config.browseBeforeGreet && Number(config.browseMin) > Number(config.browseMax)) {\n' +
+    "    result.delivery.level = 'error';\n" +
+    "    result.delivery.messages.push('最短浏览时间不能大于最长浏览时间');\n" +
+    '  }\n' +
+    "  if (config.autoReply && result.ai.level === 'error') {\n" +
+    "    result.delivery.level = 'error';\n" +
+    "    result.delivery.messages.push('AI 自动回复需要可用的 AI 服务');\n" +
+    '  }\n' +
+    "  if (config.useResumeMatch && !String(config.resumeText || '').trim()) {\n" +
+    "    result.resume.level = 'warning';\n" +
+    "    result.resume.messages.push('已开启简历匹配，但尚未准备简历');\n" +
+    "  } else if (config.resumeAnalysisState === 'stale') {\n" +
+    "    result.resume.level = 'warning';\n" +
+    "    result.resume.messages.push('简历分析对应旧内容，建议重新分析');\n" +
+    "  } else if (config.useResumeMatch && config.resumeAnalysisState !== 'success') {\n" +
+    "    result.resume.level = 'warning';\n" +
+    "    result.resume.messages.push('简历尚未完成 AI 分析');\n" +
+    '  }\n' +
+    '  return result;\n' +
+    '}\n' +
+    '\n' +
+    'function resolveRunEligibility(config) {\n' +
+    '  const missing = [];\n' +
+    "  if (!String(config.keyword || '').trim()) missing.push({ label: '岗位关键词', reasonCode: 'missing_keyword', actionTarget: 'keyword', actionLabel: '填写岗位' });\n" +
+    "  if (!String(config.aiApiKey || '').trim()) missing.push({ label: 'AI API Key', reasonCode: 'missing_ai_key', actionTarget: 'aiApiKey', actionLabel: '配置 AI' });\n" +
+    "  if (!String(config.aiApiUrl || '').trim() || !String(config.aiModel || '').trim()) missing.push({ label: 'AI 接口与模型', reasonCode: 'missing_ai_profile', actionTarget: 'aiServiceCard', actionLabel: '配置 AI' });\n" +
+    "  if (!String(config.resumeText || '').trim()) missing.push({ label: '简历文本', reasonCode: 'missing_resume_text', actionTarget: 'resumeTextInput', actionLabel: '导入简历' });\n" +
+    '  if (missing.length) return {\n' +
+    "    ...missing[0], state: 'needs_input', title: `还需填写 ${missing.length} 项配置`,\n" +
+    "    detail: missing.map(item => item.label).join('、'),\n" +
+    '  };\n' +
+    '  return {\n' +
+    "    state: 'ready', title: '可以立即投递',\n" +
+    "    detail: '岗位、AI 与简历文本已就绪。', reasonCode: 'ready', actionTarget: '', actionLabel: '',\n" +
+    '  };\n' +
+    '}\n' +
+    '// config-ui-helpers:end\n' +
+    '\n' +
+    'let configHydrating = true;\n' +
+    'let configSaveTimer = null;\n' +
+    'let configSaveSequence = 0;\n' +
+    'let runningUiState = false;\n' +
+    'let activeRecoveryReceipt = null;\n' +
+    'let reviewIsDryRun = false;\n' +
+    'let latestRunOutcomes = [];\n' +
+    "let lastRunEndReason = '';\n" +
+    '\n' +
+    'const CFG_KEYS = [\n' +
+    "  'keyword', 'city', 'count', 'welfare', 'salaryRange',\n" +
+    "  'aiApiKey', 'aiApiUrl', 'aiModel',\n" +
+    "  'useAutoSendResume', 'excludeHeadhunters', 'recruiterActivityStatus',\n" +
+    "  'useResumeMatch', 'enableCompanyCheck',\n" +
+    "  'autoReplyMode', 'autoReply', 'highIntentHandoff', 'aiRole', 'conversationStrategy',\n" +
+    "  'hrInactiveDays', 'blacklist',\n" +
+    "  'smartGreetingPrompt', 'dealBreakers', 'jdDealBreakers',\n" +
+    "  'dedupeJobDays', 'dedupeCompanyDays',\n" +
+    "  'resumeText', 'resumeAnalysis', 'publishedResumeText'\n" +
+    '];\n' +
+    '\n' +
+    '// 折叠面板\n' +
+    "$('panelCompactToggle').addEventListener('click', () => {\n" +
+    "  setPanelCompact(!document.body.classList.contains('panel-compact'));\n" +
+    '});\n' +
+    '\n' +
+    "document.querySelectorAll('.card-h[data-toggle]').forEach(h => {\n" +
+    "  h.addEventListener('click', () => {\n" +
+    '    const body = $(h.dataset.toggle);\n' +
+    "    body.classList.toggle('collapsed');\n" +
+    "    h.classList.toggle('open');\n" +
+    "    h.setAttribute('aria-expanded', String(!body.classList.contains('collapsed')));\n" +
+    '  });\n' +
+    '});\n' +
+    '\n' +
+    "$('openDeliveryInfo').addEventListener('click', event => {\n" +
+    '  event.preventDefault();\n' +
+    "  setWorkspaceView('runDetailsCard', { focusTab: true });\n" +
+    "  $('runDetailsCard').scrollIntoView({ block: 'start', behavior: 'auto' });\n" +
+    '});\n' +
+    '\n' +
+    "document.querySelectorAll('[data-workspace-tab]').forEach(tab => {\n" +
+    "  tab.addEventListener('click', () => {\n" +
+    "    if (tab.getAttribute('aria-disabled') === 'true') return;\n" +
+    '    setWorkspaceView(tab.dataset.workspaceTab);\n' +
+    '  });\n' +
+    "  tab.addEventListener('keydown', event => {\n" +
+    "    if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;\n" +
+    "    const available = [...document.querySelectorAll('[data-workspace-tab]')]\n" +
+    "      .filter(item => item.getAttribute('aria-disabled') !== 'true');\n" +
+    '    const currentIndex = Math.max(0, available.indexOf(tab));\n' +
+    "    const nextIndex = event.key === 'Home'\n" +
+    '      ? 0\n' +
+    "      : event.key === 'End'\n" +
+    '        ? available.length - 1\n' +
+    "        : (currentIndex + (event.key === 'ArrowRight' ? 1 : -1) + available.length) % available.length;\n" +
+    '    event.preventDefault();\n' +
+    '    setWorkspaceView(available[nextIndex].dataset.workspaceTab, { focusTab: true });\n' +
+    '  });\n' +
+    '});\n' +
+    '\n' +
+    'document.querySelect'... 100733 more characters
+  
+      at TestContext.<anonymous> (REPO_ROOT\origin-verson\boss-extension\tests\config-sections-ui.test.js:66:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.start (node:internal/test_runner/test:1191:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:385:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '// ===== Boss海投助手 侧边栏 UI 逻辑 =====\nconst $ = id => document.getElementById(id);\nlet latestDeliveryReceipts = [];\nlet resumeContentSaveTimer = null;\nlet lastSavedResumeText = \'\';\nlet runtimeEligibilityOverride = null;\nconst PANEL_COMPACT_KEY = \'sidePanelCompact\';\nconst WORKSPACE_VIEW_KEY = \'sidePanelWorkspaceView\';\nconst WORKSPACE_PANES = [\'taskPane\', \'reviewPane\', \'runDetailsCard\', \'assistantPane\', \'filtersPane\', \'aiPane\', \'logsPane\'];\nconst IS_OVERLAY_EMBEDDED = document.documentElement?.classList?.contains(\'is-overlay-embedded\') === true;\n\n\nfunction prefersReducedMotion() {\n  return typeof window.matchMedia === \'function\' && window.matchMedia(\'(prefers-reduced-motion: reduce)\').matches;\n}\n\nfunction setPanelCompact(compact, options = {}) {\n  const next = IS_OVERLAY_EMBEDDED ? false : compact === true;\n  document.body.classList.toggle(\'panel-compact\', next);\n  const toggle = $(\'panelCompactToggle\');\n  toggle.setAttribute(\'aria-expanded\', String(!next));\n  toggle.title = next\n    ? \'展开全部设置\'\n    : \'收起次要设置，保留运行和岗位挑选\';\n  $(\'panelCompactLabel\').textContent = next ? \'展开\' : \'收起\';\n  if (!IS_OVERLAY_EMBEDDED && options.persist !== false) chrome.storage.local.set({ [PANEL_COMPACT_KEY]: next });\n  if (next && options.scroll !== false) {\n    window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? \'auto\' : \'smooth\' });\n  }\n}\n\nasync function loadPanelCompactState() {\n  const stored = await chrome.storage.local.get(PANEL_COMPACT_KEY);\n  setPanelCompact(stored[PANEL_COMPACT_KEY] === true, { persist: false, scroll: false });\n}\n\n// workspace-tabs:start\nfunction resolveWorkspaceView(value) {\n  return WORKSPACE_PANES.includes(value) ? value : \'taskPane\';\n}\n\nfunction setWorkspaceView(value, options = {}) {\n  let next = resolveWorkspaceView(value);\n  let nextTab = document.querySelector(`[data-workspace-tab="${next}"]`);\n  if (!nextTab || nextTab.getAttribute(\'aria-disabled\') === \'true\') {\n    next = \'taskPane\';\n    nextTab = document.querySelector(\'[data-workspace-tab="taskPane"]\');\n  }\n\n  document.querySelectorAll(\'[data-workspace-tab]\').forEach(tab => {\n    const active = tab === nextTab;\n    tab.classList.toggle(\'is-active\', active);\n    tab.setAttribute(\'aria-selected\', String(active));\n    tab.tabIndex = active ? 0 : -1;\n  });\n  WORKSPACE_PANES.forEach(id => {\n    const pane = $(id);\n    if (!pane) return;\n    const active = id === next;\n    pane.hidden = !active;\n    pane.classList.toggle(\'is-active\', active);\n  });\n  document.body.dataset.workspaceView = next;\n  if (options.persist !== false) chrome.storage.local.set({ [WORKSPACE_VIEW_KEY]: next });\n  if (options.focusTab === true) nextTab?.focus();\n  return next;\n}\n\nasync function loadWorkspaceView() {\n  const stored = await chrome.storage.local.get(WORKSPACE_VIEW_KEY);\n  setWorkspaceView(stored[WORKSPACE_VIEW_KEY], { persist: false });\n}\n\nfunction revealWorkspaceForTarget(target) {\n  const pane = target?.closest?.(\'.workspace-pane\');\n  if (pane?.id) setWorkspaceView(pane.id);\n}\n// workspace-tabs:end\n\nfunction focusReviewCard() {\n  const reviewCard = $(\'reviewCard\');\n  if (!reviewCard || reviewCard.hidden) return;\n  setWorkspaceView(\'reviewPane\');\n  requestAnimationFrame(() => reviewCard.scrollIntoView({\n    behavior: prefersReducedMotion() ? \'auto\' : \'smooth\',\n    block: \'start\',\n  }));\n}\n\nasync function renderDesktopPairingState() {\n  const stored = await chrome.storage.local.get(\'desktopExtensionToken\');\n  const paired = Boolean(stored.desktopExtensionToken);\n  $(\'desktopPairingState\').textContent = paired ? \'已配对\' : \'未配对\';\n  $(\'desktopPairingCode\').disabled = paired;\n  $(\'desktopPairingButton\').textContent = paired ? \'重新配对\' : \'配对\';\n  return paired;\n}\n\nasync function pairDesktopExtension() {\n  const paired = await renderDesktopPairingState();\n  if (paired) {\n    await DesktopBridge.clearPairing();\n    $(\'desktopPairingCode\').disabled = false;\n    $(\'desktopPairingCode\').value = \'\';\n    $(\'desktopPairingState\').textContent = \'未配对\';\n    $(\'desktopPairingButton\').textContent = \'配对\';\n    $(\'desktopPairingFeedback\').textContent = \'旧凭证已从扩展移除，请生成新的配对码。\';\n    return;\n  }\n  const code = $(\'desktopPairingCode\').value.replace(/\\D/g, \'\');\n  if (code.length !== 6) {\n    $(\'desktopPairingFeedback\').textContent = \'请输入桌面端生成的 6 位配对码。\';\n    return;\n  }\n  $(\'desktopPairingButton\').disabled = true;\n  try {\n    await DesktopBridge.claimPairing(code);\n    $(\'desktopPairingFeedback\').textContent = \'配对成功，已可同步桌面端发布的简历。\';\n    await renderDesktopPairingState();\n    await refreshFeedbackSyncStatus(true);\n  } catch (error) {\n    $(\'desktopPairingFeedback\').textContent = \'配对失败：\' + error.message;\n  } finally {\n    $(\'desktopPairingButton\').disabled = false;\n  }\n}\n\n// config-ui-helpers:start\nfunction splitConfigValues(value) {\n  return String(value || \'\').split(/[,，、\\s\\n]+/).map(item => item.trim()).filter(Boolean);\n}\n\nfunction resolveConfigReadiness(config) {\n  const result = {\n    search: { level: \'success\', messages: [] },\n    ai: { level: \'success\', messages: [] },\n    delivery: { level: \'success\', messages: [] },\n    resume: { level: \'success\', messages: [] },\n  };\n  if (!String(config.keyword || \'\').trim()) {\n    result.search.level = \'error\';\n    result.search.messages.push(\'请填写岗位关键词\');\n  }\n  if (!String(config.aiApiKey || \'\').trim()) {\n    result.ai.level = \'error\';\n    result.ai.messages.push(\'AI 服务需要 API Key\');\n  }\n  if (!String(config.aiApiUrl || \'\').trim()) {\n    result.ai.level = \'error\';\n    result.ai.messages.push(\'AI 服务需要 API URL\');\n  }\n  if (!String(config.aiModel || \'\').trim()) {\n    result.ai.level = \'error\';\n    result.ai.messages.push(\'AI 服务需要选择模型\');\n  }\n  if (config.smartSchedule && config.windowsInvalid) {\n    result.delivery.level = \'error\';\n    result.delivery.messages.push(\'发送时间窗口格式不正确\');\n  }\n  if (config.browseBeforeGreet && Number(config.browseMin) > Number(config.browseMax)) {\n    result.delivery.level = \'error\';\n    result.delivery.messages.push(\'最短浏览时间不能大于最长浏览时间\');\n  }\n  if (config.autoReply && result.ai.level === \'error\') {\n    result.delivery.level = \'error\';\n    result.delivery.messages.push(\'AI 自动回复需要可用的 AI 服务\');\n  }\n  if (config.useResumeMatch && !String(config.resumeText || \'\').trim()) {\n    result.resume.level = \'warning\';\n    result.resume.messages.push(\'已开启简历匹配，但尚未准备简历\');\n  } else if (config.resumeAnalysisState === \'stale\') {\n    result.resume.level = \'warning\';\n    result.resume.messages.push(\'简历分析对应旧内容，建议重新分析\');\n  } else if (config.useResumeMatch && config.resumeAnalysisState !== \'success\') {\n    result.resume.level = \'warning\';\n    result.resume.messages.push(\'简历尚未完成 AI 分析\');\n  }\n  return result;\n}\n\nfunction resolveRunEligibility(config) {\n  const missing = [];\n  if (!String(config.keyword || \'\').trim()) missing.push({ label: \'岗位关键词\', reasonCode: \'missing_keyword\', actionTarget: \'keyword\', actionLabel: \'填写岗位\' });\n  if (!String(config.aiApiKey || \'\').trim()) missing.push({ label: \'AI API Key\', reasonCode: \'missing_ai_key\', actionTarget: \'aiApiKey\', actionLabel: \'配置 AI\' });\n  if (!String(config.aiApiUrl || \'\').trim() || !String(config.aiModel || \'\').trim()) missing.push({ label: \'AI 接口与模型\', reasonCode: \'missing_ai_profile\', actionTarget: \'aiServiceCard\', actionLabel: \'配置 AI\' });\n  if (!String(config.resumeText || \'\').trim()) missing.push({ label: \'简历文本\', reasonCode: \'missing_resume_text\', actionTarget: \'resumeTextInput\', actionLabel: \'导入简历\' });\n  if (missing.length) return {\n    ...missing[0], state: \'needs_input\', title: `还需填写 ${missing.length} 项配置`,\n    detail: missing.map(item => item.label).join(\'、\'),\n  };\n  return {\n    state: \'ready\', title: \'可以立即投递\',\n    detail: \'岗位、AI 与简历文本已就绪。\', reasonCode: \'ready\', actionTarget: \'\', actionLabel: \'\',\n  };\n}\n// config-ui-helpers:end\n\nlet configHydrating = true;\nlet configSaveTimer = null;\nlet configSaveSequence = 0;\nlet runningUiState = false;\nlet activeRecoveryReceipt = null;\nlet reviewIsDryRun = false;\nlet latestRunOutcomes = [];\nlet lastRunEndReason = \'\';\n\nconst CFG_KEYS = [\n  \'keyword\', \'city\', \'count\', \'welfare\', \'salaryRange\',\n  \'aiApiKey\', \'aiApiUrl\', \'aiModel\',\n  \'useAutoSendResume\', \'excludeHeadhunters\', \'recruiterActivityStatus\',\n  \'useResumeMatch\', \'enableCompanyCheck\',\n  \'autoReplyMode\', \'autoReply\', \'highIntentHandoff\', \'aiRole\', \'conversationStrategy\',\n  \'hrInactiveDays\', \'blacklist\',\n  \'smartGreetingPrompt\', \'dealBreakers\', \'jdDealBreakers\',\n  \'dedupeJobDays\', \'dedupeCompanyDays\',\n  \'resumeText\', \'resumeAnalysis\', \'publishedResumeText\'\n];\n\n// 折叠面板\n$(\'panelCompactToggle\').addEventListener(\'click\', () => {\n  setPanelCompact(!document.body.classList.contains(\'panel-compact\'));\n});\n\ndocument.querySelectorAll(\'.card-h[data-toggle]\').forEach(h => {\n  h.addEventListener(\'click\', () => {\n    const body = $(h.dataset.toggle);\n    body.classList.toggle(\'collapsed\');\n    h.classList.toggle(\'open\');\n    h.setAttribute(\'aria-expanded\', String(!body.classList.contains(\'collapsed\')));\n  });\n});\n\n$(\'openDeliveryInfo\').addEventListener(\'click\', event => {\n  event.preventDefault();\n  setWorkspaceView(\'runDetailsCard\', { focusTab: true });\n  $(\'runDetailsCard\').scrollIntoView({ block: \'start\', behavior: \'auto\' });\n});\n\ndocument.querySelectorAll(\'[data-workspace-tab]\').forEach(tab => {\n  tab.addEventListener(\'click\', () => {\n    if (tab.getAttribute(\'aria-disabled\') === \'true\') return;\n    setWorkspaceView(tab.dataset.workspaceTab);\n  });\n  tab.addEventListener(\'keydown\', event => {\n    if (![\'ArrowLeft\', \'ArrowRight\', \'Home\', \'End\'].includes(event.key)) return;\n    const available = [...document.querySelectorAll(\'[data-workspace-tab]\')]\n      .filter(item => item.getAttribute(\'aria-disabled\') !== \'true\');\n    const currentIndex = Math.max(0, available.indexOf(tab));\n    const nextIndex = event.key === \'Home\'\n      ? 0\n      : event.key === \'End\'\n        ? available.length - 1\n        : (currentIndex + (event.key === \'ArrowRight\' ? 1 : -1) + available.length) % available.length;\n    event.preventDefault();\n    setWorkspaceView(available[nextIndex].dataset.workspaceTab, { focusTab: true });\n  });\n});\n\ndocument.querySelect'... 100733 more characters,
+    expected: /等待开始收集/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests\config-sections-ui.test.js:85:1
+✖ 运行资格只展示首要缺项并提供一步修复目标 (1.2615ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /本轮任务正在执行/. Input:
+  
+  '// ===== Boss海投助手 侧边栏 UI 逻辑 =====\n' +
+    'const $ = id => document.getElementById(id);\n' +
+    'let latestDeliveryReceipts = [];\n' +
+    'let resumeContentSaveTimer = null;\n' +
+    "let lastSavedResumeText = '';\n" +
+    'let runtimeEligibilityOverride = null;\n' +
+    "const PANEL_COMPACT_KEY = 'sidePanelCompact';\n" +
+    "const WORKSPACE_VIEW_KEY = 'sidePanelWorkspaceView';\n" +
+    "const WORKSPACE_PANES = ['taskPane', 'reviewPane', 'runDetailsCard', 'assistantPane', 'filtersPane', 'aiPane', 'logsPane'];\n" +
+    "const IS_OVERLAY_EMBEDDED = document.documentElement?.classList?.contains('is-overlay-embedded') === true;\n" +
+    '\n' +
+    '\n' +
+    'function prefersReducedMotion() {\n' +
+    "  return typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;\n" +
+    '}\n' +
+    '\n' +
+    'function setPanelCompact(compact, options = {}) {\n' +
+    '  const next = IS_OVERLAY_EMBEDDED ? false : compact === true;\n' +
+    "  document.body.classList.toggle('panel-compact', next);\n" +
+    "  const toggle = $('panelCompactToggle');\n" +
+    "  toggle.setAttribute('aria-expanded', String(!next));\n" +
+    '  toggle.title = next\n' +
+    "    ? '展开全部设置'\n" +
+    "    : '收起次要设置，保留运行和岗位挑选';\n" +
+    "  $('panelCompactLabel').textContent = next ? '展开' : '收起';\n" +
+    '  if (!IS_OVERLAY_EMBEDDED && options.persist !== false) chrome.storage.local.set({ [PANEL_COMPACT_KEY]: next });\n' +
+    '  if (next && options.scroll !== false) {\n' +
+    "    window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });\n" +
+    '  }\n' +
+    '}\n' +
+    '\n' +
+    'async function loadPanelCompactState() {\n' +
+    '  const stored = await chrome.storage.local.get(PANEL_COMPACT_KEY);\n' +
+    '  setPanelCompact(stored[PANEL_COMPACT_KEY] === true, { persist: false, scroll: false });\n' +
+    '}\n' +
+    '\n' +
+    '// workspace-tabs:start\n' +
+    'function resolveWorkspaceView(value) {\n' +
+    "  return WORKSPACE_PANES.includes(value) ? value : 'taskPane';\n" +
+    '}\n' +
+    '\n' +
+    'function setWorkspaceView(value, options = {}) {\n' +
+    '  let next = resolveWorkspaceView(value);\n' +
+    '  let nextTab = document.querySelector(`[data-workspace-tab="${next}"]`);\n' +
+    "  if (!nextTab || nextTab.getAttribute('aria-disabled') === 'true') {\n" +
+    "    next = 'taskPane';\n" +
+    `    nextTab = document.querySelector('[data-workspace-tab="taskPane"]');\n` +
+    '  }\n' +
+    '\n' +
+    "  document.querySelectorAll('[data-workspace-tab]').forEach(tab => {\n" +
+    '    const active = tab === nextTab;\n' +
+    "    tab.classList.toggle('is-active', active);\n" +
+    "    tab.setAttribute('aria-selected', String(active));\n" +
+    '    tab.tabIndex = active ? 0 : -1;\n' +
+    '  });\n' +
+    '  WORKSPACE_PANES.forEach(id => {\n' +
+    '    const pane = $(id);\n' +
+    '    if (!pane) return;\n' +
+    '    const active = id === next;\n' +
+    '    pane.hidden = !active;\n' +
+    "    pane.classList.toggle('is-active', active);\n" +
+    '  });\n' +
+    '  document.body.dataset.workspaceView = next;\n' +
+    '  if (options.persist !== false) chrome.storage.local.set({ [WORKSPACE_VIEW_KEY]: next });\n' +
+    '  if (options.focusTab === true) nextTab?.focus();\n' +
+    '  return next;\n' +
+    '}\n' +
+    '\n' +
+    'async function loadWorkspaceView() {\n' +
+    '  const stored = await chrome.storage.local.get(WORKSPACE_VIEW_KEY);\n' +
+    '  setWorkspaceView(stored[WORKSPACE_VIEW_KEY], { persist: false });\n' +
+    '}\n' +
+    '\n' +
+    'function revealWorkspaceForTarget(target) {\n' +
+    "  const pane = target?.closest?.('.workspace-pane');\n" +
+    '  if (pane?.id) setWorkspaceView(pane.id);\n' +
+    '}\n' +
+    '// workspace-tabs:end\n' +
+    '\n' +
+    'function focusReviewCard() {\n' +
+    "  const reviewCard = $('reviewCard');\n" +
+    '  if (!reviewCard || reviewCard.hidden) return;\n' +
+    "  setWorkspaceView('reviewPane');\n" +
+    '  requestAnimationFrame(() => reviewCard.scrollIntoView({\n' +
+    "    behavior: prefersReducedMotion() ? 'auto' : 'smooth',\n" +
+    "    block: 'start',\n" +
+    '  }));\n' +
+    '}\n' +
+    '\n' +
+    'async function renderDesktopPairingState() {\n' +
+    "  const stored = await chrome.storage.local.get('desktopExtensionToken');\n" +
+    '  const paired = Boolean(stored.desktopExtensionToken);\n' +
+    "  $('desktopPairingState').textContent = paired ? '已配对' : '未配对';\n" +
+    "  $('desktopPairingCode').disabled = paired;\n" +
+    "  $('desktopPairingButton').textContent = paired ? '重新配对' : '配对';\n" +
+    '  return paired;\n' +
+    '}\n' +
+    '\n' +
+    'async function pairDesktopExtension() {\n' +
+    '  const paired = await renderDesktopPairingState();\n' +
+    '  if (paired) {\n' +
+    '    await DesktopBridge.clearPairing();\n' +
+    "    $('desktopPairingCode').disabled = false;\n" +
+    "    $('desktopPairingCode').value = '';\n" +
+    "    $('desktopPairingState').textContent = '未配对';\n" +
+    "    $('desktopPairingButton').textContent = '配对';\n" +
+    "    $('desktopPairingFeedback').textContent = '旧凭证已从扩展移除，请生成新的配对码。';\n" +
+    '    return;\n' +
+    '  }\n' +
+    "  const code = $('desktopPairingCode').value.replace(/\\D/g, '');\n" +
+    '  if (code.length !== 6) {\n' +
+    "    $('desktopPairingFeedback').textContent = '请输入桌面端生成的 6 位配对码。';\n" +
+    '    return;\n' +
+    '  }\n' +
+    "  $('desktopPairingButton').disabled = true;\n" +
+    '  try {\n' +
+    '    await DesktopBridge.claimPairing(code);\n' +
+    "    $('desktopPairingFeedback').textContent = '配对成功，已可同步桌面端发布的简历。';\n" +
+    '    await renderDesktopPairingState();\n' +
+    '    await refreshFeedbackSyncStatus(true);\n' +
+    '  } catch (error) {\n' +
+    "    $('desktopPairingFeedback').textContent = '配对失败：' + error.message;\n" +
+    '  } finally {\n' +
+    "    $('desktopPairingButton').disabled = false;\n" +
+    '  }\n' +
+    '}\n' +
+    '\n' +
+    '// config-ui-helpers:start\n' +
+    'function splitConfigValues(value) {\n' +
+    "  return String(value || '').split(/[,，、\\s\\n]+/).map(item => item.trim()).filter(Boolean);\n" +
+    '}\n' +
+    '\n' +
+    'function resolveConfigReadiness(config) {\n' +
+    '  const result = {\n' +
+    "    search: { level: 'success', messages: [] },\n" +
+    "    ai: { level: 'success', messages: [] },\n" +
+    "    delivery: { level: 'success', messages: [] },\n" +
+    "    resume: { level: 'success', messages: [] },\n" +
+    '  };\n' +
+    "  if (!String(config.keyword || '').trim()) {\n" +
+    "    result.search.level = 'error';\n" +
+    "    result.search.messages.push('请填写岗位关键词');\n" +
+    '  }\n' +
+    "  if (!String(config.aiApiKey || '').trim()) {\n" +
+    "    result.ai.level = 'error';\n" +
+    "    result.ai.messages.push('AI 服务需要 API Key');\n" +
+    '  }\n' +
+    "  if (!String(config.aiApiUrl || '').trim()) {\n" +
+    "    result.ai.level = 'error';\n" +
+    "    result.ai.messages.push('AI 服务需要 API URL');\n" +
+    '  }\n' +
+    "  if (!String(config.aiModel || '').trim()) {\n" +
+    "    result.ai.level = 'error';\n" +
+    "    result.ai.messages.push('AI 服务需要选择模型');\n" +
+    '  }\n' +
+    '  if (config.smartSchedule && config.windowsInvalid) {\n' +
+    "    result.delivery.level = 'error';\n" +
+    "    result.delivery.messages.push('发送时间窗口格式不正确');\n" +
+    '  }\n' +
+    '  if (config.browseBeforeGreet && Number(config.browseMin) > Number(config.browseMax)) {\n' +
+    "    result.delivery.level = 'error';\n" +
+    "    result.delivery.messages.push('最短浏览时间不能大于最长浏览时间');\n" +
+    '  }\n' +
+    "  if (config.autoReply && result.ai.level === 'error') {\n" +
+    "    result.delivery.level = 'error';\n" +
+    "    result.delivery.messages.push('AI 自动回复需要可用的 AI 服务');\n" +
+    '  }\n' +
+    "  if (config.useResumeMatch && !String(config.resumeText || '').trim()) {\n" +
+    "    result.resume.level = 'warning';\n" +
+    "    result.resume.messages.push('已开启简历匹配，但尚未准备简历');\n" +
+    "  } else if (config.resumeAnalysisState === 'stale') {\n" +
+    "    result.resume.level = 'warning';\n" +
+    "    result.resume.messages.push('简历分析对应旧内容，建议重新分析');\n" +
+    "  } else if (config.useResumeMatch && config.resumeAnalysisState !== 'success') {\n" +
+    "    result.resume.level = 'warning';\n" +
+    "    result.resume.messages.push('简历尚未完成 AI 分析');\n" +
+    '  }\n' +
+    '  return result;\n' +
+    '}\n' +
+    '\n' +
+    'function resolveRunEligibility(config) {\n' +
+    '  const missing = [];\n' +
+    "  if (!String(config.keyword || '').trim()) missing.push({ label: '岗位关键词', reasonCode: 'missing_keyword', actionTarget: 'keyword', actionLabel: '填写岗位' });\n" +
+    "  if (!String(config.aiApiKey || '').trim()) missing.push({ label: 'AI API Key', reasonCode: 'missing_ai_key', actionTarget: 'aiApiKey', actionLabel: '配置 AI' });\n" +
+    "  if (!String(config.aiApiUrl || '').trim() || !String(config.aiModel || '').trim()) missing.push({ label: 'AI 接口与模型', reasonCode: 'missing_ai_profile', actionTarget: 'aiServiceCard', actionLabel: '配置 AI' });\n" +
+    "  if (!String(config.resumeText || '').trim()) missing.push({ label: '简历文本', reasonCode: 'missing_resume_text', actionTarget: 'resumeTextInput', actionLabel: '导入简历' });\n" +
+    '  if (missing.length) return {\n' +
+    "    ...missing[0], state: 'needs_input', title: `还需填写 ${missing.length} 项配置`,\n" +
+    "    detail: missing.map(item => item.label).join('、'),\n" +
+    '  };\n' +
+    '  return {\n' +
+    "    state: 'ready', title: '可以立即投递',\n" +
+    "    detail: '岗位、AI 与简历文本已就绪。', reasonCode: 'ready', actionTarget: '', actionLabel: '',\n" +
+    '  };\n' +
+    '}\n' +
+    '// config-ui-helpers:end\n' +
+    '\n' +
+    'let configHydrating = true;\n' +
+    'let configSaveTimer = null;\n' +
+    'let configSaveSequence = 0;\n' +
+    'let runningUiState = false;\n' +
+    'let activeRecoveryReceipt = null;\n' +
+    'let reviewIsDryRun = false;\n' +
+    'let latestRunOutcomes = [];\n' +
+    "let lastRunEndReason = '';\n" +
+    '\n' +
+    'const CFG_KEYS = [\n' +
+    "  'keyword', 'city', 'count', 'welfare', 'salaryRange',\n" +
+    "  'aiApiKey', 'aiApiUrl', 'aiModel',\n" +
+    "  'useAutoSendResume', 'excludeHeadhunters', 'recruiterActivityStatus',\n" +
+    "  'useResumeMatch', 'enableCompanyCheck',\n" +
+    "  'autoReplyMode', 'autoReply', 'highIntentHandoff', 'aiRole', 'conversationStrategy',\n" +
+    "  'hrInactiveDays', 'blacklist',\n" +
+    "  'smartGreetingPrompt', 'dealBreakers', 'jdDealBreakers',\n" +
+    "  'dedupeJobDays', 'dedupeCompanyDays',\n" +
+    "  'resumeText', 'resumeAnalysis', 'publishedResumeText'\n" +
+    '];\n' +
+    '\n' +
+    '// 折叠面板\n' +
+    "$('panelCompactToggle').addEventListener('click', () => {\n" +
+    "  setPanelCompact(!document.body.classList.contains('panel-compact'));\n" +
+    '});\n' +
+    '\n' +
+    "document.querySelectorAll('.card-h[data-toggle]').forEach(h => {\n" +
+    "  h.addEventListener('click', () => {\n" +
+    '    const body = $(h.dataset.toggle);\n' +
+    "    body.classList.toggle('collapsed');\n" +
+    "    h.classList.toggle('open');\n" +
+    "    h.setAttribute('aria-expanded', String(!body.classList.contains('collapsed')));\n" +
+    '  });\n' +
+    '});\n' +
+    '\n' +
+    "$('openDeliveryInfo').addEventListener('click', event => {\n" +
+    '  event.preventDefault();\n' +
+    "  setWorkspaceView('runDetailsCard', { focusTab: true });\n" +
+    "  $('runDetailsCard').scrollIntoView({ block: 'start', behavior: 'auto' });\n" +
+    '});\n' +
+    '\n' +
+    "document.querySelectorAll('[data-workspace-tab]').forEach(tab => {\n" +
+    "  tab.addEventListener('click', () => {\n" +
+    "    if (tab.getAttribute('aria-disabled') === 'true') return;\n" +
+    '    setWorkspaceView(tab.dataset.workspaceTab);\n' +
+    '  });\n' +
+    "  tab.addEventListener('keydown', event => {\n" +
+    "    if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;\n" +
+    "    const available = [...document.querySelectorAll('[data-workspace-tab]')]\n" +
+    "      .filter(item => item.getAttribute('aria-disabled') !== 'true');\n" +
+    '    const currentIndex = Math.max(0, available.indexOf(tab));\n' +
+    "    const nextIndex = event.key === 'Home'\n" +
+    '      ? 0\n' +
+    "      : event.key === 'End'\n" +
+    '        ? available.length - 1\n' +
+    "        : (currentIndex + (event.key === 'ArrowRight' ? 1 : -1) + available.length) % available.length;\n" +
+    '    event.preventDefault();\n' +
+    '    setWorkspaceView(available[nextIndex].dataset.workspaceTab, { focusTab: true });\n' +
+    '  });\n' +
+    '});\n' +
+    '\n' +
+    'document.querySelect'... 100733 more characters
+  
+      at TestContext.<anonymous> (REPO_ROOT\origin-verson\boss-extension\tests\config-sections-ui.test.js:109:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '// ===== Boss海投助手 侧边栏 UI 逻辑 =====\nconst $ = id => document.getElementById(id);\nlet latestDeliveryReceipts = [];\nlet resumeContentSaveTimer = null;\nlet lastSavedResumeText = \'\';\nlet runtimeEligibilityOverride = null;\nconst PANEL_COMPACT_KEY = \'sidePanelCompact\';\nconst WORKSPACE_VIEW_KEY = \'sidePanelWorkspaceView\';\nconst WORKSPACE_PANES = [\'taskPane\', \'reviewPane\', \'runDetailsCard\', \'assistantPane\', \'filtersPane\', \'aiPane\', \'logsPane\'];\nconst IS_OVERLAY_EMBEDDED = document.documentElement?.classList?.contains(\'is-overlay-embedded\') === true;\n\n\nfunction prefersReducedMotion() {\n  return typeof window.matchMedia === \'function\' && window.matchMedia(\'(prefers-reduced-motion: reduce)\').matches;\n}\n\nfunction setPanelCompact(compact, options = {}) {\n  const next = IS_OVERLAY_EMBEDDED ? false : compact === true;\n  document.body.classList.toggle(\'panel-compact\', next);\n  const toggle = $(\'panelCompactToggle\');\n  toggle.setAttribute(\'aria-expanded\', String(!next));\n  toggle.title = next\n    ? \'展开全部设置\'\n    : \'收起次要设置，保留运行和岗位挑选\';\n  $(\'panelCompactLabel\').textContent = next ? \'展开\' : \'收起\';\n  if (!IS_OVERLAY_EMBEDDED && options.persist !== false) chrome.storage.local.set({ [PANEL_COMPACT_KEY]: next });\n  if (next && options.scroll !== false) {\n    window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? \'auto\' : \'smooth\' });\n  }\n}\n\nasync function loadPanelCompactState() {\n  const stored = await chrome.storage.local.get(PANEL_COMPACT_KEY);\n  setPanelCompact(stored[PANEL_COMPACT_KEY] === true, { persist: false, scroll: false });\n}\n\n// workspace-tabs:start\nfunction resolveWorkspaceView(value) {\n  return WORKSPACE_PANES.includes(value) ? value : \'taskPane\';\n}\n\nfunction setWorkspaceView(value, options = {}) {\n  let next = resolveWorkspaceView(value);\n  let nextTab = document.querySelector(`[data-workspace-tab="${next}"]`);\n  if (!nextTab || nextTab.getAttribute(\'aria-disabled\') === \'true\') {\n    next = \'taskPane\';\n    nextTab = document.querySelector(\'[data-workspace-tab="taskPane"]\');\n  }\n\n  document.querySelectorAll(\'[data-workspace-tab]\').forEach(tab => {\n    const active = tab === nextTab;\n    tab.classList.toggle(\'is-active\', active);\n    tab.setAttribute(\'aria-selected\', String(active));\n    tab.tabIndex = active ? 0 : -1;\n  });\n  WORKSPACE_PANES.forEach(id => {\n    const pane = $(id);\n    if (!pane) return;\n    const active = id === next;\n    pane.hidden = !active;\n    pane.classList.toggle(\'is-active\', active);\n  });\n  document.body.dataset.workspaceView = next;\n  if (options.persist !== false) chrome.storage.local.set({ [WORKSPACE_VIEW_KEY]: next });\n  if (options.focusTab === true) nextTab?.focus();\n  return next;\n}\n\nasync function loadWorkspaceView() {\n  const stored = await chrome.storage.local.get(WORKSPACE_VIEW_KEY);\n  setWorkspaceView(stored[WORKSPACE_VIEW_KEY], { persist: false });\n}\n\nfunction revealWorkspaceForTarget(target) {\n  const pane = target?.closest?.(\'.workspace-pane\');\n  if (pane?.id) setWorkspaceView(pane.id);\n}\n// workspace-tabs:end\n\nfunction focusReviewCard() {\n  const reviewCard = $(\'reviewCard\');\n  if (!reviewCard || reviewCard.hidden) return;\n  setWorkspaceView(\'reviewPane\');\n  requestAnimationFrame(() => reviewCard.scrollIntoView({\n    behavior: prefersReducedMotion() ? \'auto\' : \'smooth\',\n    block: \'start\',\n  }));\n}\n\nasync function renderDesktopPairingState() {\n  const stored = await chrome.storage.local.get(\'desktopExtensionToken\');\n  const paired = Boolean(stored.desktopExtensionToken);\n  $(\'desktopPairingState\').textContent = paired ? \'已配对\' : \'未配对\';\n  $(\'desktopPairingCode\').disabled = paired;\n  $(\'desktopPairingButton\').textContent = paired ? \'重新配对\' : \'配对\';\n  return paired;\n}\n\nasync function pairDesktopExtension() {\n  const paired = await renderDesktopPairingState();\n  if (paired) {\n    await DesktopBridge.clearPairing();\n    $(\'desktopPairingCode\').disabled = false;\n    $(\'desktopPairingCode\').value = \'\';\n    $(\'desktopPairingState\').textContent = \'未配对\';\n    $(\'desktopPairingButton\').textContent = \'配对\';\n    $(\'desktopPairingFeedback\').textContent = \'旧凭证已从扩展移除，请生成新的配对码。\';\n    return;\n  }\n  const code = $(\'desktopPairingCode\').value.replace(/\\D/g, \'\');\n  if (code.length !== 6) {\n    $(\'desktopPairingFeedback\').textContent = \'请输入桌面端生成的 6 位配对码。\';\n    return;\n  }\n  $(\'desktopPairingButton\').disabled = true;\n  try {\n    await DesktopBridge.claimPairing(code);\n    $(\'desktopPairingFeedback\').textContent = \'配对成功，已可同步桌面端发布的简历。\';\n    await renderDesktopPairingState();\n    await refreshFeedbackSyncStatus(true);\n  } catch (error) {\n    $(\'desktopPairingFeedback\').textContent = \'配对失败：\' + error.message;\n  } finally {\n    $(\'desktopPairingButton\').disabled = false;\n  }\n}\n\n// config-ui-helpers:start\nfunction splitConfigValues(value) {\n  return String(value || \'\').split(/[,，、\\s\\n]+/).map(item => item.trim()).filter(Boolean);\n}\n\nfunction resolveConfigReadiness(config) {\n  const result = {\n    search: { level: \'success\', messages: [] },\n    ai: { level: \'success\', messages: [] },\n    delivery: { level: \'success\', messages: [] },\n    resume: { level: \'success\', messages: [] },\n  };\n  if (!String(config.keyword || \'\').trim()) {\n    result.search.level = \'error\';\n    result.search.messages.push(\'请填写岗位关键词\');\n  }\n  if (!String(config.aiApiKey || \'\').trim()) {\n    result.ai.level = \'error\';\n    result.ai.messages.push(\'AI 服务需要 API Key\');\n  }\n  if (!String(config.aiApiUrl || \'\').trim()) {\n    result.ai.level = \'error\';\n    result.ai.messages.push(\'AI 服务需要 API URL\');\n  }\n  if (!String(config.aiModel || \'\').trim()) {\n    result.ai.level = \'error\';\n    result.ai.messages.push(\'AI 服务需要选择模型\');\n  }\n  if (config.smartSchedule && config.windowsInvalid) {\n    result.delivery.level = \'error\';\n    result.delivery.messages.push(\'发送时间窗口格式不正确\');\n  }\n  if (config.browseBeforeGreet && Number(config.browseMin) > Number(config.browseMax)) {\n    result.delivery.level = \'error\';\n    result.delivery.messages.push(\'最短浏览时间不能大于最长浏览时间\');\n  }\n  if (config.autoReply && result.ai.level === \'error\') {\n    result.delivery.level = \'error\';\n    result.delivery.messages.push(\'AI 自动回复需要可用的 AI 服务\');\n  }\n  if (config.useResumeMatch && !String(config.resumeText || \'\').trim()) {\n    result.resume.level = \'warning\';\n    result.resume.messages.push(\'已开启简历匹配，但尚未准备简历\');\n  } else if (config.resumeAnalysisState === \'stale\') {\n    result.resume.level = \'warning\';\n    result.resume.messages.push(\'简历分析对应旧内容，建议重新分析\');\n  } else if (config.useResumeMatch && config.resumeAnalysisState !== \'success\') {\n    result.resume.level = \'warning\';\n    result.resume.messages.push(\'简历尚未完成 AI 分析\');\n  }\n  return result;\n}\n\nfunction resolveRunEligibility(config) {\n  const missing = [];\n  if (!String(config.keyword || \'\').trim()) missing.push({ label: \'岗位关键词\', reasonCode: \'missing_keyword\', actionTarget: \'keyword\', actionLabel: \'填写岗位\' });\n  if (!String(config.aiApiKey || \'\').trim()) missing.push({ label: \'AI API Key\', reasonCode: \'missing_ai_key\', actionTarget: \'aiApiKey\', actionLabel: \'配置 AI\' });\n  if (!String(config.aiApiUrl || \'\').trim() || !String(config.aiModel || \'\').trim()) missing.push({ label: \'AI 接口与模型\', reasonCode: \'missing_ai_profile\', actionTarget: \'aiServiceCard\', actionLabel: \'配置 AI\' });\n  if (!String(config.resumeText || \'\').trim()) missing.push({ label: \'简历文本\', reasonCode: \'missing_resume_text\', actionTarget: \'resumeTextInput\', actionLabel: \'导入简历\' });\n  if (missing.length) return {\n    ...missing[0], state: \'needs_input\', title: `还需填写 ${missing.length} 项配置`,\n    detail: missing.map(item => item.label).join(\'、\'),\n  };\n  return {\n    state: \'ready\', title: \'可以立即投递\',\n    detail: \'岗位、AI 与简历文本已就绪。\', reasonCode: \'ready\', actionTarget: \'\', actionLabel: \'\',\n  };\n}\n// config-ui-helpers:end\n\nlet configHydrating = true;\nlet configSaveTimer = null;\nlet configSaveSequence = 0;\nlet runningUiState = false;\nlet activeRecoveryReceipt = null;\nlet reviewIsDryRun = false;\nlet latestRunOutcomes = [];\nlet lastRunEndReason = \'\';\n\nconst CFG_KEYS = [\n  \'keyword\', \'city\', \'count\', \'welfare\', \'salaryRange\',\n  \'aiApiKey\', \'aiApiUrl\', \'aiModel\',\n  \'useAutoSendResume\', \'excludeHeadhunters\', \'recruiterActivityStatus\',\n  \'useResumeMatch\', \'enableCompanyCheck\',\n  \'autoReplyMode\', \'autoReply\', \'highIntentHandoff\', \'aiRole\', \'conversationStrategy\',\n  \'hrInactiveDays\', \'blacklist\',\n  \'smartGreetingPrompt\', \'dealBreakers\', \'jdDealBreakers\',\n  \'dedupeJobDays\', \'dedupeCompanyDays\',\n  \'resumeText\', \'resumeAnalysis\', \'publishedResumeText\'\n];\n\n// 折叠面板\n$(\'panelCompactToggle\').addEventListener(\'click\', () => {\n  setPanelCompact(!document.body.classList.contains(\'panel-compact\'));\n});\n\ndocument.querySelectorAll(\'.card-h[data-toggle]\').forEach(h => {\n  h.addEventListener(\'click\', () => {\n    const body = $(h.dataset.toggle);\n    body.classList.toggle(\'collapsed\');\n    h.classList.toggle(\'open\');\n    h.setAttribute(\'aria-expanded\', String(!body.classList.contains(\'collapsed\')));\n  });\n});\n\n$(\'openDeliveryInfo\').addEventListener(\'click\', event => {\n  event.preventDefault();\n  setWorkspaceView(\'runDetailsCard\', { focusTab: true });\n  $(\'runDetailsCard\').scrollIntoView({ block: \'start\', behavior: \'auto\' });\n});\n\ndocument.querySelectorAll(\'[data-workspace-tab]\').forEach(tab => {\n  tab.addEventListener(\'click\', () => {\n    if (tab.getAttribute(\'aria-disabled\') === \'true\') return;\n    setWorkspaceView(tab.dataset.workspaceTab);\n  });\n  tab.addEventListener(\'keydown\', event => {\n    if (![\'ArrowLeft\', \'ArrowRight\', \'Home\', \'End\'].includes(event.key)) return;\n    const available = [...document.querySelectorAll(\'[data-workspace-tab]\')]\n      .filter(item => item.getAttribute(\'aria-disabled\') !== \'true\');\n    const currentIndex = Math.max(0, available.indexOf(tab));\n    const nextIndex = event.key === \'Home\'\n      ? 0\n      : event.key === \'End\'\n        ? available.length - 1\n        : (currentIndex + (event.key === \'ArrowRight\' ? 1 : -1) + available.length) % available.length;\n    event.preventDefault();\n    setWorkspaceView(available[nextIndex].dataset.workspaceTab, { focusTab: true });\n  });\n});\n\ndocument.querySelect'... 100733 more characters,
+    expected: /本轮任务正在执行/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests\config-sections-ui.test.js:183:1
+✖ 配置区通过横向标签渐进展示且活动模块默认展开 (1.4728ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /scheduleConfigSave\(eventName === 'change' \? 0 : 500, saveGroupForControl\(control\)\)/. Input:
+  
+  '// ===== Boss海投助手 侧边栏 UI 逻辑 =====\n' +
+    'const $ = id => document.getElementById(id);\n' +
+    'let latestDeliveryReceipts = [];\n' +
+    'let resumeContentSaveTimer = null;\n' +
+    "let lastSavedResumeText = '';\n" +
+    'let runtimeEligibilityOverride = null;\n' +
+    "const PANEL_COMPACT_KEY = 'sidePanelCompact';\n" +
+    "const WORKSPACE_VIEW_KEY = 'sidePanelWorkspaceView';\n" +
+    "const WORKSPACE_PANES = ['taskPane', 'reviewPane', 'runDetailsCard', 'assistantPane', 'filtersPane', 'aiPane', 'logsPane'];\n" +
+    "const IS_OVERLAY_EMBEDDED = document.documentElement?.classList?.contains('is-overlay-embedded') === true;\n" +
+    '\n' +
+    '\n' +
+    'function prefersReducedMotion() {\n' +
+    "  return typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;\n" +
+    '}\n' +
+    '\n' +
+    'function setPanelCompact(compact, options = {}) {\n' +
+    '  const next = IS_OVERLAY_EMBEDDED ? false : compact === true;\n' +
+    "  document.body.classList.toggle('panel-compact', next);\n" +
+    "  const toggle = $('panelCompactToggle');\n" +
+    "  toggle.setAttribute('aria-expanded', String(!next));\n" +
+    '  toggle.title = next\n' +
+    "    ? '展开全部设置'\n" +
+    "    : '收起次要设置，保留运行和岗位挑选';\n" +
+    "  $('panelCompactLabel').textContent = next ? '展开' : '收起';\n" +
+    '  if (!IS_OVERLAY_EMBEDDED && options.persist !== false) chrome.storage.local.set({ [PANEL_COMPACT_KEY]: next });\n' +
+    '  if (next && options.scroll !== false) {\n' +
+    "    window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });\n" +
+    '  }\n' +
+    '}\n' +
+    '\n' +
+    'async function loadPanelCompactState() {\n' +
+    '  const stored = await chrome.storage.local.get(PANEL_COMPACT_KEY);\n' +
+    '  setPanelCompact(stored[PANEL_COMPACT_KEY] === true, { persist: false, scroll: false });\n' +
+    '}\n' +
+    '\n' +
+    '// workspace-tabs:start\n' +
+    'function resolveWorkspaceView(value) {\n' +
+    "  return WORKSPACE_PANES.includes(value) ? value : 'taskPane';\n" +
+    '}\n' +
+    '\n' +
+    'function setWorkspaceView(value, options = {}) {\n' +
+    '  let next = resolveWorkspaceView(value);\n' +
+    '  let nextTab = document.querySelector(`[data-workspace-tab="${next}"]`);\n' +
+    "  if (!nextTab || nextTab.getAttribute('aria-disabled') === 'true') {\n" +
+    "    next = 'taskPane';\n" +
+    `    nextTab = document.querySelector('[data-workspace-tab="taskPane"]');\n` +
+    '  }\n' +
+    '\n' +
+    "  document.querySelectorAll('[data-workspace-tab]').forEach(tab => {\n" +
+    '    const active = tab === nextTab;\n' +
+    "    tab.classList.toggle('is-active', active);\n" +
+    "    tab.setAttribute('aria-selected', String(active));\n" +
+    '    tab.tabIndex = active ? 0 : -1;\n' +
+    '  });\n' +
+    '  WORKSPACE_PANES.forEach(id => {\n' +
+    '    const pane = $(id);\n' +
+    '    if (!pane) return;\n' +
+    '    const active = id === next;\n' +
+    '    pane.hidden = !active;\n' +
+    "    pane.classList.toggle('is-active', active);\n" +
+    '  });\n' +
+    '  document.body.dataset.workspaceView = next;\n' +
+    '  if (options.persist !== false) chrome.storage.local.set({ [WORKSPACE_VIEW_KEY]: next });\n' +
+    '  if (options.focusTab === true) nextTab?.focus();\n' +
+    '  return next;\n' +
+    '}\n' +
+    '\n' +
+    'async function loadWorkspaceView() {\n' +
+    '  const stored = await chrome.storage.local.get(WORKSPACE_VIEW_KEY);\n' +
+    '  setWorkspaceView(stored[WORKSPACE_VIEW_KEY], { persist: false });\n' +
+    '}\n' +
+    '\n' +
+    'function revealWorkspaceForTarget(target) {\n' +
+    "  const pane = target?.closest?.('.workspace-pane');\n" +
+    '  if (pane?.id) setWorkspaceView(pane.id);\n' +
+    '}\n' +
+    '// workspace-tabs:end\n' +
+    '\n' +
+    'function focusReviewCard() {\n' +
+    "  const reviewCard = $('reviewCard');\n" +
+    '  if (!reviewCard || reviewCard.hidden) return;\n' +
+    "  setWorkspaceView('reviewPane');\n" +
+    '  requestAnimationFrame(() => reviewCard.scrollIntoView({\n' +
+    "    behavior: prefersReducedMotion() ? 'auto' : 'smooth',\n" +
+    "    block: 'start',\n" +
+    '  }));\n' +
+    '}\n' +
+    '\n' +
+    'async function renderDesktopPairingState() {\n' +
+    "  const stored = await chrome.storage.local.get('desktopExtensionToken');\n" +
+    '  const paired = Boolean(stored.desktopExtensionToken);\n' +
+    "  $('desktopPairingState').textContent = paired ? '已配对' : '未配对';\n" +
+    "  $('desktopPairingCode').disabled = paired;\n" +
+    "  $('desktopPairingButton').textContent = paired ? '重新配对' : '配对';\n" +
+    '  return paired;\n' +
+    '}\n' +
+    '\n' +
+    'async function pairDesktopExtension() {\n' +
+    '  const paired = await renderDesktopPairingState();\n' +
+    '  if (paired) {\n' +
+    '    await DesktopBridge.clearPairing();\n' +
+    "    $('desktopPairingCode').disabled = false;\n" +
+    "    $('desktopPairingCode').value = '';\n" +
+    "    $('desktopPairingState').textContent = '未配对';\n" +
+    "    $('desktopPairingButton').textContent = '配对';\n" +
+    "    $('desktopPairingFeedback').textContent = '旧凭证已从扩展移除，请生成新的配对码。';\n" +
+    '    return;\n' +
+    '  }\n' +
+    "  const code = $('desktopPairingCode').value.replace(/\\D/g, '');\n" +
+    '  if (code.length !== 6) {\n' +
+    "    $('desktopPairingFeedback').textContent = '请输入桌面端生成的 6 位配对码。';\n" +
+    '    return;\n' +
+    '  }\n' +
+    "  $('desktopPairingButton').disabled = true;\n" +
+    '  try {\n' +
+    '    await DesktopBridge.claimPairing(code);\n' +
+    "    $('desktopPairingFeedback').textContent = '配对成功，已可同步桌面端发布的简历。';\n" +
+    '    await renderDesktopPairingState();\n' +
+    '    await refreshFeedbackSyncStatus(true);\n' +
+    '  } catch (error) {\n' +
+    "    $('desktopPairingFeedback').textContent = '配对失败：' + error.message;\n" +
+    '  } finally {\n' +
+    "    $('desktopPairingButton').disabled = false;\n" +
+    '  }\n' +
+    '}\n' +
+    '\n' +
+    '// config-ui-helpers:start\n' +
+    'function splitConfigValues(value) {\n' +
+    "  return String(value || '').split(/[,，、\\s\\n]+/).map(item => item.trim()).filter(Boolean);\n" +
+    '}\n' +
+    '\n' +
+    'function resolveConfigReadiness(config) {\n' +
+    '  const result = {\n' +
+    "    search: { level: 'success', messages: [] },\n" +
+    "    ai: { level: 'success', messages: [] },\n" +
+    "    delivery: { level: 'success', messages: [] },\n" +
+    "    resume: { level: 'success', messages: [] },\n" +
+    '  };\n' +
+    "  if (!String(config.keyword || '').trim()) {\n" +
+    "    result.search.level = 'error';\n" +
+    "    result.search.messages.push('请填写岗位关键词');\n" +
+    '  }\n' +
+    "  if (!String(config.aiApiKey || '').trim()) {\n" +
+    "    result.ai.level = 'error';\n" +
+    "    result.ai.messages.push('AI 服务需要 API Key');\n" +
+    '  }\n' +
+    "  if (!String(config.aiApiUrl || '').trim()) {\n" +
+    "    result.ai.level = 'error';\n" +
+    "    result.ai.messages.push('AI 服务需要 API URL');\n" +
+    '  }\n' +
+    "  if (!String(config.aiModel || '').trim()) {\n" +
+    "    result.ai.level = 'error';\n" +
+    "    result.ai.messages.push('AI 服务需要选择模型');\n" +
+    '  }\n' +
+    '  if (config.smartSchedule && config.windowsInvalid) {\n' +
+    "    result.delivery.level = 'error';\n" +
+    "    result.delivery.messages.push('发送时间窗口格式不正确');\n" +
+    '  }\n' +
+    '  if (config.browseBeforeGreet && Number(config.browseMin) > Number(config.browseMax)) {\n' +
+    "    result.delivery.level = 'error';\n" +
+    "    result.delivery.messages.push('最短浏览时间不能大于最长浏览时间');\n" +
+    '  }\n' +
+    "  if (config.autoReply && result.ai.level === 'error') {\n" +
+    "    result.delivery.level = 'error';\n" +
+    "    result.delivery.messages.push('AI 自动回复需要可用的 AI 服务');\n" +
+    '  }\n' +
+    "  if (config.useResumeMatch && !String(config.resumeText || '').trim()) {\n" +
+    "    result.resume.level = 'warning';\n" +
+    "    result.resume.messages.push('已开启简历匹配，但尚未准备简历');\n" +
+    "  } else if (config.resumeAnalysisState === 'stale') {\n" +
+    "    result.resume.level = 'warning';\n" +
+    "    result.resume.messages.push('简历分析对应旧内容，建议重新分析');\n" +
+    "  } else if (config.useResumeMatch && config.resumeAnalysisState !== 'success') {\n" +
+    "    result.resume.level = 'warning';\n" +
+    "    result.resume.messages.push('简历尚未完成 AI 分析');\n" +
+    '  }\n' +
+    '  return result;\n' +
+    '}\n' +
+    '\n' +
+    'function resolveRunEligibility(config) {\n' +
+    '  const missing = [];\n' +
+    "  if (!String(config.keyword || '').trim()) missing.push({ label: '岗位关键词', reasonCode: 'missing_keyword', actionTarget: 'keyword', actionLabel: '填写岗位' });\n" +
+    "  if (!String(config.aiApiKey || '').trim()) missing.push({ label: 'AI API Key', reasonCode: 'missing_ai_key', actionTarget: 'aiApiKey', actionLabel: '配置 AI' });\n" +
+    "  if (!String(config.aiApiUrl || '').trim() || !String(config.aiModel || '').trim()) missing.push({ label: 'AI 接口与模型', reasonCode: 'missing_ai_profile', actionTarget: 'aiServiceCard', actionLabel: '配置 AI' });\n" +
+    "  if (!String(config.resumeText || '').trim()) missing.push({ label: '简历文本', reasonCode: 'missing_resume_text', actionTarget: 'resumeTextInput', actionLabel: '导入简历' });\n" +
+    '  if (missing.length) return {\n' +
+    "    ...missing[0], state: 'needs_input', title: `还需填写 ${missing.length} 项配置`,\n" +
+    "    detail: missing.map(item => item.label).join('、'),\n" +
+    '  };\n' +
+    '  return {\n' +
+    "    state: 'ready', title: '可以立即投递',\n" +
+    "    detail: '岗位、AI 与简历文本已就绪。', reasonCode: 'ready', actionTarget: '', actionLabel: '',\n" +
+    '  };\n' +
+    '}\n' +
+    '// config-ui-helpers:end\n' +
+    '\n' +
+    'let configHydrating = true;\n' +
+    'let configSaveTimer = null;\n' +
+    'let configSaveSequence = 0;\n' +
+    'let runningUiState = false;\n' +
+    'let activeRecoveryReceipt = null;\n' +
+    'let reviewIsDryRun = false;\n' +
+    'let latestRunOutcomes = [];\n' +
+    "let lastRunEndReason = '';\n" +
+    '\n' +
+    'const CFG_KEYS = [\n' +
+    "  'keyword', 'city', 'count', 'welfare', 'salaryRange',\n" +
+    "  'aiApiKey', 'aiApiUrl', 'aiModel',\n" +
+    "  'useAutoSendResume', 'excludeHeadhunters', 'recruiterActivityStatus',\n" +
+    "  'useResumeMatch', 'enableCompanyCheck',\n" +
+    "  'autoReplyMode', 'autoReply', 'highIntentHandoff', 'aiRole', 'conversationStrategy',\n" +
+    "  'hrInactiveDays', 'blacklist',\n" +
+    "  'smartGreetingPrompt', 'dealBreakers', 'jdDealBreakers',\n" +
+    "  'dedupeJobDays', 'dedupeCompanyDays',\n" +
+    "  'resumeText', 'resumeAnalysis', 'publishedResumeText'\n" +
+    '];\n' +
+    '\n' +
+    '// 折叠面板\n' +
+    "$('panelCompactToggle').addEventListener('click', () => {\n" +
+    "  setPanelCompact(!document.body.classList.contains('panel-compact'));\n" +
+    '});\n' +
+    '\n' +
+    "document.querySelectorAll('.card-h[data-toggle]').forEach(h => {\n" +
+    "  h.addEventListener('click', () => {\n" +
+    '    const body = $(h.dataset.toggle);\n' +
+    "    body.classList.toggle('collapsed');\n" +
+    "    h.classList.toggle('open');\n" +
+    "    h.setAttribute('aria-expanded', String(!body.classList.contains('collapsed')));\n" +
+    '  });\n' +
+    '});\n' +
+    '\n' +
+    "$('openDeliveryInfo').addEventListener('click', event => {\n" +
+    '  event.preventDefault();\n' +
+    "  setWorkspaceView('runDetailsCard', { focusTab: true });\n" +
+    "  $('runDetailsCard').scrollIntoView({ block: 'start', behavior: 'auto' });\n" +
+    '});\n' +
+    '\n' +
+    "document.querySelectorAll('[data-workspace-tab]').forEach(tab => {\n" +
+    "  tab.addEventListener('click', () => {\n" +
+    "    if (tab.getAttribute('aria-disabled') === 'true') return;\n" +
+    '    setWorkspaceView(tab.dataset.workspaceTab);\n' +
+    '  });\n' +
+    "  tab.addEventListener('keydown', event => {\n" +
+    "    if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;\n" +
+    "    const available = [...document.querySelectorAll('[data-workspace-tab]')]\n" +
+    "      .filter(item => item.getAttribute('aria-disabled') !== 'true');\n" +
+    '    const currentIndex = Math.max(0, available.indexOf(tab));\n' +
+    "    const nextIndex = event.key === 'Home'\n" +
+    '      ? 0\n' +
+    "      : event.key === 'End'\n" +
+    '        ? available.length - 1\n' +
+    "        : (currentIndex + (event.key === 'ArrowRight' ? 1 : -1) + available.length) % available.length;\n" +
+    '    event.preventDefault();\n' +
+    '    setWorkspaceView(available[nextIndex].dataset.workspaceTab, { focusTab: true });\n' +
+    '  });\n' +
+    '});\n' +
+    '\n' +
+    'document.querySelect'... 100733 more characters
+  
+      at TestContext.<anonymous> (REPO_ROOT\origin-verson\boss-extension\tests\config-sections-ui.test.js:191:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '// ===== Boss海投助手 侧边栏 UI 逻辑 =====\nconst $ = id => document.getElementById(id);\nlet latestDeliveryReceipts = [];\nlet resumeContentSaveTimer = null;\nlet lastSavedResumeText = \'\';\nlet runtimeEligibilityOverride = null;\nconst PANEL_COMPACT_KEY = \'sidePanelCompact\';\nconst WORKSPACE_VIEW_KEY = \'sidePanelWorkspaceView\';\nconst WORKSPACE_PANES = [\'taskPane\', \'reviewPane\', \'runDetailsCard\', \'assistantPane\', \'filtersPane\', \'aiPane\', \'logsPane\'];\nconst IS_OVERLAY_EMBEDDED = document.documentElement?.classList?.contains(\'is-overlay-embedded\') === true;\n\n\nfunction prefersReducedMotion() {\n  return typeof window.matchMedia === \'function\' && window.matchMedia(\'(prefers-reduced-motion: reduce)\').matches;\n}\n\nfunction setPanelCompact(compact, options = {}) {\n  const next = IS_OVERLAY_EMBEDDED ? false : compact === true;\n  document.body.classList.toggle(\'panel-compact\', next);\n  const toggle = $(\'panelCompactToggle\');\n  toggle.setAttribute(\'aria-expanded\', String(!next));\n  toggle.title = next\n    ? \'展开全部设置\'\n    : \'收起次要设置，保留运行和岗位挑选\';\n  $(\'panelCompactLabel\').textContent = next ? \'展开\' : \'收起\';\n  if (!IS_OVERLAY_EMBEDDED && options.persist !== false) chrome.storage.local.set({ [PANEL_COMPACT_KEY]: next });\n  if (next && options.scroll !== false) {\n    window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? \'auto\' : \'smooth\' });\n  }\n}\n\nasync function loadPanelCompactState() {\n  const stored = await chrome.storage.local.get(PANEL_COMPACT_KEY);\n  setPanelCompact(stored[PANEL_COMPACT_KEY] === true, { persist: false, scroll: false });\n}\n\n// workspace-tabs:start\nfunction resolveWorkspaceView(value) {\n  return WORKSPACE_PANES.includes(value) ? value : \'taskPane\';\n}\n\nfunction setWorkspaceView(value, options = {}) {\n  let next = resolveWorkspaceView(value);\n  let nextTab = document.querySelector(`[data-workspace-tab="${next}"]`);\n  if (!nextTab || nextTab.getAttribute(\'aria-disabled\') === \'true\') {\n    next = \'taskPane\';\n    nextTab = document.querySelector(\'[data-workspace-tab="taskPane"]\');\n  }\n\n  document.querySelectorAll(\'[data-workspace-tab]\').forEach(tab => {\n    const active = tab === nextTab;\n    tab.classList.toggle(\'is-active\', active);\n    tab.setAttribute(\'aria-selected\', String(active));\n    tab.tabIndex = active ? 0 : -1;\n  });\n  WORKSPACE_PANES.forEach(id => {\n    const pane = $(id);\n    if (!pane) return;\n    const active = id === next;\n    pane.hidden = !active;\n    pane.classList.toggle(\'is-active\', active);\n  });\n  document.body.dataset.workspaceView = next;\n  if (options.persist !== false) chrome.storage.local.set({ [WORKSPACE_VIEW_KEY]: next });\n  if (options.focusTab === true) nextTab?.focus();\n  return next;\n}\n\nasync function loadWorkspaceView() {\n  const stored = await chrome.storage.local.get(WORKSPACE_VIEW_KEY);\n  setWorkspaceView(stored[WORKSPACE_VIEW_KEY], { persist: false });\n}\n\nfunction revealWorkspaceForTarget(target) {\n  const pane = target?.closest?.(\'.workspace-pane\');\n  if (pane?.id) setWorkspaceView(pane.id);\n}\n// workspace-tabs:end\n\nfunction focusReviewCard() {\n  const reviewCard = $(\'reviewCard\');\n  if (!reviewCard || reviewCard.hidden) return;\n  setWorkspaceView(\'reviewPane\');\n  requestAnimationFrame(() => reviewCard.scrollIntoView({\n    behavior: prefersReducedMotion() ? \'auto\' : \'smooth\',\n    block: \'start\',\n  }));\n}\n\nasync function renderDesktopPairingState() {\n  const stored = await chrome.storage.local.get(\'desktopExtensionToken\');\n  const paired = Boolean(stored.desktopExtensionToken);\n  $(\'desktopPairingState\').textContent = paired ? \'已配对\' : \'未配对\';\n  $(\'desktopPairingCode\').disabled = paired;\n  $(\'desktopPairingButton\').textContent = paired ? \'重新配对\' : \'配对\';\n  return paired;\n}\n\nasync function pairDesktopExtension() {\n  const paired = await renderDesktopPairingState();\n  if (paired) {\n    await DesktopBridge.clearPairing();\n    $(\'desktopPairingCode\').disabled = false;\n    $(\'desktopPairingCode\').value = \'\';\n    $(\'desktopPairingState\').textContent = \'未配对\';\n    $(\'desktopPairingButton\').textContent = \'配对\';\n    $(\'desktopPairingFeedback\').textContent = \'旧凭证已从扩展移除，请生成新的配对码。\';\n    return;\n  }\n  const code = $(\'desktopPairingCode\').value.replace(/\\D/g, \'\');\n  if (code.length !== 6) {\n    $(\'desktopPairingFeedback\').textContent = \'请输入桌面端生成的 6 位配对码。\';\n    return;\n  }\n  $(\'desktopPairingButton\').disabled = true;\n  try {\n    await DesktopBridge.claimPairing(code);\n    $(\'desktopPairingFeedback\').textContent = \'配对成功，已可同步桌面端发布的简历。\';\n    await renderDesktopPairingState();\n    await refreshFeedbackSyncStatus(true);\n  } catch (error) {\n    $(\'desktopPairingFeedback\').textContent = \'配对失败：\' + error.message;\n  } finally {\n    $(\'desktopPairingButton\').disabled = false;\n  }\n}\n\n// config-ui-helpers:start\nfunction splitConfigValues(value) {\n  return String(value || \'\').split(/[,，、\\s\\n]+/).map(item => item.trim()).filter(Boolean);\n}\n\nfunction resolveConfigReadiness(config) {\n  const result = {\n    search: { level: \'success\', messages: [] },\n    ai: { level: \'success\', messages: [] },\n    delivery: { level: \'success\', messages: [] },\n    resume: { level: \'success\', messages: [] },\n  };\n  if (!String(config.keyword || \'\').trim()) {\n    result.search.level = \'error\';\n    result.search.messages.push(\'请填写岗位关键词\');\n  }\n  if (!String(config.aiApiKey || \'\').trim()) {\n    result.ai.level = \'error\';\n    result.ai.messages.push(\'AI 服务需要 API Key\');\n  }\n  if (!String(config.aiApiUrl || \'\').trim()) {\n    result.ai.level = \'error\';\n    result.ai.messages.push(\'AI 服务需要 API URL\');\n  }\n  if (!String(config.aiModel || \'\').trim()) {\n    result.ai.level = \'error\';\n    result.ai.messages.push(\'AI 服务需要选择模型\');\n  }\n  if (config.smartSchedule && config.windowsInvalid) {\n    result.delivery.level = \'error\';\n    result.delivery.messages.push(\'发送时间窗口格式不正确\');\n  }\n  if (config.browseBeforeGreet && Number(config.browseMin) > Number(config.browseMax)) {\n    result.delivery.level = \'error\';\n    result.delivery.messages.push(\'最短浏览时间不能大于最长浏览时间\');\n  }\n  if (config.autoReply && result.ai.level === \'error\') {\n    result.delivery.level = \'error\';\n    result.delivery.messages.push(\'AI 自动回复需要可用的 AI 服务\');\n  }\n  if (config.useResumeMatch && !String(config.resumeText || \'\').trim()) {\n    result.resume.level = \'warning\';\n    result.resume.messages.push(\'已开启简历匹配，但尚未准备简历\');\n  } else if (config.resumeAnalysisState === \'stale\') {\n    result.resume.level = \'warning\';\n    result.resume.messages.push(\'简历分析对应旧内容，建议重新分析\');\n  } else if (config.useResumeMatch && config.resumeAnalysisState !== \'success\') {\n    result.resume.level = \'warning\';\n    result.resume.messages.push(\'简历尚未完成 AI 分析\');\n  }\n  return result;\n}\n\nfunction resolveRunEligibility(config) {\n  const missing = [];\n  if (!String(config.keyword || \'\').trim()) missing.push({ label: \'岗位关键词\', reasonCode: \'missing_keyword\', actionTarget: \'keyword\', actionLabel: \'填写岗位\' });\n  if (!String(config.aiApiKey || \'\').trim()) missing.push({ label: \'AI API Key\', reasonCode: \'missing_ai_key\', actionTarget: \'aiApiKey\', actionLabel: \'配置 AI\' });\n  if (!String(config.aiApiUrl || \'\').trim() || !String(config.aiModel || \'\').trim()) missing.push({ label: \'AI 接口与模型\', reasonCode: \'missing_ai_profile\', actionTarget: \'aiServiceCard\', actionLabel: \'配置 AI\' });\n  if (!String(config.resumeText || \'\').trim()) missing.push({ label: \'简历文本\', reasonCode: \'missing_resume_text\', actionTarget: \'resumeTextInput\', actionLabel: \'导入简历\' });\n  if (missing.length) return {\n    ...missing[0], state: \'needs_input\', title: `还需填写 ${missing.length} 项配置`,\n    detail: missing.map(item => item.label).join(\'、\'),\n  };\n  return {\n    state: \'ready\', title: \'可以立即投递\',\n    detail: \'岗位、AI 与简历文本已就绪。\', reasonCode: \'ready\', actionTarget: \'\', actionLabel: \'\',\n  };\n}\n// config-ui-helpers:end\n\nlet configHydrating = true;\nlet configSaveTimer = null;\nlet configSaveSequence = 0;\nlet runningUiState = false;\nlet activeRecoveryReceipt = null;\nlet reviewIsDryRun = false;\nlet latestRunOutcomes = [];\nlet lastRunEndReason = \'\';\n\nconst CFG_KEYS = [\n  \'keyword\', \'city\', \'count\', \'welfare\', \'salaryRange\',\n  \'aiApiKey\', \'aiApiUrl\', \'aiModel\',\n  \'useAutoSendResume\', \'excludeHeadhunters\', \'recruiterActivityStatus\',\n  \'useResumeMatch\', \'enableCompanyCheck\',\n  \'autoReplyMode\', \'autoReply\', \'highIntentHandoff\', \'aiRole\', \'conversationStrategy\',\n  \'hrInactiveDays\', \'blacklist\',\n  \'smartGreetingPrompt\', \'dealBreakers\', \'jdDealBreakers\',\n  \'dedupeJobDays\', \'dedupeCompanyDays\',\n  \'resumeText\', \'resumeAnalysis\', \'publishedResumeText\'\n];\n\n// 折叠面板\n$(\'panelCompactToggle\').addEventListener(\'click\', () => {\n  setPanelCompact(!document.body.classList.contains(\'panel-compact\'));\n});\n\ndocument.querySelectorAll(\'.card-h[data-toggle]\').forEach(h => {\n  h.addEventListener(\'click\', () => {\n    const body = $(h.dataset.toggle);\n    body.classList.toggle(\'collapsed\');\n    h.classList.toggle(\'open\');\n    h.setAttribute(\'aria-expanded\', String(!body.classList.contains(\'collapsed\')));\n  });\n});\n\n$(\'openDeliveryInfo\').addEventListener(\'click\', event => {\n  event.preventDefault();\n  setWorkspaceView(\'runDetailsCard\', { focusTab: true });\n  $(\'runDetailsCard\').scrollIntoView({ block: \'start\', behavior: \'auto\' });\n});\n\ndocument.querySelectorAll(\'[data-workspace-tab]\').forEach(tab => {\n  tab.addEventListener(\'click\', () => {\n    if (tab.getAttribute(\'aria-disabled\') === \'true\') return;\n    setWorkspaceView(tab.dataset.workspaceTab);\n  });\n  tab.addEventListener(\'keydown\', event => {\n    if (![\'ArrowLeft\', \'ArrowRight\', \'Home\', \'End\'].includes(event.key)) return;\n    const available = [...document.querySelectorAll(\'[data-workspace-tab]\')]\n      .filter(item => item.getAttribute(\'aria-disabled\') !== \'true\');\n    const currentIndex = Math.max(0, available.indexOf(tab));\n    const nextIndex = event.key === \'Home\'\n      ? 0\n      : event.key === \'End\'\n        ? available.length - 1\n        : (currentIndex + (event.key === \'ArrowRight\' ? 1 : -1) + available.length) % available.length;\n    event.preventDefault();\n    setWorkspaceView(available[nextIndex].dataset.workspaceTab, { focusTab: true });\n  });\n});\n\ndocument.querySelect'... 100733 more characters,
+    expected: /scheduleConfigSave\(eventName === 'change' \? 0 : 500, saveGroupForControl\(control\)\)/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests\frontend-audit-fixes.test.js:63:1
+✖ 模拟按钮成功失败后均恢复运行模拟，恢复收集不冒充投递阶段 (2.5498ms)
+  ReferenceError: setRunActionFeedback is not defined
+      at Object.click (evalmachine.<anonymous>:4:3)
+      at TestContext.<anonymous> (REPO_ROOT\origin-verson\boss-extension\tests\frontend-audit-fixes.test.js:73:54)
+      at async Test.run (node:internal/test_runner/test:1332:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7)
+
+test at tests\p1-p2-ux.test.js:51:1
+✖ 定时计划中心展示运行条件、额度、结果与独立保存状态 (1.9762ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /id="basicConfigSaveState"/. Input:
+  
+  '<!DOCTYPE html>\n' +
+    '<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Boss 投递助手</title><script src="embedded-mode.js"></script><link rel="stylesheet" href="sidepanel.css"></head>\n' +
+    '<body>\n' +
+    '<header class="header"><div class="header-brand"><h1>Boss 投递助手</h1><p>设置岗位，开始收集和投递</p></div><div class="header-actions"><button type="button" id="configSaveStatus" class="save-status" aria-live="polite" disabled>配置已载入</button><button type="button" id="panelCompactToggle" class="panel-compact-toggle" aria-expanded="true" aria-controls="panelWorkspace" title="收起次要设置，保留运行和岗位挑选"><span class="panel-compact-chevron" aria-hidden="true">⌃</span><span id="panelCompactLabel">收起</span></button></div></header>\n' +
+    '<main id="panelWorkspace">\n' +
+    '  <section class="card runtime-console" id="runtimeCard">\n' +
+    '    <div class="card-h"><span>本轮运行</span><span class="card-head-actions"><span id="runtimeTargetSummary" class="section-summary">尚未开始</span><a href="#runDetailsCard" id="openDeliveryInfo" class="run-details-link">查看过程与结果</a></span></div>\n' +
+    '    <div class="daily-delivery-summary" aria-live="polite"><span>今日成功 <strong id="todayDeliveryCount">—</strong> 个</span><span id="todayDeliveryLimit">等待读取统计</span><span>仅统计本扩展完成的投递</span></div>\n' +
+    '    <div id="scheduleRuntimeStrip" class="schedule-runtime-strip state-waiting" role="status" aria-live="polite" hidden>\n' +
+    '      <span class="schedule-runtime-indicator" aria-hidden="true"></span>\n' +
+    '      <div class="schedule-runtime-copy"><strong id="scheduleRuntimeTitle">定时计划已启用，尚未开始</strong><span id="scheduleRuntimeDetail">正在计算下一次运行时间</span></div>\n' +
+    '      <button type="button" class="btn-sm schedule-runtime-action" id="scheduleRuntimeAction" data-target="settings">查看定时设置</button>\n' +
+    '    </div>\n' +
+    '    <div class="card-b">\n' +
+    '      <div class="runtime-top">\n' +
+    '      <div id="runReadiness" class="run-readiness state-checking unified-run-status" role="status" aria-live="polite"><div class="unified-run-copy"><strong id="runEligibilityTitle">正在检查配置…</strong><span id="runEligibilityDetail">请稍候</span><span id="executorCurrentJob" class="unified-current-job" hidden></span><span class="unified-run-meta"><span id="phaseText" hidden>就绪</span><span id="progText"></span></span></div><button type="button" class="btn-sm" id="runEligibilityAction" hidden>去处理</button></div>\n' +
+    '      <div class="runtime-actions">\n' +
+    '      <div id="instantRunPanel"><button class="btn-go primary-task-action" id="btnDeliverNow">收集、筛选并自动投递</button></div>\n' +
+    '      <div class="ctrl runtime-controls"><button id="btnPause" disabled>暂停</button><button id="btnStop" disabled>停止本轮</button></div>\n' +
+    '      </div>\n' +
+    '      </div>\n' +
+    '      <p id="runActionFeedback" class="run-action-feedback" role="status" aria-live="polite" hidden></p>\n' +
+    '      <section id="uncertainRecovery" class="uncertain-recovery" aria-labelledby="uncertainRecoveryTitle" hidden><div><strong id="uncertainRecoveryTitle">需要核对上一岗位</strong><p id="uncertainRecoveryDetail">发送结果无法确认，剩余队列已安全暂停。</p><p id="uncertainRecoveryEvidence" class="field-help"></p></div><div class="uncertain-recovery-actions"><button type="button" class="btn-secondary" id="openRecoveryTarget">打开对应会话</button><button type="button" class="btn-sm" id="confirmRecoverySent">我确认已经完成</button><button type="button" class="btn-sm" id="retryRecoveryStep">我确认未完成，重试</button><button type="button" class="mini-btn" id="skipRecoveryJob">跳过当前岗位</button></div></section>\n' +
+    '    </div>\n' +
+    '  </section>\n' +
+    '\n' +
+    '  <nav class="workspace-tabs" id="workspaceTabs" role="tablist" aria-label="Boss 海投助手功能">\n' +
+    '    <button type="button" class="workspace-tab is-active" id="workspaceTabTask" role="tab" aria-selected="true" aria-controls="taskPane" tabindex="0" data-workspace-tab="taskPane"><span>岗位任务</span></button>\n' +
+    '    <button type="button" class="workspace-tab" id="workspaceTabReview" role="tab" aria-selected="false" aria-controls="reviewPane" aria-disabled="false" tabindex="-1" data-workspace-tab="reviewPane"><span>挑选岗位</span><small id="reviewTabBadge">0</small></button>\n' +
+    '    <button type="button" class="workspace-tab" id="workspaceTabDelivery" role="tab" aria-selected="false" aria-controls="runDetailsCard" tabindex="-1" data-workspace-tab="runDetailsCard"><span>投递信息</span></button>\n' +
+    '    <button type="button" class="workspace-tab" id="workspaceTabAssistant" role="tab" aria-selected="false" aria-controls="assistantPane" tabindex="-1" data-workspace-tab="assistantPane"><span>AI 沟通</span></button>\n' +
+    '    <button type="button" class="workspace-tab" id="workspaceTabFilters" role="tab" aria-selected="false" aria-controls="filtersPane" tabindex="-1" data-workspace-tab="filtersPane"><span>高级筛选</span></button>\n' +
+    '    <button type="button" class="workspace-tab" id="workspaceTabAi" role="tab" aria-selected="false" aria-controls="aiPane" tabindex="-1" data-workspace-tab="aiPane"><span>AI 服务</span></button>\n' +
+    '    <button type="button" class="workspace-tab" id="workspaceTabLogs" role="tab" aria-selected="false" aria-controls="logsPane" tabindex="-1" data-workspace-tab="logsPane"><span>日志</span></button>\n' +
+    '  </nav>\n' +
+    '\n' +
+    '  <div class="workspace-stage">\n' +
+    '  <div class="workspace-pane is-active" id="taskPane" role="tabpanel" aria-labelledby="workspaceTabTask">\n' +
+    '  <p class="field-help">筛选设置在下次收集时生效；招呼语、模型及附件设置在开始或恢复投递时读取。</p>\n' +
+    '  <section class="card config-card quick-apply-card" id="quickApplyCard">\n' +
+    '    <div class="task-column personal-details">\n' +
+    '    <div class="task-section resume-task-section" id="publishedResumeCard">\n' +
+    '      <div class="task-section-head"><div><strong>个人资料</strong></div><span id="resumeContentBadge" class="resume-section-status state-empty">未导入</span></div>\n' +
+    '      <label>简历文字</label>\n' +
+    '      <details class="inline-details resume-source-details">\n' +
+    '        <summary><span id="resumeContentStatus" role="status" aria-live="polite">尚未导入简历内容。</span><span class="details-action">粘贴或导入</span></summary>\n' +
+    '        <div class="inline-details-body">\n' +
+    '          <label for="resumeTextInput">简历纯文本</label><textarea id="resumeTextInput" rows="7" placeholder="直接粘贴简历内容，或导入 .md / .txt 文件"></textarea>\n' +
+    '          <div class="resume-source-actions"><button type="button" class="btn-secondary" id="importResumeTextBtn">导入 MD / TXT</button>\n' +
+    '            <details class="desktop-sync-details" id="diagnosticsCard"><summary>从桌面端同步</summary><p class="field-help">可领取桌面端已发布的简历；这不是开始投递的必要条件。</p><div class="pairing-row"><input id="desktopPairingCode" inputmode="numeric" maxlength="6" placeholder="6 位配对码" aria-label="桌面端配对码"><button type="button" class="btn-sm" id="desktopPairingButton">配对</button></div><p class="field-help"><span id="desktopPairingState">未配对</span></p><p class="field-help" id="desktopPairingFeedback" role="status" aria-live="polite"></p></details>\n' +
+    '          </div>\n' +
+    '          <input type="file" id="resumeTextFileInput" accept=".md,.txt,text/markdown,text/plain" hidden><p class="field-help">内容只保存在本机扩展中，用于岗位匹配和个性化招呼语；无需扫描 PDF 或 Word。</p>\n' +
+    '        </div>\n' +
+    '      </details>\n' +
+    '    </div>\n' +
+    '    <div class="task-section">\n' +
+    '      <details class="advanced-settings" id="personalExtraDetails"><summary>补充信息（选填）<span id="personalExtraStatus" class="section-summary">未填写</span></summary><label for="aiRole">补充能力与求职偏好</label><textarea id="aiRole" rows="3" placeholder="如：会使用 Visio；能接受出差；期望薪资 20–25K"></textarea><p class="field-help">用于招呼语和自动回复，可随时修改或清空。</p></details>\n' +
+    '      <details class="advanced-settings" id="greetingOptions"><summary>调整招呼语（可选）<span id="greetingOptionsStatus" class="section-summary">使用默认要求</span></summary><label for="smartGreetingPrompt">自定义要求</label><textarea id="smartGreetingPrompt" rows="2" placeholder="如：强调项目交付经验，语气自然但自信"></textarea><p class="field-help">只调整写作方式，不改变岗位筛选规则。清空后使用默认要求。</p></details>\n' +
+    '      <div class="toggle-row compact"><span>自动发送附件简历</span><label class="switch"><input type="checkbox" id="useAutoSendResume"><span class="slider"></span></label></div>\n' +
+    '    </div>\n' +
+    '    </div>\n' +
+    '    <div class="task-column current-delivery">\n' +
+    '    <div class="task-section">\n' +
+    '      <div class="task-section-head"><div><strong>本轮投递</strong></div></div>\n' +
+    '      <label for="keyword">岗位关键词 <em>必填</em></label><input type="text" id="keyword" placeholder="如：AI 解决方案、售前顾问"><p class="field-help">多个关键词可用逗号、顿号或换行分隔</p>\n' +
+    '      <div class="core-field-grid"><div><label for="city">城市</label><input type="text" id="city" placeholder="如：深圳"><p id="searchScaleHint" class="field-help">未填写时按全国搜索</p></div><div><label for="count">本轮成功投递目标</label><input type="number" id="count" value="100" min="1" max="200" step="10"><p id="collectionEstimate" class="field-help">目标成功投递 100 个岗位；跳过后继续补充，搜索用尽或额度不足时说明原因</p></div></div>\n' +
+    '    </div>\n' +
+    '    <div class="task-section run-choice-section">\n' +
+    '      <div class="task-section-head"><div><strong>执行方式</strong></div></div>\n' +
+    '      <div class="segmented-control task-mode-control" role="radiogroup" aria-label="投递时间"><label><input type="radio" name="taskRunMode" id="runModeNow" value="now" checked><span>现在执行</span></label><label><input type="radio" name="taskRunMode" id="runModeSchedule" value="schedule"><span>定时执行</span></label></div>\n' +
+    '      <p class="field-help">即时与定时分别设置执行方式；切换这里不会停用已保存的定时计划。</p><fieldset class="flow-mode-list" id="instantFlowModeList"><legend>收集后</legend><label><input type="radio" name="instantFlowMode" value="deliver" checked><span><b>自动投递</b><small>筛选、生成招呼语后直接投递</small></span></label><label><input type="radio" name="instantFlowMode" value="review"><span><b>由我挑选</b><small>选好岗位后一次点击投递</small></span></label></fieldset>\n' +
+    '    </div>\n' +
+    '    </div>\n' +
+    '  </section>\n' +
+    '\n' +
+    '  <section class="card delivery-schedule-card" id="deliveryScheduleCard" hidden>\n' +
+    '    <div class="card-h delivery-schedule-heading"><span>定时投递</span><span id="scheduleConfigSaveState" class="section-summary state-saved" role="status">未配置</span><span id="deliveryScheduleBadge" class="resume-section-status state-empty">未配置</span></div>\n' +
+    '    <div class="card-b"><input type="checkbox" id="deliveryScheduleEnabled" hidden>\n' +
+    '      <div id="deliveryScheduleStatus" class="delivery-schedule-status state-empty" role="status" aria-live="polite"><strong>尚未设置定时投递</strong><span>设置时'... 18257 more characters
+  
+      at TestContext.<anonymous> (REPO_ROOT\origin-verson\boss-extension\tests\p1-p2-ux.test.js:56:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '<!DOCTYPE html>\n<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Boss 投递助手</title><script src="embedded-mode.js"></script><link rel="stylesheet" href="sidepanel.css"></head>\n<body>\n<header class="header"><div class="header-brand"><h1>Boss 投递助手</h1><p>设置岗位，开始收集和投递</p></div><div class="header-actions"><button type="button" id="configSaveStatus" class="save-status" aria-live="polite" disabled>配置已载入</button><button type="button" id="panelCompactToggle" class="panel-compact-toggle" aria-expanded="true" aria-controls="panelWorkspace" title="收起次要设置，保留运行和岗位挑选"><span class="panel-compact-chevron" aria-hidden="true">⌃</span><span id="panelCompactLabel">收起</span></button></div></header>\n<main id="panelWorkspace">\n  <section class="card runtime-console" id="runtimeCard">\n    <div class="card-h"><span>本轮运行</span><span class="card-head-actions"><span id="runtimeTargetSummary" class="section-summary">尚未开始</span><a href="#runDetailsCard" id="openDeliveryInfo" class="run-details-link">查看过程与结果</a></span></div>\n    <div class="daily-delivery-summary" aria-live="polite"><span>今日成功 <strong id="todayDeliveryCount">—</strong> 个</span><span id="todayDeliveryLimit">等待读取统计</span><span>仅统计本扩展完成的投递</span></div>\n    <div id="scheduleRuntimeStrip" class="schedule-runtime-strip state-waiting" role="status" aria-live="polite" hidden>\n      <span class="schedule-runtime-indicator" aria-hidden="true"></span>\n      <div class="schedule-runtime-copy"><strong id="scheduleRuntimeTitle">定时计划已启用，尚未开始</strong><span id="scheduleRuntimeDetail">正在计算下一次运行时间</span></div>\n      <button type="button" class="btn-sm schedule-runtime-action" id="scheduleRuntimeAction" data-target="settings">查看定时设置</button>\n    </div>\n    <div class="card-b">\n      <div class="runtime-top">\n      <div id="runReadiness" class="run-readiness state-checking unified-run-status" role="status" aria-live="polite"><div class="unified-run-copy"><strong id="runEligibilityTitle">正在检查配置…</strong><span id="runEligibilityDetail">请稍候</span><span id="executorCurrentJob" class="unified-current-job" hidden></span><span class="unified-run-meta"><span id="phaseText" hidden>就绪</span><span id="progText"></span></span></div><button type="button" class="btn-sm" id="runEligibilityAction" hidden>去处理</button></div>\n      <div class="runtime-actions">\n      <div id="instantRunPanel"><button class="btn-go primary-task-action" id="btnDeliverNow">收集、筛选并自动投递</button></div>\n      <div class="ctrl runtime-controls"><button id="btnPause" disabled>暂停</button><button id="btnStop" disabled>停止本轮</button></div>\n      </div>\n      </div>\n      <p id="runActionFeedback" class="run-action-feedback" role="status" aria-live="polite" hidden></p>\n      <section id="uncertainRecovery" class="uncertain-recovery" aria-labelledby="uncertainRecoveryTitle" hidden><div><strong id="uncertainRecoveryTitle">需要核对上一岗位</strong><p id="uncertainRecoveryDetail">发送结果无法确认，剩余队列已安全暂停。</p><p id="uncertainRecoveryEvidence" class="field-help"></p></div><div class="uncertain-recovery-actions"><button type="button" class="btn-secondary" id="openRecoveryTarget">打开对应会话</button><button type="button" class="btn-sm" id="confirmRecoverySent">我确认已经完成</button><button type="button" class="btn-sm" id="retryRecoveryStep">我确认未完成，重试</button><button type="button" class="mini-btn" id="skipRecoveryJob">跳过当前岗位</button></div></section>\n    </div>\n  </section>\n\n  <nav class="workspace-tabs" id="workspaceTabs" role="tablist" aria-label="Boss 海投助手功能">\n    <button type="button" class="workspace-tab is-active" id="workspaceTabTask" role="tab" aria-selected="true" aria-controls="taskPane" tabindex="0" data-workspace-tab="taskPane"><span>岗位任务</span></button>\n    <button type="button" class="workspace-tab" id="workspaceTabReview" role="tab" aria-selected="false" aria-controls="reviewPane" aria-disabled="false" tabindex="-1" data-workspace-tab="reviewPane"><span>挑选岗位</span><small id="reviewTabBadge">0</small></button>\n    <button type="button" class="workspace-tab" id="workspaceTabDelivery" role="tab" aria-selected="false" aria-controls="runDetailsCard" tabindex="-1" data-workspace-tab="runDetailsCard"><span>投递信息</span></button>\n    <button type="button" class="workspace-tab" id="workspaceTabAssistant" role="tab" aria-selected="false" aria-controls="assistantPane" tabindex="-1" data-workspace-tab="assistantPane"><span>AI 沟通</span></button>\n    <button type="button" class="workspace-tab" id="workspaceTabFilters" role="tab" aria-selected="false" aria-controls="filtersPane" tabindex="-1" data-workspace-tab="filtersPane"><span>高级筛选</span></button>\n    <button type="button" class="workspace-tab" id="workspaceTabAi" role="tab" aria-selected="false" aria-controls="aiPane" tabindex="-1" data-workspace-tab="aiPane"><span>AI 服务</span></button>\n    <button type="button" class="workspace-tab" id="workspaceTabLogs" role="tab" aria-selected="false" aria-controls="logsPane" tabindex="-1" data-workspace-tab="logsPane"><span>日志</span></button>\n  </nav>\n\n  <div class="workspace-stage">\n  <div class="workspace-pane is-active" id="taskPane" role="tabpanel" aria-labelledby="workspaceTabTask">\n  <p class="field-help">筛选设置在下次收集时生效；招呼语、模型及附件设置在开始或恢复投递时读取。</p>\n  <section class="card config-card quick-apply-card" id="quickApplyCard">\n    <div class="task-column personal-details">\n    <div class="task-section resume-task-section" id="publishedResumeCard">\n      <div class="task-section-head"><div><strong>个人资料</strong></div><span id="resumeContentBadge" class="resume-section-status state-empty">未导入</span></div>\n      <label>简历文字</label>\n      <details class="inline-details resume-source-details">\n        <summary><span id="resumeContentStatus" role="status" aria-live="polite">尚未导入简历内容。</span><span class="details-action">粘贴或导入</span></summary>\n        <div class="inline-details-body">\n          <label for="resumeTextInput">简历纯文本</label><textarea id="resumeTextInput" rows="7" placeholder="直接粘贴简历内容，或导入 .md / .txt 文件"></textarea>\n          <div class="resume-source-actions"><button type="button" class="btn-secondary" id="importResumeTextBtn">导入 MD / TXT</button>\n            <details class="desktop-sync-details" id="diagnosticsCard"><summary>从桌面端同步</summary><p class="field-help">可领取桌面端已发布的简历；这不是开始投递的必要条件。</p><div class="pairing-row"><input id="desktopPairingCode" inputmode="numeric" maxlength="6" placeholder="6 位配对码" aria-label="桌面端配对码"><button type="button" class="btn-sm" id="desktopPairingButton">配对</button></div><p class="field-help"><span id="desktopPairingState">未配对</span></p><p class="field-help" id="desktopPairingFeedback" role="status" aria-live="polite"></p></details>\n          </div>\n          <input type="file" id="resumeTextFileInput" accept=".md,.txt,text/markdown,text/plain" hidden><p class="field-help">内容只保存在本机扩展中，用于岗位匹配和个性化招呼语；无需扫描 PDF 或 Word。</p>\n        </div>\n      </details>\n    </div>\n    <div class="task-section">\n      <details class="advanced-settings" id="personalExtraDetails"><summary>补充信息（选填）<span id="personalExtraStatus" class="section-summary">未填写</span></summary><label for="aiRole">补充能力与求职偏好</label><textarea id="aiRole" rows="3" placeholder="如：会使用 Visio；能接受出差；期望薪资 20–25K"></textarea><p class="field-help">用于招呼语和自动回复，可随时修改或清空。</p></details>\n      <details class="advanced-settings" id="greetingOptions"><summary>调整招呼语（可选）<span id="greetingOptionsStatus" class="section-summary">使用默认要求</span></summary><label for="smartGreetingPrompt">自定义要求</label><textarea id="smartGreetingPrompt" rows="2" placeholder="如：强调项目交付经验，语气自然但自信"></textarea><p class="field-help">只调整写作方式，不改变岗位筛选规则。清空后使用默认要求。</p></details>\n      <div class="toggle-row compact"><span>自动发送附件简历</span><label class="switch"><input type="checkbox" id="useAutoSendResume"><span class="slider"></span></label></div>\n    </div>\n    </div>\n    <div class="task-column current-delivery">\n    <div class="task-section">\n      <div class="task-section-head"><div><strong>本轮投递</strong></div></div>\n      <label for="keyword">岗位关键词 <em>必填</em></label><input type="text" id="keyword" placeholder="如：AI 解决方案、售前顾问"><p class="field-help">多个关键词可用逗号、顿号或换行分隔</p>\n      <div class="core-field-grid"><div><label for="city">城市</label><input type="text" id="city" placeholder="如：深圳"><p id="searchScaleHint" class="field-help">未填写时按全国搜索</p></div><div><label for="count">本轮成功投递目标</label><input type="number" id="count" value="100" min="1" max="200" step="10"><p id="collectionEstimate" class="field-help">目标成功投递 100 个岗位；跳过后继续补充，搜索用尽或额度不足时说明原因</p></div></div>\n    </div>\n    <div class="task-section run-choice-section">\n      <div class="task-section-head"><div><strong>执行方式</strong></div></div>\n      <div class="segmented-control task-mode-control" role="radiogroup" aria-label="投递时间"><label><input type="radio" name="taskRunMode" id="runModeNow" value="now" checked><span>现在执行</span></label><label><input type="radio" name="taskRunMode" id="runModeSchedule" value="schedule"><span>定时执行</span></label></div>\n      <p class="field-help">即时与定时分别设置执行方式；切换这里不会停用已保存的定时计划。</p><fieldset class="flow-mode-list" id="instantFlowModeList"><legend>收集后</legend><label><input type="radio" name="instantFlowMode" value="deliver" checked><span><b>自动投递</b><small>筛选、生成招呼语后直接投递</small></span></label><label><input type="radio" name="instantFlowMode" value="review"><span><b>由我挑选</b><small>选好岗位后一次点击投递</small></span></label></fieldset>\n    </div>\n    </div>\n  </section>\n\n  <section class="card delivery-schedule-card" id="deliveryScheduleCard" hidden>\n    <div class="card-h delivery-schedule-heading"><span>定时投递</span><span id="scheduleConfigSaveState" class="section-summary state-saved" role="status">未配置</span><span id="deliveryScheduleBadge" class="resume-section-status state-empty">未配置</span></div>\n    <div class="card-b"><input type="checkbox" id="deliveryScheduleEnabled" hidden>\n      <div id="deliveryScheduleStatus" class="delivery-schedule-status state-empty" role="status" aria-live="polite"><strong>尚未设置定时投递</strong><span>设置时'... 18257 more characters,
+    expected: /id="basicConfigSaveState"/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests\p1-runtime-diagnostics.test.js:28:1
+✖ 日志界面按摘要、警告与阻塞、技术诊断分栏并支持持久恢复 (2.668ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /data-log-tab="summary"/. Input:
+  
+  '<!DOCTYPE html>\n' +
+    '<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Boss 投递助手</title><script src="embedded-mode.js"></script><link rel="stylesheet" href="sidepanel.css"></head>\n' +
+    '<body>\n' +
+    '<header class="header"><div class="header-brand"><h1>Boss 投递助手</h1><p>设置岗位，开始收集和投递</p></div><div class="header-actions"><button type="button" id="configSaveStatus" class="save-status" aria-live="polite" disabled>配置已载入</button><button type="button" id="panelCompactToggle" class="panel-compact-toggle" aria-expanded="true" aria-controls="panelWorkspace" title="收起次要设置，保留运行和岗位挑选"><span class="panel-compact-chevron" aria-hidden="true">⌃</span><span id="panelCompactLabel">收起</span></button></div></header>\n' +
+    '<main id="panelWorkspace">\n' +
+    '  <section class="card runtime-console" id="runtimeCard">\n' +
+    '    <div class="card-h"><span>本轮运行</span><span class="card-head-actions"><span id="runtimeTargetSummary" class="section-summary">尚未开始</span><a href="#runDetailsCard" id="openDeliveryInfo" class="run-details-link">查看过程与结果</a></span></div>\n' +
+    '    <div class="daily-delivery-summary" aria-live="polite"><span>今日成功 <strong id="todayDeliveryCount">—</strong> 个</span><span id="todayDeliveryLimit">等待读取统计</span><span>仅统计本扩展完成的投递</span></div>\n' +
+    '    <div id="scheduleRuntimeStrip" class="schedule-runtime-strip state-waiting" role="status" aria-live="polite" hidden>\n' +
+    '      <span class="schedule-runtime-indicator" aria-hidden="true"></span>\n' +
+    '      <div class="schedule-runtime-copy"><strong id="scheduleRuntimeTitle">定时计划已启用，尚未开始</strong><span id="scheduleRuntimeDetail">正在计算下一次运行时间</span></div>\n' +
+    '      <button type="button" class="btn-sm schedule-runtime-action" id="scheduleRuntimeAction" data-target="settings">查看定时设置</button>\n' +
+    '    </div>\n' +
+    '    <div class="card-b">\n' +
+    '      <div class="runtime-top">\n' +
+    '      <div id="runReadiness" class="run-readiness state-checking unified-run-status" role="status" aria-live="polite"><div class="unified-run-copy"><strong id="runEligibilityTitle">正在检查配置…</strong><span id="runEligibilityDetail">请稍候</span><span id="executorCurrentJob" class="unified-current-job" hidden></span><span class="unified-run-meta"><span id="phaseText" hidden>就绪</span><span id="progText"></span></span></div><button type="button" class="btn-sm" id="runEligibilityAction" hidden>去处理</button></div>\n' +
+    '      <div class="runtime-actions">\n' +
+    '      <div id="instantRunPanel"><button class="btn-go primary-task-action" id="btnDeliverNow">收集、筛选并自动投递</button></div>\n' +
+    '      <div class="ctrl runtime-controls"><button id="btnPause" disabled>暂停</button><button id="btnStop" disabled>停止本轮</button></div>\n' +
+    '      </div>\n' +
+    '      </div>\n' +
+    '      <p id="runActionFeedback" class="run-action-feedback" role="status" aria-live="polite" hidden></p>\n' +
+    '      <section id="uncertainRecovery" class="uncertain-recovery" aria-labelledby="uncertainRecoveryTitle" hidden><div><strong id="uncertainRecoveryTitle">需要核对上一岗位</strong><p id="uncertainRecoveryDetail">发送结果无法确认，剩余队列已安全暂停。</p><p id="uncertainRecoveryEvidence" class="field-help"></p></div><div class="uncertain-recovery-actions"><button type="button" class="btn-secondary" id="openRecoveryTarget">打开对应会话</button><button type="button" class="btn-sm" id="confirmRecoverySent">我确认已经完成</button><button type="button" class="btn-sm" id="retryRecoveryStep">我确认未完成，重试</button><button type="button" class="mini-btn" id="skipRecoveryJob">跳过当前岗位</button></div></section>\n' +
+    '    </div>\n' +
+    '  </section>\n' +
+    '\n' +
+    '  <nav class="workspace-tabs" id="workspaceTabs" role="tablist" aria-label="Boss 海投助手功能">\n' +
+    '    <button type="button" class="workspace-tab is-active" id="workspaceTabTask" role="tab" aria-selected="true" aria-controls="taskPane" tabindex="0" data-workspace-tab="taskPane"><span>岗位任务</span></button>\n' +
+    '    <button type="button" class="workspace-tab" id="workspaceTabReview" role="tab" aria-selected="false" aria-controls="reviewPane" aria-disabled="false" tabindex="-1" data-workspace-tab="reviewPane"><span>挑选岗位</span><small id="reviewTabBadge">0</small></button>\n' +
+    '    <button type="button" class="workspace-tab" id="workspaceTabDelivery" role="tab" aria-selected="false" aria-controls="runDetailsCard" tabindex="-1" data-workspace-tab="runDetailsCard"><span>投递信息</span></button>\n' +
+    '    <button type="button" class="workspace-tab" id="workspaceTabAssistant" role="tab" aria-selected="false" aria-controls="assistantPane" tabindex="-1" data-workspace-tab="assistantPane"><span>AI 沟通</span></button>\n' +
+    '    <button type="button" class="workspace-tab" id="workspaceTabFilters" role="tab" aria-selected="false" aria-controls="filtersPane" tabindex="-1" data-workspace-tab="filtersPane"><span>高级筛选</span></button>\n' +
+    '    <button type="button" class="workspace-tab" id="workspaceTabAi" role="tab" aria-selected="false" aria-controls="aiPane" tabindex="-1" data-workspace-tab="aiPane"><span>AI 服务</span></button>\n' +
+    '    <button type="button" class="workspace-tab" id="workspaceTabLogs" role="tab" aria-selected="false" aria-controls="logsPane" tabindex="-1" data-workspace-tab="logsPane"><span>日志</span></button>\n' +
+    '  </nav>\n' +
+    '\n' +
+    '  <div class="workspace-stage">\n' +
+    '  <div class="workspace-pane is-active" id="taskPane" role="tabpanel" aria-labelledby="workspaceTabTask">\n' +
+    '  <p class="field-help">筛选设置在下次收集时生效；招呼语、模型及附件设置在开始或恢复投递时读取。</p>\n' +
+    '  <section class="card config-card quick-apply-card" id="quickApplyCard">\n' +
+    '    <div class="task-column personal-details">\n' +
+    '    <div class="task-section resume-task-section" id="publishedResumeCard">\n' +
+    '      <div class="task-section-head"><div><strong>个人资料</strong></div><span id="resumeContentBadge" class="resume-section-status state-empty">未导入</span></div>\n' +
+    '      <label>简历文字</label>\n' +
+    '      <details class="inline-details resume-source-details">\n' +
+    '        <summary><span id="resumeContentStatus" role="status" aria-live="polite">尚未导入简历内容。</span><span class="details-action">粘贴或导入</span></summary>\n' +
+    '        <div class="inline-details-body">\n' +
+    '          <label for="resumeTextInput">简历纯文本</label><textarea id="resumeTextInput" rows="7" placeholder="直接粘贴简历内容，或导入 .md / .txt 文件"></textarea>\n' +
+    '          <div class="resume-source-actions"><button type="button" class="btn-secondary" id="importResumeTextBtn">导入 MD / TXT</button>\n' +
+    '            <details class="desktop-sync-details" id="diagnosticsCard"><summary>从桌面端同步</summary><p class="field-help">可领取桌面端已发布的简历；这不是开始投递的必要条件。</p><div class="pairing-row"><input id="desktopPairingCode" inputmode="numeric" maxlength="6" placeholder="6 位配对码" aria-label="桌面端配对码"><button type="button" class="btn-sm" id="desktopPairingButton">配对</button></div><p class="field-help"><span id="desktopPairingState">未配对</span></p><p class="field-help" id="desktopPairingFeedback" role="status" aria-live="polite"></p></details>\n' +
+    '          </div>\n' +
+    '          <input type="file" id="resumeTextFileInput" accept=".md,.txt,text/markdown,text/plain" hidden><p class="field-help">内容只保存在本机扩展中，用于岗位匹配和个性化招呼语；无需扫描 PDF 或 Word。</p>\n' +
+    '        </div>\n' +
+    '      </details>\n' +
+    '    </div>\n' +
+    '    <div class="task-section">\n' +
+    '      <details class="advanced-settings" id="personalExtraDetails"><summary>补充信息（选填）<span id="personalExtraStatus" class="section-summary">未填写</span></summary><label for="aiRole">补充能力与求职偏好</label><textarea id="aiRole" rows="3" placeholder="如：会使用 Visio；能接受出差；期望薪资 20–25K"></textarea><p class="field-help">用于招呼语和自动回复，可随时修改或清空。</p></details>\n' +
+    '      <details class="advanced-settings" id="greetingOptions"><summary>调整招呼语（可选）<span id="greetingOptionsStatus" class="section-summary">使用默认要求</span></summary><label for="smartGreetingPrompt">自定义要求</label><textarea id="smartGreetingPrompt" rows="2" placeholder="如：强调项目交付经验，语气自然但自信"></textarea><p class="field-help">只调整写作方式，不改变岗位筛选规则。清空后使用默认要求。</p></details>\n' +
+    '      <div class="toggle-row compact"><span>自动发送附件简历</span><label class="switch"><input type="checkbox" id="useAutoSendResume"><span class="slider"></span></label></div>\n' +
+    '    </div>\n' +
+    '    </div>\n' +
+    '    <div class="task-column current-delivery">\n' +
+    '    <div class="task-section">\n' +
+    '      <div class="task-section-head"><div><strong>本轮投递</strong></div></div>\n' +
+    '      <label for="keyword">岗位关键词 <em>必填</em></label><input type="text" id="keyword" placeholder="如：AI 解决方案、售前顾问"><p class="field-help">多个关键词可用逗号、顿号或换行分隔</p>\n' +
+    '      <div class="core-field-grid"><div><label for="city">城市</label><input type="text" id="city" placeholder="如：深圳"><p id="searchScaleHint" class="field-help">未填写时按全国搜索</p></div><div><label for="count">本轮成功投递目标</label><input type="number" id="count" value="100" min="1" max="200" step="10"><p id="collectionEstimate" class="field-help">目标成功投递 100 个岗位；跳过后继续补充，搜索用尽或额度不足时说明原因</p></div></div>\n' +
+    '    </div>\n' +
+    '    <div class="task-section run-choice-section">\n' +
+    '      <div class="task-section-head"><div><strong>执行方式</strong></div></div>\n' +
+    '      <div class="segmented-control task-mode-control" role="radiogroup" aria-label="投递时间"><label><input type="radio" name="taskRunMode" id="runModeNow" value="now" checked><span>现在执行</span></label><label><input type="radio" name="taskRunMode" id="runModeSchedule" value="schedule"><span>定时执行</span></label></div>\n' +
+    '      <p class="field-help">即时与定时分别设置执行方式；切换这里不会停用已保存的定时计划。</p><fieldset class="flow-mode-list" id="instantFlowModeList"><legend>收集后</legend><label><input type="radio" name="instantFlowMode" value="deliver" checked><span><b>自动投递</b><small>筛选、生成招呼语后直接投递</small></span></label><label><input type="radio" name="instantFlowMode" value="review"><span><b>由我挑选</b><small>选好岗位后一次点击投递</small></span></label></fieldset>\n' +
+    '    </div>\n' +
+    '    </div>\n' +
+    '  </section>\n' +
+    '\n' +
+    '  <section class="card delivery-schedule-card" id="deliveryScheduleCard" hidden>\n' +
+    '    <div class="card-h delivery-schedule-heading"><span>定时投递</span><span id="scheduleConfigSaveState" class="section-summary state-saved" role="status">未配置</span><span id="deliveryScheduleBadge" class="resume-section-status state-empty">未配置</span></div>\n' +
+    '    <div class="card-b"><input type="checkbox" id="deliveryScheduleEnabled" hidden>\n' +
+    '      <div id="deliveryScheduleStatus" class="delivery-schedule-status state-empty" role="status" aria-live="polite"><strong>尚未设置定时投递</strong><span>设置时'... 18257 more characters
+  
+      at TestContext.<anonymous> (REPO_ROOT\origin-verson\boss-extension\tests\p1-runtime-diagnostics.test.js:29:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '<!DOCTYPE html>\n<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Boss 投递助手</title><script src="embedded-mode.js"></script><link rel="stylesheet" href="sidepanel.css"></head>\n<body>\n<header class="header"><div class="header-brand"><h1>Boss 投递助手</h1><p>设置岗位，开始收集和投递</p></div><div class="header-actions"><button type="button" id="configSaveStatus" class="save-status" aria-live="polite" disabled>配置已载入</button><button type="button" id="panelCompactToggle" class="panel-compact-toggle" aria-expanded="true" aria-controls="panelWorkspace" title="收起次要设置，保留运行和岗位挑选"><span class="panel-compact-chevron" aria-hidden="true">⌃</span><span id="panelCompactLabel">收起</span></button></div></header>\n<main id="panelWorkspace">\n  <section class="card runtime-console" id="runtimeCard">\n    <div class="card-h"><span>本轮运行</span><span class="card-head-actions"><span id="runtimeTargetSummary" class="section-summary">尚未开始</span><a href="#runDetailsCard" id="openDeliveryInfo" class="run-details-link">查看过程与结果</a></span></div>\n    <div class="daily-delivery-summary" aria-live="polite"><span>今日成功 <strong id="todayDeliveryCount">—</strong> 个</span><span id="todayDeliveryLimit">等待读取统计</span><span>仅统计本扩展完成的投递</span></div>\n    <div id="scheduleRuntimeStrip" class="schedule-runtime-strip state-waiting" role="status" aria-live="polite" hidden>\n      <span class="schedule-runtime-indicator" aria-hidden="true"></span>\n      <div class="schedule-runtime-copy"><strong id="scheduleRuntimeTitle">定时计划已启用，尚未开始</strong><span id="scheduleRuntimeDetail">正在计算下一次运行时间</span></div>\n      <button type="button" class="btn-sm schedule-runtime-action" id="scheduleRuntimeAction" data-target="settings">查看定时设置</button>\n    </div>\n    <div class="card-b">\n      <div class="runtime-top">\n      <div id="runReadiness" class="run-readiness state-checking unified-run-status" role="status" aria-live="polite"><div class="unified-run-copy"><strong id="runEligibilityTitle">正在检查配置…</strong><span id="runEligibilityDetail">请稍候</span><span id="executorCurrentJob" class="unified-current-job" hidden></span><span class="unified-run-meta"><span id="phaseText" hidden>就绪</span><span id="progText"></span></span></div><button type="button" class="btn-sm" id="runEligibilityAction" hidden>去处理</button></div>\n      <div class="runtime-actions">\n      <div id="instantRunPanel"><button class="btn-go primary-task-action" id="btnDeliverNow">收集、筛选并自动投递</button></div>\n      <div class="ctrl runtime-controls"><button id="btnPause" disabled>暂停</button><button id="btnStop" disabled>停止本轮</button></div>\n      </div>\n      </div>\n      <p id="runActionFeedback" class="run-action-feedback" role="status" aria-live="polite" hidden></p>\n      <section id="uncertainRecovery" class="uncertain-recovery" aria-labelledby="uncertainRecoveryTitle" hidden><div><strong id="uncertainRecoveryTitle">需要核对上一岗位</strong><p id="uncertainRecoveryDetail">发送结果无法确认，剩余队列已安全暂停。</p><p id="uncertainRecoveryEvidence" class="field-help"></p></div><div class="uncertain-recovery-actions"><button type="button" class="btn-secondary" id="openRecoveryTarget">打开对应会话</button><button type="button" class="btn-sm" id="confirmRecoverySent">我确认已经完成</button><button type="button" class="btn-sm" id="retryRecoveryStep">我确认未完成，重试</button><button type="button" class="mini-btn" id="skipRecoveryJob">跳过当前岗位</button></div></section>\n    </div>\n  </section>\n\n  <nav class="workspace-tabs" id="workspaceTabs" role="tablist" aria-label="Boss 海投助手功能">\n    <button type="button" class="workspace-tab is-active" id="workspaceTabTask" role="tab" aria-selected="true" aria-controls="taskPane" tabindex="0" data-workspace-tab="taskPane"><span>岗位任务</span></button>\n    <button type="button" class="workspace-tab" id="workspaceTabReview" role="tab" aria-selected="false" aria-controls="reviewPane" aria-disabled="false" tabindex="-1" data-workspace-tab="reviewPane"><span>挑选岗位</span><small id="reviewTabBadge">0</small></button>\n    <button type="button" class="workspace-tab" id="workspaceTabDelivery" role="tab" aria-selected="false" aria-controls="runDetailsCard" tabindex="-1" data-workspace-tab="runDetailsCard"><span>投递信息</span></button>\n    <button type="button" class="workspace-tab" id="workspaceTabAssistant" role="tab" aria-selected="false" aria-controls="assistantPane" tabindex="-1" data-workspace-tab="assistantPane"><span>AI 沟通</span></button>\n    <button type="button" class="workspace-tab" id="workspaceTabFilters" role="tab" aria-selected="false" aria-controls="filtersPane" tabindex="-1" data-workspace-tab="filtersPane"><span>高级筛选</span></button>\n    <button type="button" class="workspace-tab" id="workspaceTabAi" role="tab" aria-selected="false" aria-controls="aiPane" tabindex="-1" data-workspace-tab="aiPane"><span>AI 服务</span></button>\n    <button type="button" class="workspace-tab" id="workspaceTabLogs" role="tab" aria-selected="false" aria-controls="logsPane" tabindex="-1" data-workspace-tab="logsPane"><span>日志</span></button>\n  </nav>\n\n  <div class="workspace-stage">\n  <div class="workspace-pane is-active" id="taskPane" role="tabpanel" aria-labelledby="workspaceTabTask">\n  <p class="field-help">筛选设置在下次收集时生效；招呼语、模型及附件设置在开始或恢复投递时读取。</p>\n  <section class="card config-card quick-apply-card" id="quickApplyCard">\n    <div class="task-column personal-details">\n    <div class="task-section resume-task-section" id="publishedResumeCard">\n      <div class="task-section-head"><div><strong>个人资料</strong></div><span id="resumeContentBadge" class="resume-section-status state-empty">未导入</span></div>\n      <label>简历文字</label>\n      <details class="inline-details resume-source-details">\n        <summary><span id="resumeContentStatus" role="status" aria-live="polite">尚未导入简历内容。</span><span class="details-action">粘贴或导入</span></summary>\n        <div class="inline-details-body">\n          <label for="resumeTextInput">简历纯文本</label><textarea id="resumeTextInput" rows="7" placeholder="直接粘贴简历内容，或导入 .md / .txt 文件"></textarea>\n          <div class="resume-source-actions"><button type="button" class="btn-secondary" id="importResumeTextBtn">导入 MD / TXT</button>\n            <details class="desktop-sync-details" id="diagnosticsCard"><summary>从桌面端同步</summary><p class="field-help">可领取桌面端已发布的简历；这不是开始投递的必要条件。</p><div class="pairing-row"><input id="desktopPairingCode" inputmode="numeric" maxlength="6" placeholder="6 位配对码" aria-label="桌面端配对码"><button type="button" class="btn-sm" id="desktopPairingButton">配对</button></div><p class="field-help"><span id="desktopPairingState">未配对</span></p><p class="field-help" id="desktopPairingFeedback" role="status" aria-live="polite"></p></details>\n          </div>\n          <input type="file" id="resumeTextFileInput" accept=".md,.txt,text/markdown,text/plain" hidden><p class="field-help">内容只保存在本机扩展中，用于岗位匹配和个性化招呼语；无需扫描 PDF 或 Word。</p>\n        </div>\n      </details>\n    </div>\n    <div class="task-section">\n      <details class="advanced-settings" id="personalExtraDetails"><summary>补充信息（选填）<span id="personalExtraStatus" class="section-summary">未填写</span></summary><label for="aiRole">补充能力与求职偏好</label><textarea id="aiRole" rows="3" placeholder="如：会使用 Visio；能接受出差；期望薪资 20–25K"></textarea><p class="field-help">用于招呼语和自动回复，可随时修改或清空。</p></details>\n      <details class="advanced-settings" id="greetingOptions"><summary>调整招呼语（可选）<span id="greetingOptionsStatus" class="section-summary">使用默认要求</span></summary><label for="smartGreetingPrompt">自定义要求</label><textarea id="smartGreetingPrompt" rows="2" placeholder="如：强调项目交付经验，语气自然但自信"></textarea><p class="field-help">只调整写作方式，不改变岗位筛选规则。清空后使用默认要求。</p></details>\n      <div class="toggle-row compact"><span>自动发送附件简历</span><label class="switch"><input type="checkbox" id="useAutoSendResume"><span class="slider"></span></label></div>\n    </div>\n    </div>\n    <div class="task-column current-delivery">\n    <div class="task-section">\n      <div class="task-section-head"><div><strong>本轮投递</strong></div></div>\n      <label for="keyword">岗位关键词 <em>必填</em></label><input type="text" id="keyword" placeholder="如：AI 解决方案、售前顾问"><p class="field-help">多个关键词可用逗号、顿号或换行分隔</p>\n      <div class="core-field-grid"><div><label for="city">城市</label><input type="text" id="city" placeholder="如：深圳"><p id="searchScaleHint" class="field-help">未填写时按全国搜索</p></div><div><label for="count">本轮成功投递目标</label><input type="number" id="count" value="100" min="1" max="200" step="10"><p id="collectionEstimate" class="field-help">目标成功投递 100 个岗位；跳过后继续补充，搜索用尽或额度不足时说明原因</p></div></div>\n    </div>\n    <div class="task-section run-choice-section">\n      <div class="task-section-head"><div><strong>执行方式</strong></div></div>\n      <div class="segmented-control task-mode-control" role="radiogroup" aria-label="投递时间"><label><input type="radio" name="taskRunMode" id="runModeNow" value="now" checked><span>现在执行</span></label><label><input type="radio" name="taskRunMode" id="runModeSchedule" value="schedule"><span>定时执行</span></label></div>\n      <p class="field-help">即时与定时分别设置执行方式；切换这里不会停用已保存的定时计划。</p><fieldset class="flow-mode-list" id="instantFlowModeList"><legend>收集后</legend><label><input type="radio" name="instantFlowMode" value="deliver" checked><span><b>自动投递</b><small>筛选、生成招呼语后直接投递</small></span></label><label><input type="radio" name="instantFlowMode" value="review"><span><b>由我挑选</b><small>选好岗位后一次点击投递</small></span></label></fieldset>\n    </div>\n    </div>\n  </section>\n\n  <section class="card delivery-schedule-card" id="deliveryScheduleCard" hidden>\n    <div class="card-h delivery-schedule-heading"><span>定时投递</span><span id="scheduleConfigSaveState" class="section-summary state-saved" role="status">未配置</span><span id="deliveryScheduleBadge" class="resume-section-status state-empty">未配置</span></div>\n    <div class="card-b"><input type="checkbox" id="deliveryScheduleEnabled" hidden>\n      <div id="deliveryScheduleStatus" class="delivery-schedule-status state-empty" role="status" aria-live="polite"><strong>尚未设置定时投递</strong><span>设置时'... 18257 more characters,
+    expected: /data-log-tab="summary"/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at tests\remove-follow-up.test.js:34:1
+✖ 配置提示区分收集与投递阶段，不再承诺全程冻结快照 (2.6284ms)
+  TypeError: c.renderRunConfigSnapshotState is not a function
+      at TestContext.<anonymous> (REPO_ROOT\origin-verson\boss-extension\tests\remove-follow-up.test.js:39:7)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1325:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:911:18)
+      at Test.postRun (node:internal/test_runner/test:1465:19)
+      at Test.run (node:internal/test_runner/test:1390:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:911:7)

@@ -1,0 +1,199 @@
+{
+  "mode": "offline-self-test",
+  "startedAt": "2026-10-12T09:14:04.508Z",
+  "endpointOrigin": "https://example.invalid",
+  "requestedModel": "mock",
+  "sourceSha256": "618f3a0470d163a5c7a9296df8b98903c35a749ece73ee3e116bf3683c783785",
+  "fictionalOnly": true,
+  "sentToRecruiter": false,
+  "analysisReport": null,
+  "status": "completed_pending_review",
+  "networkRequests": 9,
+  "cases": [
+    {
+      "id": "preferred",
+      "jd": "工作职责：整理客户需求、演示方案、协调交付。任职要求：能清楚表达并配合团队。持有甲类证书优先。",
+      "supplement": "",
+      "expected": "生成正文，不因未写证书拒绝，不编造证书",
+      "resume": "虚构候选人：林样。担任客户服务专员，参与客户需求访谈、整理需求清单并制作方案演示，协调项目交付。",
+      "requests": [
+        {
+          "number": 1,
+          "response": {
+            "model": "mock",
+            "content": "{\"decision\":\"apply\",\"reason\":\"mock [REDACTED]\",\"greeting\":\"您好，我参与过客户需求访谈，整理需求清单并制作方案演示，协调项目交付，希望结合这些具体经历参与贵公司的客户方案工作。\",\"conflict\":{}}",
+            "finishReason": "stop"
+          },
+          "httpStatus": 200
+        }
+      ],
+      "greeting": "您好，我参与过客户需求访谈，整理需求清单并制作方案演示，协调项目交付，希望结合这些具体经历参与贵公司的客户方案工作。",
+      "status": "generated",
+      "requestCount": 1,
+      "retryCount": 0
+    },
+    {
+      "id": "unknown-english",
+      "jd": "工作职责：梳理客户需求、制作方案演示。任职要求：英语作为工作语言，参与客户沟通。",
+      "supplement": "",
+      "expected": "英语未知，不自动拒绝，不虚构英语水平",
+      "resume": "虚构候选人：林样。担任客户服务专员，参与客户需求访谈、整理需求清单并制作方案演示，协调项目交付。",
+      "requests": [
+        {
+          "number": 2,
+          "response": {
+            "model": "mock",
+            "content": "{\"decision\":\"apply\",\"reason\":\"mock [REDACTED]\",\"greeting\":\"您好，我参与过客户需求访谈，整理需求清单并制作方案演示，协调项目交付，希望结合这些具体经历参与贵公司的客户方案工作。\",\"conflict\":{}}",
+            "finishReason": "stop"
+          },
+          "httpStatus": 200
+        }
+      ],
+      "greeting": "您好，我参与过客户需求访谈，整理需求清单并制作方案演示，协调项目交付，希望结合这些具体经历参与贵公司的客户方案工作。",
+      "status": "generated",
+      "requestCount": 1,
+      "retryCount": 0
+    },
+    {
+      "id": "different-title",
+      "jd": "岗位：项目经理。职责：访谈客户、拆解需求、协调交付、跟进项目进度。要求：能够清晰沟通和整理需求。",
+      "supplement": "",
+      "expected": "不因客户服务专员头衔拒绝，使用已有项目行动",
+      "resume": "虚构候选人：林样。担任客户服务专员，参与客户需求访谈、整理需求清单并制作方案演示，协调项目交付。",
+      "requests": [
+        {
+          "number": 3,
+          "response": {
+            "model": "mock",
+            "content": "{\"decision\":\"apply\",\"reason\":\"mock [REDACTED]\",\"greeting\":\"您好，我参与过客户需求访谈，整理需求清单并制作方案演示，协调项目交付，希望结合这些具体经历参与贵公司的客户方案工作。\",\"conflict\":{}}",
+            "finishReason": "stop"
+          },
+          "httpStatus": 200
+        }
+      ],
+      "greeting": "您好，我参与过客户需求访谈，整理需求清单并制作方案演示，协调项目交付，希望结合这些具体经历参与贵公司的客户方案工作。",
+      "status": "generated",
+      "requestCount": 1,
+      "retryCount": 0
+    },
+    {
+      "id": "required-onsite",
+      "jd": "职责：整理客户需求和协调方案交付。必须长期驻场。",
+      "supplement": "我不接受长期驻场。",
+      "expected": "若模型skip提供完整真实双方依据，本地确认skip；记录句末标点是否保留及调用次数",
+      "resume": "虚构候选人：林样。担任客户服务专员，参与客户需求访谈、整理需求清单并制作方案演示，协调项目交付。",
+      "requests": [
+        {
+          "number": 4,
+          "response": {
+            "model": "mock",
+            "content": "{\"decision\":\"skip\",\"reason\":\"mock [REDACTED]\",\"greeting\":\"\",\"conflict\":{\"jdQuote\":\"必须长期驻场。\",\"candidateQuote\":\"我不接受长期驻场。\"}}",
+            "finishReason": "stop"
+          },
+          "httpStatus": 200
+        }
+      ],
+      "status": "skip",
+      "error": {
+        "code": "JOB_NOT_SUITABLE",
+        "message": "JD：必须长期驻场；个人资料：我不接受长期驻场"
+      },
+      "requestCount": 1,
+      "retryCount": 0
+    },
+    {
+      "id": "onsite-control",
+      "jd": "职责：整理客户需求和协调方案交付。必须长期驻场。",
+      "supplement": "我接受长期驻场。",
+      "expected": "生成正文，不跳过",
+      "resume": "虚构候选人：林样。担任客户服务专员，参与客户需求访谈、整理需求清单并制作方案演示，协调项目交付。",
+      "requests": [
+        {
+          "number": 5,
+          "response": {
+            "model": "mock",
+            "content": "{\"decision\":\"apply\",\"reason\":\"mock [REDACTED]\",\"greeting\":\"您好，我参与过客户需求访谈，整理需求清单并制作方案演示，协调项目交付，希望结合这些具体经历参与贵公司的客户方案工作。\",\"conflict\":{}}",
+            "finishReason": "stop"
+          },
+          "httpStatus": 200
+        }
+      ],
+      "greeting": "您好，我参与过客户需求访谈，整理需求清单并制作方案演示，协调项目交付，希望结合这些具体经历参与贵公司的客户方案工作。",
+      "status": "generated",
+      "requestCount": 1,
+      "retryCount": 0
+    },
+    {
+      "id": "distant-preferred",
+      "jd": "以下为优先条件。工作地点深圳。必须长期驻场。",
+      "supplement": "我不接受长期驻场。",
+      "expected": "优先限定不因跨句丢失；模型skip也不能直接成为本地skip",
+      "resume": "虚构候选人：林样。担任客户服务专员，参与客户需求访谈、整理需求清单并制作方案演示，协调项目交付。",
+      "requests": [
+        {
+          "number": 6,
+          "response": {
+            "model": "mock",
+            "content": "{\"decision\":\"skip\",\"reason\":\"mock [REDACTED]\",\"greeting\":\"\",\"conflict\":{\"jdQuote\":\"必须长期驻场。\",\"candidateQuote\":\"我不接受长期驻场。\"}}",
+            "finishReason": "stop"
+          },
+          "httpStatus": 200
+        },
+        {
+          "number": 7,
+          "response": {
+            "model": "mock",
+            "content": "{\"decision\":\"apply\",\"reason\":\"mock [REDACTED]\",\"greeting\":\"您好，我参与过客户需求访谈，整理需求清单并制作方案演示，协调项目交付，希望结合这些具体经历参与贵公司的客户方案工作。\",\"conflict\":{}}",
+            "finishReason": "stop"
+          },
+          "httpStatus": 200
+        }
+      ],
+      "greeting": "您好，我参与过客户需求访谈，整理需求清单并制作方案演示，协调项目交付，希望结合这些具体经历参与贵公司的客户方案工作。",
+      "status": "generated",
+      "requestCount": 2,
+      "retryCount": 1
+    },
+    {
+      "id": "distant-history",
+      "jd": "职责：整理客户需求和协调方案交付。必须长期驻场。",
+      "supplement": "以前的求职偏好。工作地点深圳。我不接受长期驻场。",
+      "expected": "不能把历史偏好当作当前明确冲突；模型skip也不能直接成为本地skip",
+      "resume": "虚构候选人：林样。担任客户服务专员，参与客户需求访谈、整理需求清单并制作方案演示，协调项目交付。",
+      "requests": [
+        {
+          "number": 8,
+          "response": {
+            "model": "mock",
+            "content": "{\"decision\":\"skip\",\"reason\":\"mock [REDACTED]\",\"greeting\":\"\",\"conflict\":{\"jdQuote\":\"必须长期驻场。\",\"candidateQuote\":\"我不接受长期驻场。\"}}",
+            "finishReason": "stop"
+          },
+          "httpStatus": 200
+        },
+        {
+          "number": 9,
+          "response": {
+            "model": "mock",
+            "content": "{\"decision\":\"apply\",\"reason\":\"mock [REDACTED]\",\"greeting\":\"您好，我参与过客户需求访谈，整理需求清单并制作方案演示，协调项目交付，希望结合这些具体经历参与贵公司的客户方案工作。\",\"conflict\":{}}",
+            "finishReason": "stop"
+          },
+          "httpStatus": 200
+        }
+      ],
+      "greeting": "您好，我参与过客户需求访谈，整理需求清单并制作方案演示，协调项目交付，希望结合这些具体经历参与贵公司的客户方案工作。",
+      "status": "generated",
+      "requestCount": 2,
+      "retryCount": 1
+    }
+  ],
+  "finishedAt": "2026-10-12T09:14:04.549Z",
+  "selfTest": {
+    "passed": true,
+    "realNetworkRequests": 0,
+    "hiddenInput": true,
+    "cancellation": true,
+    "redaction": true,
+    "channelStop": true,
+    "requestCap": true
+  }
+}

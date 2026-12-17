@@ -1,0 +1,85 @@
+{
+  "research_brief": {
+    "problem": "按需帮助求职者核查当前公司",
+    "target_users": [
+      "求职者"
+    ],
+    "inputs_outputs": "公司线索到主体、状态、事项日期和来源",
+    "form_factor": "BOSS聊天右侧面板",
+    "must_haves": [
+      "主体准确",
+      "事实来源",
+      "不阻断投递"
+    ],
+    "exclusions": [
+      "本轮产品接入",
+      "购买服务"
+    ],
+    "constraints": [
+      "仅一个候选源"
+    ],
+    "success_criteria": [
+      "区分文档支持与真实返回"
+    ],
+    "assumptions": []
+  },
+  "queries": [
+    {
+      "query": "天眼查 开放平台 企业基本信息 经营异常 行政处罚",
+      "stage": "primary",
+      "purpose": "核实字段与调用条件"
+    }
+  ],
+  "sources": [
+    {
+      "id": "tyc-base",
+      "title": "企业基本信息365",
+      "url": "https://open.tianyancha.com/open/365",
+      "source_type": "project_site",
+      "accessed_on": "2026-10-06",
+      "status": "direct",
+      "limitation": "官方搜索索引可读，直接打开失败；非实时API响应"
+    },
+    {
+      "id": "tyc-penalty",
+      "title": "行政处罚865",
+      "url": "https://openapi.tianyancha.com/open/865",
+      "source_type": "project_site",
+      "accessed_on": "2026-10-06",
+      "status": "direct",
+      "limitation": "官方索引样例，直接打开419"
+    }
+  ],
+  "candidates": [
+    {
+      "id": "tianyancha",
+      "name": "天眼查开放平台",
+      "category": "api_saas",
+      "visible_license": "商业API，具体使用条款未核实",
+      "fit_rationale": "基本信息与具体事项存在文档支持，账号及经营异常接口证据不全",
+      "limitations": [
+        "无真实返回",
+        "完整报价未知",
+        "品牌到主体匹配未验证"
+      ]
+    }
+  ],
+  "recommendation": {
+    "outcome": "insufficient_evidence",
+    "decision": "continue_validation",
+    "summary": "先验证权限和样例，再确定接入"
+  },
+  "assumptions": [],
+  "unknowns": [
+    "账号权限",
+    "经营异常当前接口",
+    "完整查询价格",
+    "终端与再展示限制"
+  ],
+  "next_queries": [
+    {
+      "query": "开放平台账号测试权限和经营异常接口报价",
+      "evidence_gap": "真实返回与费用"
+    }
+  ]
+}
