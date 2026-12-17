@@ -188,6 +188,14 @@ test('same recruiter with a different conversation jobId verifies instead of fal
   assert.equal(noRecruiterProof.verified, false);
   assert.equal(noRecruiterProof.conflict, true);
   assert.equal(noRecruiterProof.method, 'job-id-conflict');
+
+  const noRecruiterTextFallback = context.evaluateTargetMatch(
+    { jobId: 'job-new', recruiterId: '', hrName: '王先生', companyName: '盛势启创', jobName: '实验室 测试工程师' },
+    { jobId: 'job-old', recruiterId: '', encryptBossId: '', hrName: '王先生', companyName: '盛势启创', jobName: '测试工程师', activeText: '' },
+  );
+  assert.equal(noRecruiterTextFallback.verified, true);
+  assert.equal(noRecruiterTextFallback.method, 'identity-text-pair');
+  assert.equal(noRecruiterTextFallback.jobIdMismatch, true);
 });
 
 test('conversation list candidate selection can identify the recruiter from page Vue even when conversation jobId differs', () => {

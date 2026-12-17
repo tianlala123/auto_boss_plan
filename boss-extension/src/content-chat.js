@@ -199,11 +199,32 @@
         : (actual.recruiterId && isNumericId(expectedRecruiterId) === isNumericId(actual.recruiterId) ? actual.recruiterId : ''))
       : '';
     const recruiterMatch = Boolean(expectedRecruiterId && comparableRecruiterId === expectedRecruiterId);
+    const recruiterComparable = Boolean(expectedRecruiterId && comparableRecruiterId);
+    const textIdentity = () => {
+      const haystack = normalizeIdentityText([actual.activeText, actual.hrName, actual.companyName, actual.jobName].join(' '));
+      const checks = {
+        hrName: Boolean(normalizeIdentityText(expected.hrName).length >= 2 && haystack.includes(normalizeIdentityText(expected.hrName))),
+        companyName: Boolean(normalizeIdentityText(expected.companyName).length >= 2 && haystack.includes(normalizeIdentityText(expected.companyName))),
+        jobName: Boolean(normalizeIdentityText(expected.jobName).length >= 2 && haystack.includes(normalizeIdentityText(expected.jobName))),
+      };
+      return { checks, matched: Object.values(checks).filter(Boolean).length };
+    };
     if (expected.jobId && actual.jobId && expected.jobId !== actual.jobId) {
       // BOSS 会话按招聘者聚合：同一 HR 同时挂多个岗位时，会话 source 的 encryptJobId 可能仍是另一个岗位。
       // 招聘者身份一致已足以确认是同一位 HR 的会话，不能因此把刚建立的会话误判为冲突。
       if (recruiterMatch) {
         return { verified: true, conflict: false, method: 'recruiter-id', jobIdMismatch: true, expected, actual };
+      }
+      // 有些岗位来源不带 encryptBossId，无法直接比对招聘者时，用“同一招聘者姓名+同一公司”兜底；
+      // 若页面明确给出了另一个招聘者 ID，则仍保持冲突，不覆盖明确的招聘者不一致。
+      if (!recruiterComparable) {
+        const text = textIdentity();
+        if (text.checks.hrName && text.checks.companyName) {
+          return {
+            verified: true, conflict: false, method: 'identity-text-pair', jobIdMismatch: true,
+            expected, actual, matchedTextFields: text.matched,
+          };
+        }
       }
       return { verified: false, conflict: true, method: 'job-id-conflict', expected, actual };
     }
@@ -216,18 +237,14 @@
     if (recruiterMatch) {
       return { verified: true, conflict: false, method: 'recruiter-id', expected, actual };
     }
-    const haystack = normalizeIdentityText([actual.activeText, actual.hrName, actual.companyName, actual.jobName].join(' '));
-    const textChecks = [expected.hrName, expected.companyName, expected.jobName]
-      .filter(value => normalizeIdentityText(value).length >= 2)
-      .map(value => haystack.includes(normalizeIdentityText(value)));
-    const matched = textChecks.filter(Boolean).length;
+    const text = textIdentity();
     return {
-      verified: matched >= 2,
+      verified: text.matched >= 2,
       conflict: false,
-      method: matched >= 2 ? 'identity-text-pair' : 'identity-insufficient',
+      method: text.matched >= 2 ? 'identity-text-pair' : 'identity-insufficient',
       expected,
       actual,
-      matchedTextFields: matched,
+      matchedTextFields: text.matched,
     };
   }
 
@@ -240,7 +257,6 @@
     const itemRecruiterId = pageRecruiterId || readStableNodeId(item, ['data-boss-id', 'data-uid', 'data-id']);
     const itemRecruiterIdMatch = Boolean(expected.recruiterId && itemRecruiterId && expected.recruiterId === itemRecruiterId);
     if (expected.recruiterId && pageRecruiterId && expected.recruiterId !== pageRecruiterId) return -1;
-    if (expected.jobId && itemJobId && expected.jobId !== itemJobId && !itemRecruiterIdMatch) return -1;
     let score = 0;
     if (expected.jobId && itemJobId === expected.jobId) score += 100;
     if (itemRecruiterIdMatch) score += 80;
